@@ -1,0 +1,44 @@
+# Long-wave series of solitary water waves
+
+Two preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+
+**Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
+
+## 1. Small solitary water waves are the Borel sums of their divergent long-wave series
+
+[PDF](small-waves/small.pdf) · [TeX](small-waves/small.tex) · [programs](small-waves/code)
+
+The classical long-wave series for the solitary wave, F² = 1 + α − α²/20 − 3α³/70 − …, does not converge. The paper gives a proof that for small amplitude its Borel sum is exactly F² for the solitary wave of the full Euler equations, and determines the growth of the coefficients. The nonvanishing of one constant is proved by a computation in ball arithmetic. Summability is also shown for small internal waves in two layers.
+
+## 2. Denominators in long-wave series of solitary waves, and Fuss–Catalan congruences for water waves
+
+[PDF](denominators/arithmetic.pdf) · [TeX](denominators/arithmetic.tex) · [programs](denominators/code)
+
+Which primes divide the denominators of the rational coefficients in such series, and how often? The paper gives bounds for a general class of equations with a KdV leading balance. For the water-wave series F² = 1 + t/2 + 27t²/160 + … it finds the exact power of 2, shows that 3 never occurs, and shows that leading residues modulo p are given by Fuss–Catalan numbers. A last section, on algebraic differential equations, is conditional; its hypotheses are stated there.
+
+A third manuscript cited in both papers (on all waves up to the fastest one) is not yet publicly available.
+
+## Running the programs
+
+Python 3 with the packages in `requirements.txt`:
+
+    pip install -r requirements.txt
+
+Paper 1, in `small-waves/code`:
+
+    python r_nonzero.py               # part of the proof (R is not zero); under a minute
+    python inner_check.py             # check of coefficients
+    python coeffs_exact.py            # check of coefficients
+    python two_layer_check.py 1 17    # numerical table; cases 2 18 and 3 17 likewise
+    python two_layer_orders.py 1 22   # error against the order; cases 1, 2, 3
+
+Paper 2, in `denominators/code` (checks only; the proofs do not depend on them, apart from the first coefficients named in the text):
+
+    sh run_all.sh 60                  # short version, under a minute
+    sh run_all.sh                     # up to n = 229 as in the paper; about 10 to 15 minutes
+
+`denominators.py` also prints lines on the coefficients of powers of S. The paper makes no claim about these, and the bounds do fail there.
+
+## Licenses
+
+Papers: CC BY 4.0. Programs: MIT. See [LICENSE.md](LICENSE.md).

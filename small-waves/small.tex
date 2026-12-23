@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Small solitary water waves are the Borel sums of their divergent long-wave series},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sech}{\operatorname{sech}}
+\begin{document}
+\title[Small solitary water waves are Borel sums]{Small solitary water waves are the Borel sums\\ of their divergent long-wave series}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{Preprint, December 23, 2026. Partly computer-assisted. Not yet checked by a human expert.}
+\begin{abstract}
+The classical long-wave series for the solitary wave expresses the square of the Froude number as
+$F^2=1+\alpha-\frac1{20}\alpha^2-\frac3{70}\alpha^3-\cdots$, where $\alpha$ is the ratio of height to depth. Long-wave series of this kind are known not to converge. We prove that for small $\alpha>0$ the Borel sum of the series is exactly $F^2$ for the solitary wave of the full Euler equations, and we determine how fast the coefficients grow. The rate is governed by the first positive root $y_1=4.4934\ldots$ of $\tan y=y$; the constant in front is shown to be nonzero by a computation in ball arithmetic. The summability also holds for small internal solitary waves at the interface of two fluids between rigid walls. The results for one fluid are used in two companion manuscripts, on all waves up to the fastest one and on the arithmetic of the coefficients.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Consider a two-dimensional irrotational solitary gravity wave without surface tension, on water of depth $1$, in the frame moving with the wave. Units are such that the speed far away is $1$. Let $F$ be the Froude number and $\beta=1/F^2$. If the surface elevation decays like $e^{-\mu|x|}$, then
+\begin{equation}\label{disp} F^2=\frac{\tan\mu}{\mu}. \end{equation}
+Let $q$ be the speed at the surface, $q_c$ its value at the crest, $\sigma=F^2q_c^3$, and $\alpha$ the height of the crest above the level at infinity. The formal long-wave expansion gives
+\begin{equation}\label{series}
+\sigma\sim\sum_{n\ge0}\sigma_n\mu^{2n}=1-\tfrac23\mu^2-\tfrac7{60}\mu^4-\tfrac{187}{7560}\mu^6-\cdots,\qquad
+F^2\sim\sum_{n\ge0}f_n\alpha^n=1+\alpha-\tfrac1{20}\alpha^2-\tfrac3{70}\alpha^3-\tfrac6{175}\alpha^4-\cdots,
+\end{equation}
+with rational coefficients. The second series is classical \cite{Fenton,LHF}.
+
+\begin{theorem}[Summability]\label{t:sum}
+There are $\mu_*,\alpha_*>0$ such that for $0<\mu<\mu_*$ and $0<\alpha<\alpha_*$
+\[ \sigma(\mu)=\frac1\mu\int_0^\infty e^{-s/\mu}\sum_{n}\frac{\sigma_n s^{2n}}{(2n)!}\,ds,\qquad
+F^2(\alpha)=\frac1{\sqrt\alpha}\int_0^\infty e^{-s/\sqrt\alpha}\sum_n\frac{f_ns^{2n}}{(2n)!}\,ds, \]
+where the sums stand for their analytic continuations along $s>0$, and the left-hand sides belong to the solitary wave of the Euler equations. The continuations are analytic in $\mathbb C$ except on two rays of the imaginary axis.
+\end{theorem}
+
+\begin{theorem}[Divergence]\label{t:div}
+Let $y_1$ be the first positive root of $\tan y=y$. There is a number $R$, defined in \eqref{R}, with $0.0016<R<0.0072$, such that
+\[ (-1)^n\frac{(\pi y_1)^{2n}}{(2n-1)!}\,\sigma_n\to-12R,\qquad (-1)^n\frac{(\pi y_1/\sqrt3)^{2n}}{(2n-1)!}\,f_n\to-4R . \]
+In particular both series \eqref{series} diverge for every nonzero argument, and their coefficients eventually alternate in sign.
+\end{theorem}
+The first computed coefficients $f_2,\dots,f_5$ are all negative; the alternation is not visible in them.
+
+For two layers, let the lower fluid have density $\rho_1$ and depth $h_1$, the upper one $\rho_2<\rho_1$ and $h_2$, between rigid horizontal walls, and let $c$ be the wave speed. Now
+\begin{equation}\label{disp2} c^2=\frac{g(\rho_1-\rho_2)}{\rho_1\mu\cot\mu h_1+\rho_2\mu\cot\mu h_2}. \end{equation}
+
+\begin{theorem}[Two layers]\label{t:two}
+Assume $0<\rho_2<\rho_1$ and $\rho_1/h_1^2\ne\rho_2/h_2^2$. For small $\mu>0$ there is a unique symmetric internal solitary wave near the Korteweg--de Vries wave (in the weighted norm of Section~\ref{s:two}), and its amplitude $a(\mu)$ is the Borel sum, in the sense of Theorem~\ref{t:sum}, of its formal series in $\mu^2$. The same holds for $c^2$ as a function of $a$, with variable $\sqrt{|a|}$; with $c_0$ the long-wave speed,
+\[ \frac{c^2}{c_0^2}=1+\frac{\rho_1/h_1^2-\rho_2/h_2^2}{\rho_1/h_1+\rho_2/h_2}\,a+\cdots . \]
+\end{theorem}
+We do not claim that this is the only solitary wave with that speed, nor do we prove divergence for two layers. No explicit value of $\mu_*$ or $\alpha_*$ is given, and nothing is said about large waves.
+
+\subsection*{Two companion manuscripts}
+This paper is the first of three, and it uses nothing from the other two. Both of them work with the variable $z=\sqrt{1-\sigma}$, whose range is known exactly ($z\to0$ for small waves, $z=1$ for the extreme wave), and with the rational numbers $g_n$ in
+\[ F^2\sim\sum_{n\ge0}g_nz^{2n}=1+\tfrac12z^2+\tfrac{27}{160}z^4+\cdots . \]
+At the end of Section~\ref{s:sum} we note that Theorem~\ref{t:sum} holds in this variable too. The second manuscript \cite{AllW}, which is not yet publicly available, takes this statement for small $z$ from here and proves, with computer assistance, that the same Borel integral gives $F^2$ for all $0<z<0.995$, a range that contains the fastest wave; it also uses $R\ne0$ to show that for all but countably many waves the shape satisfies no algebraic differential equation. The third \cite{Arith}, made public together with this paper, studies the numbers $g_n$ themselves: the primes in their denominators, and their residues, which are related to Fuss--Catalan numbers. That part is purely formal and independent of the present paper; Theorems~\ref{t:sum} and \ref{t:div} and Proposition~\ref{p:jump} are used there only to show that $\sum g_nz^{2n}$ diverges over the complex numbers and to study algebraic differential equations for $F^2$. In \cite{Arith}, $z^2$ is called $t$ and $\mu$ is called $\eps$, as in our proofs. The letters $z=\eps k$ in the proofs of Sections~\ref{s:sum} and \ref{s:two} and $t$ in Section~\ref{s:lead} have other meanings.
+
+\subsection*{Relation to earlier work}
+\emph{Divergence.} That a long-wave series of the solitary wave cannot converge was shown before: according to the abstracts of \cite{Eng02,Eng03}, Engevik proved analytically that the formal expansion of the surface elevation in powers of $\operatorname{sech}(\epsilon x)$ is not convergent. Divergence as such is therefore not claimed as new here. What Theorem~\ref{t:div} adds, as far as we know, is the precise growth of the coefficients of the series \eqref{series}, with a nonzero constant. For the fifth-order KdV equation the link between a Stokes constant and divergence is studied in \cite{KdV5}.
+
+\emph{Computed series.} Large-order computations go back to \cite{LHF,PS,Pennell}. Longuet-Higgins and Fenton \cite{LHF} already expanded in a variable built from the speed at the crest and summed by Pad\'e approximants; as far as we could see from an automatic summary of the text, no proof is given that the sums represent the wave. Wang and Wu \cite{WW} expand in the square of the wave number, which is $\mu^2$ up to a constant factor, to order 25; an earlier paper with Qu \cite{WWQ} describes the series as asymptotic. The abstract of \cite{WW} calls the solution exact for arbitrary height and reports convergence of the integral properties, as seen in the computed orders. The series for $\sigma$ and $F^2$ in Theorem~\ref{t:div} diverge for every nonzero argument, although the first terms approximate the wave well; we have not compared the integral properties. Wu, Kao and Zhang \cite{WKZ} determine the coefficients of a finite expansion by least squares, which is a numerical method and not a summation of the series.
+
+\emph{Exact sums of another series.} Karabut \cite{K95,K96,K99} sums exactly, for special values of $F$, a different series, Witting's series \cite{Witting} in powers of $e^{\mu x}$ at fixed $F$; according to the abstract of \cite{K96} the sum is not a solitary wave. These sums reduce to systems of ordinary differential equations at angles $\mu$ that are rational multiples of $\pi$. In \cite[p.~46]{K99} it is also said that the series in $\mu^2$ does not represent the solitary wave, because the wave is not analytic in $\zeta=e^{\mu x}$ at $\zeta=0$. This does not contradict Theorem~\ref{t:sum}. Every term of the series is analytic at $\zeta=0$, but a Borel sum need not inherit this. A model is
+\[ \int_0^\infty\frac{e^{-s/\eps}}{1+e^{s/y-\xi}}\,ds , \]
+whose integrand expands in integer powers of $e^{-\xi}$ while its value contains the term $\frac{\pi y}{\sin(\pi y/\eps)}e^{-y\xi/\eps}$. Karabut \cite{K00} gives a recurrence for the cnoidal-wave version of the expansion in $\mu^2$; as far as we could see from the Russian original, neither its convergence nor a summation is discussed there.
+
+\emph{Two layers.} Bona and Sachs \cite{BS} proved by a Nash--Moser argument that a single branch of two-layer solitary waves emerges from the uniform flow at the critical speed; their abstract mentions no series.
+
+We know no earlier proof of Theorems~\ref{t:sum} and \ref{t:two}, nor of the growth rate in Theorem~\ref{t:div}. Our search was limited. We searched the web, arXiv, Zenodo and zbMATH Open, but not MathSciNet. We had access only to the abstracts of \cite{K96,BS,Eng02,Eng03,WW,WWQ,WKZ}, read \cite{K00,LHF} only through automatic summaries, and could not consult \cite{Amick,Pennell}.
+
+\section{Proof of summability}\label{s:sum}
+Map the fluid to the strip $0<Y<1$ and write $\tau=\log q$, $\theta$ for the angle of the surface. Then $\theta=\tan(\partial_X)\tau$ and Bernoulli's law reads $(e^{3\tau})_X=3\beta\sin\theta$. Put $\eps=\mu$, $\tau=\eps^2u(\xi)$, $\xi=\eps X$, $z=\eps k$, $w=\frac{\tanh z}{z}\hat u$. With $g=\eps^{-4}(e^{3\tau}-1-3\tau)$ and $h=\eps^{-9}(\theta-\sin\theta)$ the equation is
+\begin{equation}\label{fix}
+\hat u=-\tfrac M3\hat g+i\beta\eps^4M\hat h/k,\qquad M=\frac{\eps^2z}{z-\beta\tanh z},\quad \beta=\frac{\eps}{\tan\eps},
+\end{equation}
+together with the same equation multiplied by $\tanh z/z$.
+
+\begin{proposition}\label{p:sector}
+For every $\delta>0$ there are $r,A,B$ such that for $0<|\eps|<r$, $|\arg\eps|\le\pi-2\delta$, equation \eqref{fix} has a unique even solution near $-\frac13\sech^2(\xi/2)$; $u(0;\eps)$ is analytic, and
+\[ \Bigl|u(0;\eps)-\sum_{n<N}\eps^{2n}u_n(0)\Bigr|\le AB^N(2N)!\,|\eps|^{2N}\quad\text{for all }N . \]
+\end{proposition}
+\begin{proof}
+\emph{Contour.} With $\varphi=\arg\eps$ let $k$ run over the line $L=e^{-i\varphi/2}\R$. Then $|\arg z|\le\frac\pi2-\frac\delta2$ up to $O(|\eps|)$. We use even functions analytic in a narrow strip about $L$ with norm $\sup|f|e^{\varrho|k|}(1+|k|)^4$, $0<\varrho<\pi\sin\delta$, which is an algebra under convolution along $L$ and contains the transform $2k/\sinh\pi k$ of $\sech^2(\xi/2)$.
+
+\emph{Denominator.} Since $z\coth z-1=\sum_{n\ge1}2z^2/(z^2+n^2\pi^2)$, the imaginary part of every term has the same sign when $\arg z^2\in(0,\pi)$. Hence $|z\coth z-\beta|\ge c_\delta|z|$ for $|z|\ge c$; near $\arg z=0$ one uses real parts. For $|z|<c$ we have $M=1/((1+k^2)H)$ with $H$ analytic and $H(0,0)=\frac13$. So $M=\frac3{1+k^2}+O(\eps^2)$ uniformly, and no other root of $\tan y=y/\beta$ is met.
+
+\emph{Contraction.} At $\eps=0$ the map is $\hat u\mapsto-\frac92(1+k^2)^{-1}\hat u*\hat u$. Its linearisation at the KdV wave is compact, and the kernel of the identity minus it consists of multiples of $(\sech^2(\xi/2))'$, which is odd. On even functions the inverse exists, so \eqref{fix} is solvable by contraction. Solutions for neighbouring $\varphi$ agree, because the same contraction works on the union of the strips about the intermediate lines.
+
+\emph{Growth.} Take weights $p_n(k)=(2n)!\sum_{i\le2n}(b|k|)^i/i!$, $b<\varrho$. Then $|k|^{2j}p_{n-j}\le b^{-2j}p_n$ and $p_m(k_1)p_l(k_2)\le p_{m+l}(|k_1|+|k_2|)$. The $\eps^{2n}$ coefficient of $M$ is $c^{-2n}$ times a polynomial of degree $n$ in $k^2$ over $1+k^2$, and the inverse of the linearisation is bounded uniformly in $n$ in these norms, by compactness. A majorant argument gives $\|u_n\|_{p_n}\le AB^n$.
+
+\emph{Remainder.} If $2N>\kappa/|\eps|$ the claim follows from the size of the terms. If $2N\le\kappa/|\eps|$, the partial sum stays in the ball of the contraction, its residual is at most $AB^N(2N)!|\eps|^{2N}$ in the weaker norm with $\varrho-b$, and the inverse is uniformly bounded there.
+\end{proof}
+
+For real $\eps>0$ the solution is a solitary wave. By uniqueness of solitary waves for $F$ near $1$ \cite{KKL}, which applies because the slope is bounded uniformly for all solitary waves (\cite{Amick}; we rely on this result without having seen the paper), it is \emph{the} solitary wave with $F^2=\tan\eps/\eps$. The estimate holds in a sector of half-opening larger than $\pi/2$, so Watson's theorem gives the first formula of Theorem~\ref{t:sum}, and also excludes any exponentially small difference: a function that is $O(AB^N(2N)!|\eps|^{2N})$ for all $N$ in such a sector vanishes. As $\delta>0$ is arbitrary, the sectors of analyticity of the Borel transform cover everything except the imaginary axis.
+
+For the second formula, Bernoulli's law at the crest gives $\alpha=\frac{F^2}2\bigl(1-(\sigma/F^2)^{2/3}\bigr)$. Thus $\sqrt\alpha=\frac{\eps}{\sqrt3}(1+O(\eps^2))$ satisfies the same type of estimate, and such expansions are closed under composition and inversion in slightly smaller sectors \cite{Balser}. Again $\delta$ is arbitrary, so the singularities lie on the imaginary axis only. Finally, every solitary wave with small $\alpha$ is covered: $1<F^2<1+\alpha$ \cite{Starr}, so $F$ is near $1$ and the uniqueness just used applies. \qed
+
+\smallskip
+\emph{The variable $z=\sqrt{1-\sigma}$.} From here to the end of this section $z$ has this meaning, no longer $\eps k$. The same argument applies, because $z=\sqrt{\frac23}\,\eps\,(1+O(\eps^2))$ by \eqref{series}. So for every $\delta>0$ there are $r,A,B$ with
+\[ \Bigl|F^2-\sum_{n<N}g_nz^{2n}\Bigr|\le AB^N(2N)!\,|z|^{2N}\quad\text{for all }N,\ 0<|z|<r,\ |\arg z|\le\pi-2\delta , \]
+where for complex $z$ the symbol $F^2$ stands for the analytic continuation $\tan\eps/\eps$ with $\eps=\eps(z)$. For small $z>0$ we have $F^2=\frac1z\int_0^\infty e^{-s/z}\sum_n\frac{g_ns^{2n}}{(2n)!}\,ds$ in the sense of Theorem~\ref{t:sum}. Every solitary wave with small $z$ is covered: Bernoulli's law gives $\sigma=(F^2-2\alpha)^{3/2}/F$, which increases with $F$, so $F^2<1+\alpha$ implies $\sigma<(1-\alpha)^{3/2}(1+\alpha)^{-1/2}$, and $\alpha\to0$ as $\sigma\to1$. This is the form used in \cite{AllW}.
+
+\section{The leading singularity}\label{s:lead}
+Let the bottom map be $Z=X+\zeta$ and $g=\zeta'$. With $c=\cos(\partial)g$, $d=\sin(\partial)g$, $s=\partial^{-1}\sin(\partial)g$, Bernoulli's law becomes the cubic equation
+\begin{equation}\label{cubic} (1-2\beta s)\bigl((1+c)^2+d^2\bigr)=1 . \end{equation}
+Near the pole $\xi=i\pi$ of the KdV wave, in the variable $X=(\xi-i\pi)/\eps$, the limit is \eqref{cubic} with $\beta=1$, and $g=\sum\gamma_nX^{-2n}$, $\gamma_1=-\frac43$. In terms of $\hat g(p)=\sum\gamma_np^{2n-1}/(2n-1)!$,
+\begin{equation}\label{inner}
+2\Bigl(\frac{\sin p}p-\cos p\Bigr)\hat g=Q,\qquad Q=\hat c*\hat c+\hat d*\hat d-4\hat s*\hat c-2\hat s*(\hat c*\hat c+\hat d*\hat d),
+\end{equation}
+with convolution on $[0,p]$ and $\hat c=\cos p\,\hat g$, $\hat d=-\sin p\,\hat g$, $\hat s=\frac{\sin p}p\hat g$. The factor on the left vanishes only at $p=0$ and at the real roots of $\tan p=p$. Near $p=0$, where the factor has a double zero, one subtracts the first two terms of $\hat g$ and measures the rest with weight $|p|^5$; the principal linear part maps $p^m$ to $12p^m/((m+1)(m+2))$, a contraction by $\frac{12}{42}$ for $m=5$, so $\hat g$ exists and is unique. Since $Q(p)$ depends on $\hat g$ on $[0,p]$ only, $\hat g$ is analytic off $\pm[y_1,\infty)$ and has at $y_1$ a simple pole, up to a logarithm. We define
+\begin{equation}\label{R} R=-\frac{Q(y_1)}{2y_1}. \end{equation}
+
+\begin{proposition}\label{p:jump}
+As $\kappa\to+0$, $\operatorname{Im}\sigma(i\kappa)=6\pi R\,e^{-\pi y_1/\kappa}(1+o(1))$.
+\end{proposition}
+\begin{proof}
+\emph{Step 0: the equation on the imaginary axis.} Let $\eps=i\kappa$, so $\beta=\kappa/\tanh\kappa=1+O(\kappa^2)$, and write $\hat g(k)=\kappa e^{-\pi k}\mathcal G(t)$, $t=\kappa k$, for $\operatorname{Re}k>0$; the other side follows by symmetry. Then
+\begin{equation}\label{K} 2E\,\mathcal G=Q_\kappa[\mathcal G],\qquad E(t)=\beta\frac{\sin t}t-\cos t, \end{equation}
+where $Q_\kappa=c\star c+d\star d-4\beta s\star c-2\beta s\star(c\star c+d\star d)$, the factors $\cos t$, $\frac{\sin t}t$, $\sin t$ define $c,s,d$, and
+\[ (f\star h)(t)=\int_0^tf(t')h(t-t')\,dt'+\kappa\int_0^\infty\bigl[f(t+\kappa s)h(\kappa s)+f(\kappa s)h(t+\kappa s)\bigr]e^{-2\pi s}\,ds, \]
+with the opposite sign of the second integral in $d\star d$. We have $E=(t^2+\kappa^2)H(t,\kappa)$ with $H(0,0)=\frac13$; the other zeros of $E$ are real, the first being $y_1(\beta)=y_1+O(\kappa^2)$. For $\beta=1$, $\kappa=0$, \eqref{K} is \eqref{inner}; denote its solution by $g_*(t)=-\frac43t+r(t)$, $r=O(t^3)$. As a function of $x=\eps^2$, $\sigma$ is analytic near $0$ off the negative axis; its two sides are $\eps=i\kappa$ and $\eps=-i\kappa$, where the values are complex conjugate. The corresponding solutions $\mathcal G_+$, $\mathcal G_-$ are obtained on lines $L_+$, $L_-$ with arguments $-\chi$, $+\chi$, for a small fixed $\chi$. We describe $L_+$.
+
+\emph{Step 1: approximate solution.} The function $\mathcal G_0=-\frac43t/(1-e^{-2\pi t/\kappa})$ solves $\frac23(t^2+\kappa^2)\mathcal G_0=-3\,\mathcal G_0\star\mathcal G_0$ exactly; this is the KdV equation. Put $\mathcal G_a=\mathcal G_0+r$. Subtracting the exact equations for $\mathcal G_0$ and $g_*$ from \eqref{K} leaves three kinds of terms: $[E-\frac13(t^2+\kappa^2)]\,\mathcal G_0$ minus $[E-\frac13t^2]_{\kappa=0}\,(-\frac43t)$; $(E-E|_{\kappa=0})r$; and differences of products. Since $|\mathcal G_0+\frac43t|\le C(|t|+\kappa)|e^{-2\pi t/\kappa}|$ on $L_+$, each is at most $C\kappa^2(|t|+\kappa)^3e^{\Lambda_0|t|}$. After division by $2E$ the residual is at most $C\kappa^2(|t|+\kappa)e^{\Lambda_0|t|}$, hence $O(\kappa^{1/2})$ in the norm
+\[ \|f\|=\sup|f|/w,\qquad w(t)=(|t|+\kappa)^{5/2}(1+|t|)^{-9/2}e^{\Lambda|t|},\quad\Lambda>\Lambda_0 . \]
+
+\emph{Step 2: inverse of the linearisation.} Let $\mathcal Lf=Q_\kappa'[\mathcal G_a]f/(2E)$. We claim that $(1-\mathcal L)^{-1}$ is bounded uniformly in $\kappa$ if $\Lambda$ is large. Otherwise there are $\kappa_n\to0$ and $\|f_n\|=1$ with $\|(1-\mathcal L)f_n\|\to0$. For $|t|\ge T_0$ the operator is bounded by $C/\Lambda$, so there are $t_n$, $|t_n|\le T_0$, with $|f_n(t_n)|\ge\frac12w(t_n)$. The functions $\mathcal Lf_n$ are equicontinuous at the scale of $t_n$, and after rescaling a subsequence converges to some $f\ne0$.
+\begin{itemize}
+\item If $t_n/\kappa_n$ is bounded, $f$ is an even solution of the KdV linearisation, whose kernel is odd (Section~\ref{s:sum}). So $f=0$.
+\item If $t_n\to0$, $t_n/\kappa_n\to\infty$, then $f=12t^{-2}(t*f)$ and $|f|\le|t|^{5/2}$. As $t*t^{5/2}=t^{9/2}/(\frac72\cdot\frac92)$, the right side contracts by the factor $\frac{12}{63/4}<0.77$. So $f=0$.
+\item If $t_n\to t^*\ne0$, $f$ solves the linearisation of \eqref{inner} with $|f|\le C|t|^{5/2}$. It vanishes near $0$ by the previous estimate and then everywhere, because the equation is of Volterra type.
+\end{itemize}
+Each case is a contradiction. The quadratic and cubic terms close in the same norm: near $0$, $f\star f/(2E)=O(\|f\|^2(|t|+\kappa)^4)$, and for large $|t|$ the weight behaves like $|t|^{-2}e^{\Lambda|t|}$, which is stable under convolution. Therefore $\mathcal G_+=\mathcal G_a+f$ with $\|f\|\le C\kappa^{1/2}$, and by uniqueness this is the wave of Proposition~\ref{p:sector}.
+
+\emph{Step 3: near the pole.} Fix $K\ge1$ and let $t$ run over points of the contours used below that lie outside the disc of radius $\frac12K\kappa\sin\chi$ about $y_1$ and from which one can move in the direction of $L_\pm$ without entering the disc. Replace the weight near $y_1$ by $|t-y_1|^{-1}$. In a convolution of $f$ with $\mathcal G$ the factor $O(|t-t'|)$ of the second function compensates $|t'-y_1|^{-1}$, so that the last piece of length $c$ contributes at most $Cc$, a contraction for small $c$. The second integral in $\star$ contributes $O(\kappa^{3/2})$, and moving the zero of $E$ from $y_1$ to $y_1(\beta)$ changes $1/(2E)$ by at most $C\kappa/|t-y_1|$. Hence $|\mathcal G_\pm-g_*|\le C\kappa^{1/2}/|t-y_1|$ at these points.
+
+\emph{Step 4: difference of the two solutions.} Deform the contours of $\mathcal G_\pm$ to the segment $[0,y_1-K\kappa]$ followed by the rays from its end with arguments $\mp\chi$. The rays stay at distance at least $K\kappa\sin\chi$ from $y_1$.
+
+On the segment put $D=\mathcal G_+-\mathcal G_-$. In both equations take the path of the second integral in $\star$ along the real axis up to $y_1-K\kappa$. Then the only source in its equation comes from the part of the second integral beyond the segment and is at most $C_K\kappa e^{-2\pi(y_1-t)/\kappa}$ near the end, with additional negative powers of $\kappa$ further away. Write $D=\tilde De^{-2\pi(y_1-t)/\kappa}$. In the second integral the exponentials cancel, and there remains $\int_t^{y_1-K\kappa}\tilde D(t')\mathcal G(t'-t)\,dt'$, a Volterra operator directed from $y_1$ towards $t$; the factor $\mathcal G(t'-t)=O(t'-t)$ again compensates $1/E$. The first integral is smaller by $O(\kappa^2)$ for $t\ge c$. On $[0,c]$, where $E$ is small, we use the inverse of Step 2 instead. The result is $|D|\le C_Ke^{-2\pi(y_1-t)/\kappa}$ up to powers of $\kappa$ away from the end, and
+\[ \int_0^{y_1-K\kappa}e^{-\pi t/\kappa}|D|\,dt\le C_K\,\kappa\,e^{-\pi y_1/\kappa}. \]
+On the two rays $g_*=\frac{R_g}{t-y_1}+O(|\log|t-y_1||)$ with $R_g=\frac{Q(y_1)}{2\sin y_1}$, because $\frac{d}{dt}(\frac{\sin t}t-\cos t)=\sin t$ at $y_1$. The pole is the only singularity between them, so its contribution to the difference of $\int e^{-\pi t/\kappa}\mathcal G\,dt$ is exactly $2\pi iR_ge^{-\pi y_1/\kappa}$. By Step 3 the rest is at most $C_K(\kappa^{1/2}+\kappa\log\frac1\kappa)e^{-\pi y_1/\kappa}$. For fixed $K$ all errors are $o(1)$ relative to the main term.
+
+\emph{Step 5: the constant.} Counting both signs of $k$ and the factor $\frac{\sin t}t$, the jump of $s(0)$ is $4\pi i\frac{\sin y_1}{y_1}R_ge^{-\pi y_1/\kappa}(1+o(1))$. As $\sigma=F^2(1-2\beta s(0))^{3/2}$ and $s(0)\to0$, the jump of $\sigma$ is $-3$ times this, and $R=-\frac{\sin y_1}{y_1}R_g$ gives the claim.
+\end{proof}
+
+By Cauchy's formula for $\sigma$ in the disc $|\eps^2|\le r$ cut along the negative axis,
+\[ \sigma_n=c_n-(-1)^n\frac2\pi\int_0^{\sqrt r}\operatorname{Im}\sigma(i\kappa)\,\kappa^{-2n-1}\,d\kappa,\qquad |c_n|\le Cr^{-n}. \]
+With $\int_0^\infty e^{-\pi y_1/\kappa}\kappa^{-2n-1}d\kappa=(2n-1)!/(\pi y_1)^{2n}$ and Proposition~\ref{p:jump} this yields the limit for $\sigma_n$. For $f_n$: at fixed $\eps$, $F^2$ has no jump, so the jump of $F^2$ at fixed $\alpha$ is minus that of $\alpha$ to leading order, which is one third of the jump of $\sigma$; and $1/\eps=1/\sqrt{3\alpha}+O(\sqrt\alpha)$.
+
+\section{\texorpdfstring{$R\neq0$}{R is not zero}}\label{s:R}
+Put $x=p/y_1$, $\hat g=\sum G_mx^{m-1}$, $Q=\sum Q_mx^{m-1}$ ($m$ even). The factor in \eqref{inner} equals $x^2(1-x^2)/h(x^2)$, where the coefficients of $h$ have $\ell^1$ norm below $0.228$. Hence $|G_m|$ is bounded by $\|h\|_1$ times the largest partial sum of $\sum Q_m$ with index within about $400$ of $m$, plus a negligible term from the tail of $h$. We enclose $G_m$ for $m\le3000$ in ball arithmetic. For larger $m$ we assume inductively $|G_m|\le b=0.01792$. Using
+\[ x^{i-1}*x^{j-1}=y_1B(i,j)x^{i+j-1},\qquad B(i,j)=\tfrac{(i-1)!(j-1)!}{(i+j-1)!},\qquad \sum_{j\ge J}B(i,j)=B(i-1,J), \]
+the tail satisfies $\sum_{m>3002}|Q_m|<0.0249$, which returns $|G_m|\le0.0147<b$ and closes the induction. The partial sum is $-0.03927\ldots$, so $-0.0642<Q(y_1)<-0.0144$. This proves the bounds on $R$ in Theorem~\ref{t:div}. The sign pattern of the coefficients does not give $R\ne0$ by itself: the first ones alternate, the later ones do not. The program accompanies this manuscript and runs in about 20 seconds. Extrapolation, which is not part of the proof, gives $R\approx0.00436479$.
+
+\section{Two layers}\label{s:two}
+\begin{proof}[Proof of Theorem~\ref{t:two}]
+We follow Section~\ref{s:sum} and list what changes. Let $x=\xi/\eps$ and let the interface be $y=\eta=\eps^2H(\xi)$.
+
+\emph{Coordinates.} Conformal maps of the two layers would have to be matched by a composition, which loses analyticity. We keep $x$ and flatten the lower layer by $y=h_1s+\tilde\eta_1(x,s)$, $-1<s<0$, where $\tilde\eta_1$ is the harmonic extension of $\eta$ with multiplier $\sinh(zh_1(1+s))/\sinh(zh_1)$; similarly above. The stream function is $c(h_1s+\phi_1)$ with $\phi_1=0$ at both ends, and $\phi_1$ is quadratic in $\eta$. It solves $(-\partial_s^2+h_1^2z^2)\phi_1=$ (convergent series of terms of order at least two in $\nabla\tilde\eta_1$, $\nabla\phi_1$, linear in second derivatives). On $L$ the numbers $n^2\pi^2+h_1^2z^2$ stay away from $0$, so the inverse is bounded with two derivatives.
+
+\emph{Weights.} In addition to the weight of Section~\ref{s:sum}, $\hat H$ carries $(1+|z|)^{3/2}$, first derivatives at the interface carry $(1+|z|)^{1/2}$, and second derivatives are measured in $L^2_s$. These are closed under products; first derivatives are bounded in $s$ by $\|f\|_\infty\le C\|f\|^{1/2}\|f'\|^{1/2}$.
+
+\emph{Denominator.} The linear part of Bernoulli's law at the interface is $A(z)\hat H$ with
+\[ A(z)=\rho_1z\coth(zh_1)+\rho_2z\coth(zh_2)-g(\rho_1-\rho_2)/c^2 . \]
+As $\rho_1,\rho_2>0$, the imaginary parts of all partial fractions still have one sign, so $|A|\ge c_\delta|z|$ for $|z|\ge c$. The inverse gains one derivative and returns the weight $(1+|z|)^{1/2}$ to $(1+|z|)^{3/2}$.
+
+\emph{Limit.} The quadratic term is $\frac32(\rho_1/h_1^2-\rho_2/h_2^2)H^2$, and the limit equation is that of KdV with solution $H=a_1\sech^2(\xi/2)$, $a_1=\frac{\rho_1h_1+\rho_2h_2}{3(\rho_1/h_1^2-\rho_2/h_2^2)}$. The multipliers in the products differ from their limits by $O(\eps^2k_i^2)$; the two lost powers are restored by $1/A$. The weights depend on $\eps$, but for $|k|>Q$ the linearisation has norm $C/Q^2$, so its inverse is uniform.
+
+\emph{Growth and remainder.} All multipliers are convergent power series in $z^2$, or products of two odd ones, for $|z|<c$ and polynomially bounded outside. The argument of Section~\ref{s:sum} applies with the weights $p_n$ also for half-integer $n$.
+\end{proof}
+
+\begin{remark}
+Suppose the upper boundary is a free surface and consider the slower, internal mode. Short surface waves can travel at the same speed, so the dispersion relation has an additional real root. The Borel transform should then be singular on the positive axis, and Theorem~\ref{t:two} is not expected to hold in this form.
+\end{remark}
+
+\subsection*{A numerical check} This is not part of the proof; the programs accompany this manuscript. We computed the series in exact arithmetic (to order 18 for the rows with $\rho_2/\rho_1=0.5$, to order 17 for the others) and solved the two-layer Euler equations directly by Newton's method. From the computed amplitude $a$ we recovered $\mu^2$ by the Borel sum of the inverse series and compared it with the exact value (second pair of columns). The first pair compares $a(\mu)$ from its own series with the computed $a$. At this order the direct Borel sum is often worse than the best truncation. The error decreases steadily with the order in all 13 cases that we tried (orders 6 to 22). For example, for $\rho_2/\rho_1=0.8$, $(h_1,h_2)=(1,2)$, $\mu=0.3$ it is $3.4\cdot10^{-6}$, $6.0\cdot10^{-7}$, $1.4\cdot10^{-7}$, $7.0\cdot10^{-8}$ at orders $12,16,20,22$, and at order 22 it is below that of the best truncation, $1.7\cdot10^{-7}$. For $\rho_2/\rho_1=0.8$, $(2,1)$ this point was not reached at order 22. The slow convergence is thus a matter of the number of terms. A likely reason, not proved, is that the family of waves ends at a finite $\mu$. With the limiting speed $c^2=g(\rho_1-\rho_2)(h_1+h_2)/(\sqrt{\rho_1}+\sqrt{\rho_2})^2$ of internal bores \cite{LD,CWW}, \eqref{disp2} gives the limits $\mu=0.474$, $0.648$, $0.329$ for the three configurations of the table, and the errors are largest close to them. In the model of the Gardner equation, $\mu^2=Pa-Q a^2$ at the crest: $a(\mu)$ has a square-root branch point at $\mu_m=P/(2\sqrt Q)$, which makes its Borel transform grow at least like $e^{s/\mu_m}$, while $\mu^2(a)$ is a polynomial.
+\begin{center}\begin{tabular}{cccccccc}
+$\rho_2/\rho_1$&$h_1,h_2$&$\mu$&$a$&$a(\mu)$: Borel&truncation&$\mu^2(a)$: Borel&truncation\\[2pt]\hline\rule{0pt}{13pt}
+0.8&1, 2&0.30&0.1165&$4.1\cdot10^{-7}$&$1.7\cdot10^{-7}$&$1\cdot10^{-11}$&$1.5\cdot10^{-6}$\\
+0.8&1, 2&0.40&0.2519&$4.7\cdot10^{-4}$&$2.4\cdot10^{-4}$&$4\cdot10^{-8}$&$1.1\cdot10^{-3}$\\
+0.5&1, 3&0.30&0.0912&$3.1\cdot10^{-8}$&$2.0\cdot10^{-6}$&$2\cdot10^{-11}$&$2.1\cdot10^{-5}$\\
+0.5&1, 3&0.45&0.2532&$1.1\cdot10^{-4}$&$8.7\cdot10^{-4}$&$3\cdot10^{-7}$&$1.1\cdot10^{-2}$\\
+0.8&2, 1&0.25&$-0.1358$&$7.8\cdot10^{-6}$&$2.0\cdot10^{-7}$&$6\cdot10^{-12}$&$4.9\cdot10^{-7}$\\
+0.8&2, 1&0.30&$-0.2354$&$1.4\cdot10^{-3}$&$2.7\cdot10^{-4}$&$4\cdot10^{-9}$&$1.3\cdot10^{-4}$
+\end{tabular}\end{center}
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the formulas and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked the proofs and recomputed the constants. No human expert has checked them. The author chose the problem and the goals and decided how to proceed. The author is not a specialist in water waves, has not checked every step of the proofs, and takes responsibility for the content. We describe the involvement of AI so that readers can judge how much scrutiny is needed.
+
+\begin{thebibliography}{99}
+\bibitem{AllW} KAWABE Reona, One Borel integral for all solitary water waves up to and beyond the fastest one, manuscript, 2026, not yet publicly available.
+\bibitem{Amick} C. J. Amick, Bounds for water waves, \emph{Arch. Rational Mech. Anal.} \textbf{99} (1987), 91--114. [Not seen.]
+\bibitem{Arith} KAWABE Reona, Denominators in long-wave series of solitary waves, and Fuss--Catalan congruences for water waves, preprint, 2026, made public together with this one.
+\bibitem{Balser} W. Balser, \emph{From Divergent Power Series to Analytic Functions}, Lecture Notes in Math. 1582, Springer, 1994.
+\bibitem{BS} J. L. Bona and R. L. Sachs, The existence of internal solitary waves in a two-fluid system near the KdV limit, \emph{Geophys. Astrophys. Fluid Dyn.} \textbf{48} (1989), 25--51. [Abstract only.]
+\bibitem{CWW} R. M. Chen, S. Walsh and M. H. Wheeler, Large-amplitude internal fronts in two-fluid systems, \emph{C. R. Math. Acad. Sci. Paris} (2020); arXiv:2007.16055.
+\bibitem{Eng02} L. Engevik, A note on the series solution of the solitary wave problem, \emph{Acta Mech.} \textbf{154} (2002), 233--242. [Abstract only.]
+\bibitem{Eng03} L. Engevik, A comment on the series solution of the solitary-wave problem, \emph{Z. Angew. Math. Phys.} \textbf{54} (2003), 179--183. [Abstract only.]
+\bibitem{Fenton} J. D. Fenton, A ninth-order solution for the solitary wave, \emph{J. Fluid Mech.} \textbf{53} (1972), 257--271.
+\bibitem{K95} E. A. Karabut, Summation of the Witting series in the solitary wave problem, \emph{Siberian Math. J.} \textbf{36} (1995), 287--304.
+\bibitem{K96} E. A. Karabut, Asymptotic expansions in the problem of a solitary wave, \emph{J. Fluid Mech.} \textbf{319} (1996), 109--123. [Abstract only.]
+\bibitem{K99} E. A. Karabut, Summation of the Witting series in the solitary-wave problem, \emph{J. Appl. Mech. Tech. Phys.} \textbf{40} (1999), 36--45; page numbers in the text refer to the Russian original, 44--54.
+\bibitem{K00} E. A. Karabut, Higher-order approximations of cnoidal-wave theory, \emph{J. Appl. Mech. Tech. Phys.} \textbf{41} (2000), 84--94. [Read through an automatic summary of the Russian original.]
+\bibitem{KdV5} R. Barrio, V. Gelfreich, J. T. L\'azaro and J. R. Pacha, Singularly embedded solitons and Stokes phenomenon in the fifth order KdV equation, arXiv:2611.18102.
+\bibitem{KKL} V. Kozlov, N. Kuznetsov and E. Lokharu, On the Benjamin--Lighthill conjecture for water waves with vorticity, \emph{J. Fluid Mech.} \textbf{825} (2017), 961--1001; arXiv:1511.02818, Theorem 2.1(I).
+\bibitem{LD} O. Laget and F. Dias, Numerical computation of capillary-gravity interfacial solitary waves, \emph{J. Fluid Mech.} \textbf{349} (1997), 221--251.
+\bibitem{LHF} M. S. Longuet-Higgins and J. D. Fenton, On the mass, momentum, energy and circulation of a solitary wave. II, \emph{Proc. R. Soc. Lond. A} \textbf{340} (1974), 471--493. [Read through an automatic summary.]
+\bibitem{Pennell} S. A. Pennell, On a series expansion for the solitary wave, \emph{J. Fluid Mech.} \textbf{179} (1987), 557--561. [Not seen.]
+\bibitem{PS} S. A. Pennell and C. H. Su, A seventeenth-order series expansion for the solitary wave, \emph{J. Fluid Mech.} \textbf{149} (1984), 431--443.
+\bibitem{Starr} V. P. Starr, Momentum and energy integrals for gravity waves of finite height, \emph{J. Marine Res.} \textbf{6} (1947), 175--193.
+\bibitem{Witting} J. Witting, On the highest and other solitary waves, \emph{SIAM J. Appl. Math.} \textbf{28} (1975), 700--719.
+\bibitem{WKZ} T. Y. Wu, J. Kao and J. E. Zhang, A unified intrinsic functional expansion theory for solitary waves, \emph{Acta Mech. Sin.} \textbf{21} (2005), 1--15. [Abstract only.]
+\bibitem{WWQ} T. Y. Wu, X. Wang and W. Qu, On solitary waves. II: A unified perturbation theory for higher-order waves, \emph{Acta Mech. Sin.} \textbf{21} (2005), 515--530. [Abstract only.]
+\bibitem{WW} X. Wang and T. Y. Wu, Integral convergence of the higher-order theory for solitary waves, \emph{Phys. Lett. A} \textbf{350} (2006), 44--50. [Abstract only.]
+\end{thebibliography}
+\end{document}
