@@ -30,6 +30,7 @@ A sequel to paper 2 for waves with leading term sech, as for the modified KdV eq
 
 ## Versions
 
+- 1.4: in paper 4, a reference to closely related work of Kontsevich and Odesskii (arXiv:2009.12159) and of Kontsevich is added. No theorem or proof is changed. Papers 1, 2 and 3 are unchanged.
 - 1.3: paper 4 added. Papers 1, 2 and 3 are unchanged.
 - 1.2: in paper 1, a sign in an illustrative example in Section 1 is corrected. No theorem or proof is affected.
 - 1.1: paper 3 added. In papers 1 and 2 only the references to the companion manuscripts and, in paper 2, the account of the literature search were updated.
