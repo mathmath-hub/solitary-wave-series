@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Four preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+Five preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -28,8 +28,15 @@ Let F be the Froude number, q the speed at the crest divided by the speed at inf
 
 A sequel to paper 2 for waves with leading term sech, as for the modified KdV equation. The bound for the denominators is the same, but the leading residues modulo p no longer all vanish. They are given by a closed system that contains the Hasse invariant of the phase curve. The first p of them are reductions of one of two sequences of rational numbers that do not depend on p, 1, −1, −5/2, −43/8, … and 1, 1, −1/2, 37/8, …, and these belong to an oscillator equation without primes. The example is the β-Fermi–Pasta–Ulam lattice.
 
+## 5. Periodic water waves are the Borel sums of their divergent long-wave series
+
+[PDF](periodic/periodic.pdf) · [TeX](periodic/periodic.tex) · [programs and records](periodic/code)
+
+Paper 1 for periodic waves. The long-wave expansion starts with the cnoidal wave, and its shape is labelled by T > 0 (e^(−T) is the elliptic nome; T → 0 is the solitary wave). With ε = 2π × (conformal depth)/(wavelength), the paper gives a computer-assisted proof that for all T ≥ 1 and 0 < ε < min(T/4, 1) the wave exists and its speed parameter, Fourier coefficients and crest height are exactly the Borel sums of their series. At the ends of the range the wave height is up to 0.24 of the depth. It also shows that, for every T > 0 and with a slightly different labelling, the series of the crest height diverges, with a growth constant that is the same as for the solitary wave. Waves with T < 1 and the highest waves are not covered by the first result. Some of the older literature on the existence of such waves could not be consulted; the paper says which.
+
 ## Versions
 
+- 1.6: paper 5 added. Papers 1, 2, 3 and 4 are unchanged.
 - 1.5: statements with "small", "near" and similar words now have explicit numbers where we have them. Paper 1: Theorem 1 holds for μ < 0.3 and α < 0.03 (new Section 6, computer-assisted). Paper 2: the range of the Borel sum is stated. Paper 3: new Theorem 13, μ < 1 and α < 0.4 (computer-assisted), and Theorem 11(a) is restated. Paper 4: |τ| ≤ 1/20 in Theorems 3 and 4. There is still no number for the two-layer theorem in paper 1 and for the index from which the signs of the coefficients alternate; the paper says so.
 - 1.4: in paper 4, a reference to closely related work of Kontsevich and Odesskii (arXiv:2009.12159) and of Kontsevich is added. No theorem or proof is changed. Papers 1, 2 and 3 are unchanged.
 - 1.3: paper 4 added. Papers 1, 2 and 3 are unchanged.
@@ -70,6 +77,11 @@ Paper 3, in `all-waves/code` (part of the proof; needs Python 3.13, about 2.5 ho
     ./gap.sh
 
 For Theorem 13 see `all-waves/code/README_mualpha.md` (about 20 minutes more; the last step alone takes about a minute).
+
+Paper 5, in `periodic/code` (part of the proof; about 12 minutes on four cores; see the README there):
+
+    python lemma.py
+    python summary_iv.py              # checks the records; see the README for the runs that produce them
 
 The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
 
