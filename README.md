@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Two preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+Three preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -16,7 +16,16 @@ The classical long-wave series for the solitary wave, F² = 1 + α − α²/20 �
 
 Which primes divide the denominators of the rational coefficients in such series, and how often? The paper gives bounds for a general class of equations with a KdV leading balance. For the water-wave series F² = 1 + t/2 + 27t²/160 + … it finds the exact power of 2, shows that 3 never occurs, and shows that leading residues modulo p are given by Fuss–Catalan numbers. A last section, on algebraic differential equations, is conditional; its hypotheses are stated there.
 
-A third manuscript cited in both papers (on all waves up to the fastest one) is not yet publicly available.
+## 3. One Borel integral for all solitary water waves up to and beyond the fastest one
+
+[PDF](all-waves/allwaves.pdf) · [TeX](all-waves/allwaves.tex) · [programs and records](all-waves/code)
+
+Let F be the Froude number, q the speed at the crest divided by the speed at infinity, and z² = 1 − F²q³. The paper gives a computer-assisted proof that the Borel integral of the divergent series F² = 1 + z²/2 + 27z⁴/160 + … equals F² for every wave with 0 < z < 0.995, a range that contains the fastest wave. The same methods give 1.294210977800974787 < F_max < 1.294210977800974811. The proof uses the results of paper 1. Earlier work by others on the maximal Froude number and on uniqueness is cited in the paper.
+
+## Versions
+
+- 1.1: paper 3 added. In papers 1 and 2 only the references to the companion manuscripts and, in paper 2, the account of the literature search were updated.
+- 1.0 (December 23, 2026): papers 1 and 2.
 
 ## Running the programs
 
@@ -38,6 +47,13 @@ Paper 2, in `denominators/code` (checks only; the proofs do not depend on them, 
     sh run_all.sh                     # up to n = 229 as in the paper; about 10 to 15 minutes
 
 `denominators.py` also prints lines on the coefficients of powers of S. The paper makes no claim about these, and the bounds do fail there.
+
+Paper 3, in `all-waves/code` (part of the proof; needs Python 3.13, about 2.5 hours on four cores; see the README there):
+
+    ./all.sh
+    ./gap.sh
+
+The `.pkl` files in `all-waves/code/fine` are Python pickles. Load pickles only from sources you trust.
 
 ## Licenses
 
