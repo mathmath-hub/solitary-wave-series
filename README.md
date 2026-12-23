@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Three preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+Four preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -22,8 +22,15 @@ Which primes divide the denominators of the rational coefficients in such series
 
 Let F be the Froude number, q the speed at the crest divided by the speed at infinity, and z² = 1 − F²q³. The paper gives a computer-assisted proof that the Borel integral of the divergent series F² = 1 + z²/2 + 27z⁴/160 + … equals F² for every wave with 0 < z < 0.995, a range that contains the fastest wave. The same methods give 1.294210977800974787 < F_max < 1.294210977800974811. The proof uses the results of paper 1. Earlier work by others on the maximal Froude number and on uniqueness is cited in the paper.
 
+## 4. Primes in solitary-wave series with a cubic nonlinearity: a Hasse invariant and an oscillator pulled to its mean
+
+[PDF](cubic/cubic.pdf) · [TeX](cubic/cubic.tex) · [programs](cubic/code)
+
+A sequel to paper 2 for waves with leading term sech, as for the modified KdV equation. The bound for the denominators is the same, but the leading residues modulo p no longer all vanish. They are given by a closed system that contains the Hasse invariant of the phase curve. The first p of them are reductions of one of two sequences of rational numbers that do not depend on p, 1, −1, −5/2, −43/8, … and 1, 1, −1/2, 37/8, …, and these belong to an oscillator equation without primes. The example is the β-Fermi–Pasta–Ulam lattice.
+
 ## Versions
 
+- 1.3: paper 4 added. Papers 1, 2 and 3 are unchanged.
 - 1.2: in paper 1, a sign in an illustrative example in Section 1 is corrected. No theorem or proof is affected.
 - 1.1: paper 3 added. In papers 1 and 2 only the references to the companion manuscripts and, in paper 2, the account of the literature search were updated.
 - 1.0 (December 23, 2026): papers 1 and 2.
@@ -48,6 +55,10 @@ Paper 2, in `denominators/code` (checks only; the proofs do not depend on them, 
     sh run_all.sh                     # up to n = 229 as in the paper; about 10 to 15 minutes
 
 `denominators.py` also prints lines on the coefficients of powers of S. The paper makes no claim about these, and the bounds do fail there.
+
+Paper 4, in `cubic/code` (checks only; the proofs do not depend on them):
+
+    sh run_all.sh                     # about a minute
 
 Paper 3, in `all-waves/code` (part of the proof; needs Python 3.13, about 2.5 hours on four cores; see the README there):
 
