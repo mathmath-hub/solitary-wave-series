@@ -1,6 +1,6 @@
 # Programs for "One Borel integral for all solitary water waves up to and beyond the fastest one"
 
-Written by Claude (Anthropic). Not checked by a human expert. See Section 8 of the paper.
+Written by Claude (Anthropic). Not checked by a human expert. See Section 9 of the paper.
 
 Requirements: Python 3.13, numpy, scipy, python-flint (versions and sha256 sums in VERSION.txt). Four cores and about 2.5 hours.
 
@@ -26,3 +26,5 @@ Both scripts delete the old result files (`res_*.jsonl`, `seg.jsonl`, `seggap.js
 The records of the run used for the paper are in `results/`.
 In `res_*.jsonl`, `ok` is the result of the check for one disc and `ratio` the largest ratio G(u)/u.
 In `seg*.jsonl`, `Fh` is the upper bound for F on the interval and `interp` the interpolation error in F^2.
+
+The programs for Theorem 13 (`ext.py`, `bigcheck.py`, records in `F2/`) are described in README_mualpha.md.

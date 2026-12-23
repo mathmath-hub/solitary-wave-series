@@ -19,7 +19,7 @@
 \title[Primes in solitary-wave series]{Primes in solitary-wave series with a cubic nonlinearity:\\ a Hasse invariant and an oscillator pulled to its mean}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 23, 2026. Second version: a reference to closely related work \cite{KO} is added. Not yet checked by a human expert.}
+\date{Preprint, December 23, 2026. Third version: the words ``small'' and ``near'' in Theorems~\ref{t:univ} and~\ref{t:osc} are replaced by explicit numbers. Not yet checked by a human expert.}
 \begin{abstract}
 In an earlier manuscript we bounded the prime factors in the denominators of long-wave series of solitary waves whose leading balance is that of the Korteweg--de Vries (KdV) equation, and showed that at the critical indices the phase curve reduces modulo $p$ to that of the KdV wave. Here the leading balance is that of the modified KdV equation, with the wave $\sech\xi$. The bound is the same, but the reduction is different: the critical residues do not all vanish, and the first one never does if a critical term is present. We show that they are given by a closed system in which the coefficients of the phase curve are determined by its own Hasse invariant and two similar coefficients. For the first $p$ critical indices the residues are the reductions of one of two sequences of rational numbers that do not depend on $p$, namely $1,-1,-\frac52,-\frac{43}8,\dots$ if $p\equiv1$ and $1,1,-\frac12,\frac{37}8,\dots$ if $p\equiv3$ modulo $4$. These are the Taylor coefficients of an analytic function defined by an equation without primes: it is the outer turning point, at the same energy, of a Duffing oscillator pulled towards its own mean and subject to a constant force, whose energy is fixed by a self-consistency condition. As an example we treat solitary waves of the $\beta$-Fermi--Pasta--Ulam lattice.
 \end{abstract}
@@ -78,17 +78,17 @@ p^k\,[x^{k(p-3)/2}]\,\Gamma(0)\equiv\theta^k\rho_k\pmod p .
 Since $\rho_1=-\chi$, the bound of Proposition~\ref{p:bound} is attained for $k=1$ whenever $\theta\ne0$.
 
 \subsection{Two sequences of rational numbers}
-For $k<p$ the numbers $\rho_k$ come from characteristic $0$. For $a$ near $1$ and $b,c$ near $0$ put
+For $k<p$ the numbers $\rho_k$ come from characteristic $0$. For complex $a,b,c$ with $|a-1|+4|b|+4|c|<\frac34$ put
 \begin{equation}\label{M}
 M_j(a,b,c)=\frac1{2\pi i}\oint_{|u|=1/2}\frac{u^j\,du}{\sqrt{au^2-u^4+2bu+c}},\qquad j=0,1,2,
 \end{equation}
-where the root is the one close to $u$ at $(1,0,0)$. These are periods of an elliptic curve; they are analytic near $(1,0,0)$, and $M_0(1,0,0)=1$, $M_1(1,0,0)=M_2(1,0,0)=0$. For $\chi=\pm1$ consider
+where the root is $u\,(1-u^2+\delta)^{1/2}$ with $\delta=(a-1)+2b/u+c/u^2$ and the principal value of the power. This is well defined, since $|\delta|\le|a-1|+4|b|+4|c|<\frac34\le\operatorname{Re}(1-u^2)$ for $|u|=\frac12$. The $M_j$ are periods of an elliptic curve; they are analytic in $(a,b,c)$, and $M_0(1,0,0)=1$, $M_1(1,0,0)=M_2(1,0,0)=0$. For $\chi=\pm1$ consider
 \begin{equation}\label{sys}
 a=1-\tau+\tau M_0,\qquad b=-\tau(M_1+\chi),\qquad c=\tau M_2 .
 \end{equation}
 
 \begin{theorem}\label{t:univ}
-For $\chi=\pm1$ and small $|\tau|$ the system \eqref{sys} has exactly one solution near $(1,0,0)$, and it is analytic in $\tau$. The zero $R(\tau)$ near $1$ of $au^2-u^4+2bu+c$ is analytic, with Taylor coefficients $R_k(\chi)\in\Q$. For every prime $p\ge5$ and $0\le k<p$ the number $R_k(\chi)$ with $\chi=(-1)^{(p-1)/2}$ is $p$-integral, and
+For $\chi=\pm1$ and complex $\tau$ with $|\tau|\le\frac1{20}$ the system \eqref{sys} has exactly one solution with $|a-1|+4|b|+4|c|\le\frac7{20}$, and it is analytic in $\tau$. For these $\tau$ the polynomial $au^2-u^4+2bu+c$ has exactly one zero $R(\tau)$ with $|u-1|<\frac14$; it is analytic, with Taylor coefficients $R_k(\chi)\in\Q$. For every prime $p\ge5$ and $0\le k<p$ the number $R_k(\chi)$ with $\chi=(-1)^{(p-1)/2}$ is $p$-integral, and
 \[ \rho_k\equiv R_k(\chi)\pmod p . \]
 \end{theorem}
 The sequences begin
@@ -99,20 +99,20 @@ $R_k(1)$&$1$&$-1$&$-\frac52$&$-\frac{43}8$&$-\frac{117}4$&$-\frac{12327}{128}$&$
 $R_k(-1)$&$1$&$1$&$-\frac12$&$\frac{37}8$&$\frac34$&$\frac{8409}{128}$&$\frac{26509}{256}$&$\frac{691435}{512}$
 \end{tabular}
 \end{center}
-Both sequences come from one solution. If $\chi$ and $b$ change sign and $u$ is replaced by $-u$, \eqref{sys} and the curve do not change. So for $\chi=1$ the two outer zeros of $au^2-u^4+2bu+c$, near $1$ and near $-1$, are
+Both sequences come from one solution. If $\chi$ and $b$ change sign and $u$ is replaced by $-u$, \eqref{sys} and the curve do not change. So for $\chi=1$ the two outer zeros of $au^2-u^4+2bu+c$, those with $|u-1|<\frac14$ and $|u+1|<\frac14$, are
 \begin{equation}\label{two}
 \sum_{k\ge0}R_k(1)\tau^k\qquad\text{and}\qquad-\sum_{k\ge0}R_k(-1)\tau^k .
 \end{equation}
-The $R_k$ take the place of the Fuss--Catalan numbers in \cite{Arith}. By contrast with the long-wave series themselves, which one expects to diverge, $\sum R_k\tau^k$ has a positive radius of convergence.
+The $R_k$ take the place of the Fuss--Catalan numbers in \cite{Arith}. By contrast with the long-wave series themselves, which one expects to diverge, $\sum R_k\tau^k$ converges for $|\tau|\le\frac1{20}$, and $|R_k|\le\frac54\cdot20^k$ by Cauchy's estimate.
 
 \subsection{An equation without primes}
 \begin{theorem}\label{t:osc}
-Let $\tau\ne0$ be real and small. The solution of \eqref{sys} belongs to a real periodic function $v(s)$ of small amplitude, with period $2\pi M_0$ and mean $\bar v=M_1/M_0$, such that
+Let $\tau$ be real, $0<|\tau|\le\frac1{20}$. The solution of \eqref{sys} in Theorem~\ref{t:univ} belongs to a real, nonconstant periodic function $v(s)$ with $|v|<\frac12$, period $2\pi M_0$ and mean $\bar v=M_1/M_0$, such that
 \begin{gather}
 -v''=v-2v^3-\tau\bigl[v-M_0(v-\bar v)+\chi\bigr],\label{osc}\\
 v'^2=-(av^2-v^4+2bv+c),\qquad c=\tau M_0\,\overline{v^2},\label{energy}
 \end{gather}
-where the bars denote the mean over a period. $R(\tau)$ is the zero near $1$ of the same energy curve.
+where the bars denote the mean over a period. $R(\tau)$ is the zero with $|u-1|<\frac14$ of the same energy curve.
 \end{theorem}
 In real time $\xi=is$ the unperturbed equation is $u''=u-2u^3$, the equation of the $\sech$ wave, and $R$ is the crest of a real wave on the energy curve. The function $v$ is the small oscillation in imaginary time about the state $u=0$ to which the wave decays. It feels two additional forces: one proportional to $v-M_0(v-\bar v)$, which contains the distance from its own mean and for $\tau>0$ pulls towards it (for $\tau<0$ away from it), and one that is constant. The condition on $c$ in \eqref{energy}, which fixes the amplitude, is a separate condition and cannot be dropped. Note that the $R_k$ are not the coefficients of $v$ itself, but those of the outer turning point at the same energy. By \eqref{two} the two sequences belong to the two outer turning points, on the right and on the left. Without the constant force the solution of \eqref{sys} would be $(1,0,0)$, and $R=1$.
 
@@ -211,7 +211,15 @@ Let $p\equiv1\pmod{q-1}$ and $i=(p-1)/(q-1)$, so that $1\le i\le m$. In $uP^m=u^
 
 \subsection{The two sequences}
 \begin{proof}[Proof of Theorem~\ref{t:univ}]
-On $|u|=\frac12$ the function $u^2-u^4$ does not vanish, so the $M_j$ are analytic near $(1,0,0)$. At $\tau=0$ the system \eqref{sys} has the solution $(1,0,0)$, and the right sides, apart from the constant $1$, have the factor $\tau$. So the implicit function theorem gives a unique analytic solution, and $R$ is analytic because $1$ is a simple zero of $u^2-u^4$. We have
+Let $D=|a-1|+4|b|+4|c|<\frac34$. On $|u|=\frac12$ we have $|\delta|\le D$, and $\operatorname{Re}(1-u^2+t\delta)\ge\frac34-D$ for $0\le t\le1$, so
+\[ \bigl|(1-u^2+\delta)^{-1/2}-(1-u^2)^{-1/2}\bigr|\le g(D):=\tfrac12D\,(\tfrac34-D)^{-3/2}. \]
+Since $M_j$ is the mean of $u^j(1-u^2+\delta)^{-1/2}$ over the circle, and equals $1,0,0$ at $\delta=0$,
+\begin{equation}\label{gb} |M_0-1|\le g(D),\qquad |M_1|\le\tfrac12g(D),\qquad |M_2|\le\tfrac14g(D). \end{equation}
+Let $|\tau|\le\frac1{20}$ and $D\le\frac7{20}$. As $g(\frac7{20})<0.692$, the right sides $a',b',c'$ of \eqref{sys} satisfy
+\[ |a'-1|+4|b'|+4|c'|\le|\tau|\bigl(4+4g(\tfrac7{20})\bigr)<0.339<\tfrac7{20}. \]
+So the right side of \eqref{sys} is a holomorphic map of the ball $D<\frac7{20}$ into a smaller ball. By the theorem of Earle and Hamilton \cite{EH} it has exactly one fixed point, and this is the limit, uniform in $\tau$, of iterates that are analytic in $\tau$. On $D=\frac7{20}$ there is no solution, by the same inequality. At $\tau=0$ the solution is $(1,0,0)$.
+
+For the solution, $|a-1|\le\frac1{20}g<0.035$, $|b|\le\frac1{20}(1+\frac12g)<0.068$, $|c|\le\frac1{80}g<0.009$. If $|u-1|=\frac14$, then $|u^2-u^4|=|u|^2|1-u||1+u|\ge(\frac34)^2\cdot\frac14\cdot\frac74>0.246$, while $|(a-1)u^2+2bu+c|\le0.035\cdot\frac{25}{16}+0.136\cdot\frac54+0.009<0.234$. By Rouch\'e's theorem $au^2-u^4+2bu+c$ has exactly one zero with $|u-1|<\frac14$, as $u^2-u^4$ has. It is simple, and so $R$ is analytic. In the same way there is exactly one zero with $|u+1|<\frac14$, and there are exactly two with $|u|<\frac12$, because there $|u^2-u^4|\ge\frac3{16}$ on the boundary and $|(a-1)u^2+2bu+c|\le\frac14\cdot0.339$. We have
 \begin{equation}\label{exp}
 M_j=\sum_{k,l\ge0}\binom{-\frac12}{i,k,l}(-1)^{i}(2b)^kc^l\,a^{-\frac12-n},\qquad n=i+k+l,\quad 2i=k+2l-j ,
 \end{equation}
@@ -221,9 +229,17 @@ At the zero $u=\rho(\tau)$ of $\Pi$ we have $w=\rho(\tau)^p\equiv1$ modulo $\tau
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:osc}]
-From \eqref{sys} we get $b=-\chi\tau+O(\tau^2)$ and, because $M_2=\frac12(3b^2-c)+\cdots$ to leading order by \eqref{exp}, $c=O(\tau^3)$. So $b^2-ac=\tau^2+O(\tau^3)>0$ for small real $\tau\ne0$, and $Q(v)=av^2-v^4+2bv+c$ has two real simple zeros near $0$, between which it is negative. Therefore $v'^2=-Q(v)$ has a periodic solution between these zeros, and $-v''=av-2v^3+b$. Deforming the circle in \eqref{M} to the segment between the zeros, we get
+Let $0<|\tau|\le\frac1{20}$. By uniqueness and complex conjugation $a,b,c$ are real. Let $Q(v)=av^2-v^4+2bv+c$. By the previous proof $Q$ has two zeros in $|u|<\frac12$ and one zero in each of the discs $|u\mp1|<\frac14$. The latter two are real, say $R$ and $-R'$, with $R,R'>\frac34$.
+
+\emph{The two inner zeros are real and different.} Suppose they are $r\pm iq$ with $q\ge0$. Put $m=r^2+q^2$. Then
+\[ Q(v)=\bigl((v-r)^2+q^2\bigr)(R-v)(v+R'),\qquad c=m\,RR'. \]
+From $c<0.009$ and $RR'>\frac9{16}$ we get $m<0.016$, so that $|(R-u)(u+R')|>(0.75-0.13)^2>0.38$ for $|u|^2\le m$. If $q>0$, the circle in \eqref{M} can be contracted to the segment from $r-iq$ to $r+iq$, on which $|u|^2\le m$, and
+\[ |M_2|\le\frac1\pi\int_{-q}^q\frac{m\,dy}{\sqrt{q^2-y^2}\,\sqrt{0.38}}<1.7\,m ; \]
+for $q=0$ the bound follows by continuity. So $m\,RR'=c=\tau M_2\le\frac{1.7}{20}m<\frac9{16}m$, unless $m=0$. If $m=0$, then $r=q=0$ and $b=0$. But $b=-\tau(M_1+\chi)$ and $|M_1|\le\frac12g(\frac7{20})<1$, so $b\ne0$. This is a contradiction.
+
+So $Q$ has two real simple zeros in $(-\frac12,\frac12)$, and it is negative between them, since $(R-v)(v+R')>0$ there. Therefore $v'^2=-Q(v)$ has a periodic solution between these zeros, and $-v''=av-2v^3+b$. Deforming the circle in \eqref{M} to the segment between the zeros, we get
 \[ M_j=\frac1{2\pi}\int_0^{T}v^j\,ds, \]
-where $T$ is the period; the sign is fixed by $M_0\to1$, as $T\to2\pi$. So $M_0=T/2\pi$, $M_1=M_0\bar v$, $M_2=M_0\overline{v^2}$. Inserting \eqref{sys} gives $av+b=v-\tau[v-M_0(v-\bar v)+\chi]$ and $c=\tau M_0\overline{v^2}$.
+where $T$ is the period; the sign is fixed by $|M_0-1|<1$, see \eqref{gb}. So $M_0=T/2\pi$, $M_1=M_0\bar v$, $M_2=M_0\overline{v^2}$. Inserting \eqref{sys} gives $av+b=v-\tau[v-M_0(v-\bar v)+\chi]$ and $c=\tau M_0\overline{v^2}$.
 \end{proof}
 
 \subsection{The lattice}
@@ -246,6 +262,7 @@ This work was carried out with Claude (Anthropic), a large language model. The A
 \begin{thebibliography}{9}
 \bibitem{Arith} KAWABE Reona, Denominators in long-wave series of solitary waves, and Fuss--Catalan congruences for water waves, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{BP} A. Buium and E. Previato, Arithmetic Euler top, arXiv:1606.02180 (2016).
+\bibitem{EH} C. J. Earle and R. S. Hamilton, A fixed point theorem for holomorphic mappings, in: \emph{Global Analysis}, Proc. Sympos. Pure Math. 16, AMS, 1970, 61--65.
 \bibitem{Katz} N. M. Katz, Algebraic solutions of differential equations ($p$-curvature and the Hodge filtration), \emph{Invent. Math.} \textbf{18} (1972), 1--118. [Not re-read for this paper.]
 \bibitem{Kon} M. Kontsevich, Holonomic $D$-modules and positive characteristic, \emph{Japan. J. Math.} \textbf{4} (2009), 1--25; arXiv:1010.2908. [Not read.]
 \bibitem{KO} M. Kontsevich and A. Odesskii, $p$-Determinants and monodromy of differential operators, arXiv:2009.12159 (2020). [Read in part.]

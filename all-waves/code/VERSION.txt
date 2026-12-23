@@ -102,3 +102,7 @@ f13f7d6d51af1b7fc7716ad807eaec7a8c1d37565fe180263e894afca457a6d0  results/seggap
 4f67aca59991cc71d4bc8f4489dfcd2533375c83b0a35a3fb071e5b8cc30af10  results/sumgap.log
 9a5d82609b4d4faf93f4ee192f67fba89253b410726f574505b9ad7dc8b88bb0  results/sumseg.log
 a1eb4c0bb0d8e61b2d19f957547b4db17c30b853290f853884c3b1079891a349  results/upL.log
+
+Added with version 1.5 (Theorem 13; same package versions):
+573cb048a2c780feafe7cd3981f06dea10dc82202531d6291f903740f726c690  ext.py
+481a7be7c575a85dd1baacd8a0c67ca34a91d6406d5bed44f577957f35a9be44  bigcheck.py

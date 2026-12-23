@@ -8,7 +8,7 @@ Four preprints by KAWABE Reona (independent researcher), December 23, 2026, with
 
 [PDF](small-waves/small.pdf) · [TeX](small-waves/small.tex) · [programs](small-waves/code)
 
-The classical long-wave series for the solitary wave, F² = 1 + α − α²/20 − 3α³/70 − …, does not converge. The paper gives a proof that for small amplitude its Borel sum is exactly F² for the solitary wave of the full Euler equations, and determines the growth of the coefficients. The nonvanishing of one constant is proved by a computation in ball arithmetic. Summability is also shown for small internal waves in two layers.
+The classical long-wave series for the solitary wave, F² = 1 + α − α²/20 − 3α³/70 − …, does not converge. The paper gives a proof that for heights 0 < α < 0.03 (in units of the depth) its Borel sum is exactly F² for the solitary wave of the full Euler equations, and determines the growth of the coefficients. The range and the nonvanishing of one constant are proved by computations in ball arithmetic. Summability is also shown for internal waves in two layers, in a range for which no number is given.
 
 ## 2. Denominators in long-wave series of solitary waves, and Fuss–Catalan congruences for water waves
 
@@ -20,7 +20,7 @@ Which primes divide the denominators of the rational coefficients in such series
 
 [PDF](all-waves/allwaves.pdf) · [TeX](all-waves/allwaves.tex) · [programs and records](all-waves/code)
 
-Let F be the Froude number, q the speed at the crest divided by the speed at infinity, and z² = 1 − F²q³. The paper gives a computer-assisted proof that the Borel integral of the divergent series F² = 1 + z²/2 + 27z⁴/160 + … equals F² for every wave with 0 < z < 0.995, a range that contains the fastest wave. The same methods give 1.294210977800974787 < F_max < 1.294210977800974811. The proof uses the results of paper 1. Earlier work by others on the maximal Froude number and on uniqueness is cited in the paper.
+Let F be the Froude number, q the speed at the crest divided by the speed at infinity, and z² = 1 − F²q³. The paper gives a computer-assisted proof that the Borel integral of the divergent series F² = 1 + z²/2 + 27z⁴/160 + … equals F² for every wave with 0 < z < 0.995, a range that contains the fastest wave. The same is proved with the height α as the variable for 0 < α < 0.4, and with the decay rate μ (F² = tan μ/μ) as the variable for 0 < μ < 1. The same methods give 1.294210977800974787 < F_max < 1.294210977800974811. The proof uses the results of paper 1. Earlier work by others on the maximal Froude number and on uniqueness is cited in the paper.
 
 ## 4. Primes in solitary-wave series with a cubic nonlinearity: a Hasse invariant and an oscillator pulled to its mean
 
@@ -30,6 +30,7 @@ A sequel to paper 2 for waves with leading term sech, as for the modified KdV eq
 
 ## Versions
 
+- 1.5: statements with "small", "near" and similar words now have explicit numbers where we have them. Paper 1: Theorem 1 holds for μ < 0.3 and α < 0.03 (new Section 6, computer-assisted). Paper 2: the range of the Borel sum is stated. Paper 3: new Theorem 13, μ < 1 and α < 0.4 (computer-assisted), and Theorem 11(a) is restated. Paper 4: |τ| ≤ 1/20 in Theorems 3 and 4. There is still no number for the two-layer theorem in paper 1 and for the index from which the signs of the coefficients alternate; the paper says so.
 - 1.4: in paper 4, a reference to closely related work of Kontsevich and Odesskii (arXiv:2009.12159) and of Kontsevich is added. No theorem or proof is changed. Papers 1, 2 and 3 are unchanged.
 - 1.3: paper 4 added. Papers 1, 2 and 3 are unchanged.
 - 1.2: in paper 1, a sign in an illustrative example in Section 1 is corrected. No theorem or proof is affected.
@@ -47,6 +48,8 @@ Paper 1, in `small-waves/code`:
     python r_nonzero.py               # part of the proof (R is not zero); under a minute
     python inner_check.py             # check of coefficients
     python coeffs_exact.py            # check of coefficients
+    python smallfinal.py              # part of the proof (explicit ranges); see README_ranges.md for the runs before it
+    python signs.py 80                # signs of the coefficients up to n = 80
     python two_layer_check.py 1 17    # numerical table; cases 2 18 and 3 17 likewise
     python two_layer_orders.py 1 22   # error against the order; cases 1, 2, 3
 
@@ -66,7 +69,9 @@ Paper 3, in `all-waves/code` (part of the proof; needs Python 3.13, about 2.5 ho
     ./all.sh
     ./gap.sh
 
-The `.pkl` files in `all-waves/code/fine` are Python pickles. Load pickles only from sources you trust.
+For Theorem 13 see `all-waves/code/README_mualpha.md` (about 20 minutes more; the last step alone takes about a minute).
+
+The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
 
 ## Licenses
 

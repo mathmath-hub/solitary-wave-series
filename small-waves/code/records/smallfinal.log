@@ -1,0 +1,7 @@
+A q cells 0.4138 rows>K 0.1963 columns>K 0.4454 -> q=0.6101 N0=5.178 Q=7.475 M<=3.114 residual <= 13.2|ε|^10 |S(0)-poly| <= C|ε|^10, C=351.1 (2.07e-03 at 0.3) uniqueness radius 0.0050
+B q cells 0.2971 rows>K 0.1769 columns>K 0.3975 -> q=0.4740 N0=4.735 Q=7.201 M<=3.000 residual <= 6.44|ε|^10 |S(0)-poly| <= C|ε|^10, C=115.9 (6.84e-04 at 0.3) uniqueness radius 0.0077
+on |ε|=0.3: Re 1/√α <= 5.68153, Re 1/z <= 4.07340; on the imaginary axis <= 0.0215, 0.0244
+=> α<0.03, z<0.245, μ<0.3 proved
+h1=0.1582 h2=0.2298
+|z|<=0.236 on the circle: Re 1/μ <= 0.8729, Re 1/√α <= 1.5509
+=> OK for μ<1, α<0.4 on |z|<=0.236
