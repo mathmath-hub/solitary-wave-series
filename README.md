@@ -24,6 +24,7 @@ Let F be the Froude number, q the speed at the crest divided by the speed at inf
 
 ## Versions
 
+- 1.2: in paper 1, a sign in an illustrative example in Section 1 is corrected. No theorem or proof is affected.
 - 1.1: paper 3 added. In papers 1 and 2 only the references to the companion manuscripts and, in paper 2, the account of the literature search were updated.
 - 1.0 (December 23, 2026): papers 1 and 2.
 
