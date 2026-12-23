@@ -1,0 +1,12 @@
+B= 0  coefficients ['0.33333333', '0.13888889', '0.060185185', '0.027247575']
+  e=0.2 crest/e^2 direct=0.33898696336 |Borel-direct|=2.7e-16 |truncation(22 terms)-direct|=2.7e-16 tail=4e-15
+  e=0.3 crest/e^2 direct=0.34634160099 |Borel-direct|=3.7e-13 |truncation(22 terms)-direct|=3.7e-13 tail=7e-15
+  e=0.4 crest/e^2 direct=0.35721730037 |Borel-direct|=4.8e-12 |truncation(16 terms)-direct|=4.8e-12 tail=3e-14
+B= 1/2  coefficients ['-0.16666667', '-0.027777778', '-0.017592593', '0.0023236332']
+  e=0.2 crest/e^2 direct=-0.16780581667 |Borel-direct|=8.4e-14 |truncation(16 terms)-direct|=2.4e-13 tail=2e-13
+  e=0.3 crest/e^2 direct=-0.16930839951 |Borel-direct|=9.7e-15 |truncation(10 terms)-direct|=5.1e-09 tail=3e-15
+  e=0.4 crest/e^2 direct=-0.17156033341 |Borel-direct|=9.8e-15 |truncation(8 terms)-direct|=8.0e-07 tail=4e-17
+B= 1  coefficients ['-0.66666667', '-0.19444444', '-0.08287037', '-0.031957948']
+  e=0.2 crest/e^2 direct=-0.67457912129 |Borel-direct|=4.5e-15 |truncation(21 terms)-direct|=4.5e-15 tail=3e-15
+  e=0.3 crest/e^2 direct=-0.68486222699 |Borel-direct|=1.9e-15 |truncation(14 terms)-direct|=4.5e-12 tail=4e-15
+  e=0.4 crest/e^2 direct=-0.70004051133 |Borel-direct|=9.1e-15 |truncation(10 terms)-direct|=4.3e-09 tail=2e-16

@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Five preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+Six preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -34,8 +34,15 @@ A sequel to paper 2 for waves with leading term sech, as for the modified KdV eq
 
 Paper 1 for periodic waves. The long-wave expansion starts with the cnoidal wave, and its shape is labelled by T > 0 (e^(−T) is the elliptic nome; T → 0 is the solitary wave). With ε = 2π × (conformal depth)/(wavelength), the paper gives a computer-assisted proof that for all T ≥ 1 and 0 < ε < min(T/4, 1) the wave exists and its speed parameter, Fourier coefficients and crest height are exactly the Borel sums of their series. At the ends of the range the wave height is up to 0.24 of the depth. It also shows that, for every T > 0 and with a slightly different labelling, the series of the crest height diverges, with a growth constant that is the same as for the solitary wave. Waves with T < 1 and the highest waves are not covered by the first result. Some of the older literature on the existence of such waves could not be consulted; the paper says which.
 
+## 6. When is a small solitary wave the Borel sum of its divergent long-wave series?
+
+[PDF](criterion/criterion.pdf) · [TeX](criterion/criterion.tex) · [programs](criterion/code)
+
+A common frame for the results on solitary waves above. For a class of equations that contains the Euler equations with or without surface tension, Whitham's equation and KdV-type equations of any order, the paper proves on paper, without computer assistance, that small solitary waves are the Borel sums of their series if no short wave travels at the speed of infinitely long waves. If exactly one short wave does, as for water with Bond number between 0 and 1/3, the two lateral Borel sums exist, and for each small ε a true solitary wave without ripples (near the KdV wave) exists if and only if they coincide. Whether this happens for water is not decided. No number is given for how small ε must be. Some closely related literature, in particular Lombardi's book of 2000, could not be read in full; the paper says which.
+
 ## Versions
 
+- 1.7: paper 6 added. Papers 1 to 5 are unchanged.
 - 1.6: paper 5 added. Papers 1, 2, 3 and 4 are unchanged.
 - 1.5: statements with "small", "near" and similar words now have explicit numbers where we have them. Paper 1: Theorem 1 holds for μ < 0.3 and α < 0.03 (new Section 6, computer-assisted). Paper 2: the range of the Borel sum is stated. Paper 3: new Theorem 13, μ < 1 and α < 0.4 (computer-assisted), and Theorem 11(a) is restated. Paper 4: |τ| ≤ 1/20 in Theorems 3 and 4. There is still no number for the two-layer theorem in paper 1 and for the index from which the signs of the coefficients alternate; the paper says so.
 - 1.4: in paper 4, a reference to closely related work of Kontsevich and Odesskii (arXiv:2009.12159) and of Kontsevich is added. No theorem or proof is changed. Papers 1, 2 and 3 are unchanged.
@@ -82,6 +89,10 @@ Paper 5, in `periodic/code` (part of the proof; about 12 minutes on four cores; 
 
     python lemma.py
     python summary_iv.py              # checks the records; see the README for the runs that produce them
+
+Paper 6, in `criterion/code` (checks only; the proofs do not depend on them; a few minutes):
+
+    sh run_all.sh
 
 The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
 
