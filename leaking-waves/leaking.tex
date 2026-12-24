@@ -1,0 +1,1278 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={What becomes of a solitary wave that leaks ripples},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\om}{\underline{\omega}}
+\newcommand{\sV}{\mathsf V}
+\newcommand{\sd}{\mathsf d}
+\newcommand{\sx}{\mathsf x}
+\newcommand{\vk}{\varkappa}
+\newcommand{\loc}[1]{\|#1\|_{-}}
+\begin{document}
+\title[A solitary wave that leaks ripples]{What becomes of a solitary wave that leaks ripples}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{Draft, December 24, 2026. Not yet checked by a human expert.}
+\begin{abstract}
+A solitary wave in resonance with a short linear wave usually loses mass by exponentially weak radiation. We ask what becomes of it. For standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$ we prove four statements. (A) The frequencies of the pulses that do not radiate (``clean'' pulses) form a finite sequence with gaps of order $\eps$, and each is a simple zero of the amplitude of the radiation. (B) A pulse that radiates descends to the next lower clean frequency $\omega_*$. In a time $T$ of the order of the inverse square of the amplitude it comes within $C\eps^3$ of $\omega_*$, and it does not pass it. (C) For every clean frequency there is a pulse that radiates at all times and stays near the clean pulse for ever, with $\omega(t)-\omega_*\sim1/(C_*t)$. (D) From every frequency in a gap between two clean ones, not too close to its ends, starts such a solution: the pulse descends through the gap, slows down at its lower end, and stays there for ever while it radiates. The static part is proved for a general class of equations with one resonance. The complex singularities of the limiting wave and one constant $\Lambda$ decide there: if two singularities are nearest to the real axis and $\Lambda\ne0$, there is no clean wave near the limiting wave when $\eps$ is small; if there are four and $\Lambda\neq0$, there are infinitely many as $\eps\to0$. For water waves with Bond number between $0$ and $\frac13$ we show $\Lambda>0$, which excludes small solitary waves without ripples near the Korteweg--de Vries soliton. That a radiating pulse is slowed down by a clean one, and that this happens from one side only, is known from formal and numerical work; new, as far as we know, are the proofs. Statement (D) gives one solution for each initial frequency; it does not say that all pulses that start nearby stay. No human expert has checked the proofs.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{s:res}
+\subsection{The equation}
+For most of the paper we consider even solutions $\psi(t,x)$ of
+\begin{equation}\label{NLS} i\psi_t+(1-\eps^2)\psi_{xx}+\eps^2\psi_{xxxx}+f(\psi)=0,\quad f(\psi)=|\psi|^2\psi-g|\psi|^4\psi,\quad 0<g\le\tfrac1{10},\ 0<\eps\ll1 , \end{equation}
+a model for light in a medium with cubic--quintic response and weak fourth-order dispersion. With $L(k)=(1+k^2)(1-\eps^2k^2)-1$ it reads $i\psi_t=L\psi-f(\psi)$, $L=L(-i\partial_x)$. A standing wave $\psi=e^{i\omega t}u(x)$ satisfies $(L+\omega)u=f(u)$. The equation $L(k)=-\omega$ has exactly one positive root $k(\omega)$, of order $1/\eps$. This is the \emph{resonance}: a pulse of frequency $\omega$ can emit the wave $e^{i\omega t-ik(\omega)|x|}$.
+
+For every $\omega$ in a fixed interval and small $\eps$ there is a localised even function $u_\omega$, close to the solitary wave of the equation without the resonant term, that solves the equation up to one real number $\lambda(\omega)$:
+\begin{equation}\label{modw}(L+\omega)u_\omega-f(u_\omega)=-\lambda(\omega)\check\chi_\omega ,\end{equation}
+where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$ (Sections~\ref{s:mod} and~\ref{s:freq}). If $\lambda(\omega)=0$, $u_\omega$ is a true standing wave. We call it, and its frequency, \emph{clean}. Otherwise the pulse $u_\omega$ emits a wave whose amplitude we call $a(\omega)$; $|a|$ is proportional to $|\lambda|$ up to a factor $1+O(\eps)$, and it is of the order $e^{-\pi/(2\eps\sqrt\omega)}$ up to powers of $\eps$. The mass $M(\omega)=\|u_\omega\|_{L^2}^2$ increases with $\omega$, and the flux of mass is
+\begin{equation}\label{Gam}\Gamma(\omega)=2|L'(k(\omega))|\,|a(\omega)|^2 .\end{equation}
+One expects $M'(\omega)\dot\omega=-\Gamma(\omega)$. As $\Gamma$ has a double zero at a simple zero $\omega_*$ of $\lambda$, a pulse above $\omega_*$ should approach it like $1/t$, and a pulse below should leave it.
+
+\subsection{Main theorems}
+Fix $g\in(0,\frac1{10}]$ and $\om\in(0,1)$. All frequencies are taken in $[\om,1]$. ``Small $\eps$'' means $0<\eps\le\eps_0$ with $\eps_0$ depending on $g$, $\om$ and, in Theorem~\ref{T:B}, on $\kappa$ and, in Theorem~\ref{T:D}, on $\delta$. We have no numerical value for $\eps_0$.
+
+\begin{mainthm}[Clean frequencies]\label{T:A}
+Let $\alpha(h)=\frac12\arcosh(1-\frac{16}3h)^{-1/2}$. The function
+\[ \Phi(\omega)=\frac{\alpha(g\omega)}{\eps\sqrt\omega}-\frac\pi4 \]
+increases on $[\om,1]$ with $c/\eps\le\Phi'\le C/\eps$. For small $\eps$ there is within $o(\eps)$ of every zero of $\cos\Phi$ in $[\om,1]$ exactly one zero of $\lambda$, and there are no others in $[\om,1]$ except possibly within $o(\eps)$ of its ends. All these zeros are simple. So the clean frequencies in $[\om,1]$ have gaps between $c\eps$ and $C\eps$, and their number is $(\Phi(1)-\Phi(\om))/\pi+O(1)$.
+\end{mainthm}
+
+\begin{mainthm}[Descent to the next clean frequency]\label{T:B}
+There are $\kappa_0,C>0$ and, for $0<\kappa\le\kappa_0$, a number $C(\kappa)$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be two consecutive clean frequencies, $\omega_*\ge\om$. Let $\omega_0\le1$, let $A_0$ be the maximum of $|a|$ over an interval of length $O(\eps)$ around $\omega_0$ given in Section~\ref{s:descent}, and let
+\[ \omega_*+A_0^{1/16}\le\omega_0\le\omega^*-C(\kappa)\eps^3,\qquad T=\kappa A_0^{-2}. \]
+There is an even solution of \eqref{NLS} on $[0,T]$ and $C^1$ functions $\omega,\theta$ with $\omega(0)=\omega_0$,
+\[ \bigl\|\psi(0)-u_{\omega_0}\bigr\|_{L^2}\le\varrho,\qquad \psi=e^{i\theta(t)}u_{\omega(t)}+(\text{emitted wave})+e,\qquad \|e(t)\|_{L^2}\le\varrho , \]
+where $\varrho$ and the maximum of the emitted wave are bounded by a positive power of $A_0$. Its frequency stays above $\omega_*$ on $[0,T]$, and
+\begin{equation}\label{desc} 0<\omega(T)-\omega_*\le\frac{C\eps^3}\kappa . \end{equation}
+\end{mainthm}
+The gap $\omega^*-\omega_*$ is of order $\eps$. So the pulse passes through almost the whole gap and slows down at its lower end. It does not fade away in this time. The initial value contains, besides $u_{\omega_0}$, radiation that the pulse would have emitted shortly before $t=0$.
+
+\begin{mainthm}[A pulse that stays]\label{T:C}
+For small $\eps$ and every clean $\omega_*\in[\om,1]$ there are an even solution $\psi\in C([0,\infty);H^2)$ of \eqref{NLS}, a $C^1$ function $\omega(t)>\omega_*$ and a constant $C_*>0$ with
+\[ \omega(t)-\omega_*=\frac1{C_*t}\Bigl(1+O\Bigl(\frac{\log t}t\Bigr)\Bigr)\qquad(t\to\infty) \]
+and, with $\dot\theta=\omega$, for every $X$
+\[ \sup_{|x|\le X}\Bigl|\psi(t,x)-e^{i\theta(t)}\bigl[u_{\omega_*}(x)+(\omega(t)-\omega_*)\varphi_1(x)\bigr]\Bigr|\le\frac{C(X)}{(1+t)^2}. \]
+Here $\varphi_1=a_1e^{-ik(\omega_*)|x|}+(\text{exponentially decaying})$ with $a_1\ne0$. So $\psi$ approaches the clean pulse, but radiates at all times. Moreover $C_*=\Gamma''(\omega_*)/(2M'(\omega_*))\,(1+O(\eps))$.
+\end{mainthm}
+The implied constants in Theorem~\ref{T:C} depend on $\eps$. Since $C_*$ is exponentially small in $1/\eps$, the law $1/(C_*t)$ sets in after an exponentially long time only.
+
+\begin{mainthm}[From a distance, for ever]\label{T:D}
+Let $\delta>0$. There is $C>0$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be two consecutive clean frequencies, $\omega_*\ge\om$; $\omega^*$ may exceed $1$. Let $\omega_0\le1$, let $A_0$ be as in Theorem~\ref{T:B}, and let
+\[ \omega_*+A_0^{1/16}\le\omega_0\le\omega^*-\delta\eps . \]
+There are an even solution $\psi\in C([0,\infty);H^2)$ of \eqref{NLS} and $C^1$ functions $\omega,\theta$ on $[0,\infty)$, $\omega$ decreasing, with $\omega(0)=\omega_0$,
+\[ \|\psi(0)-u_{\omega_0}\|_{L^2}\le A_0^{1/4}\eps^{-C},\qquad \omega(t)-\omega_*=\frac{1+o(1)}{C_*t}\quad(t\to\infty), \]
+with $C_*$ as in Theorem~\ref{T:C}, and for every $X>0$ and all $t\ge0$
+\[ \sup_{|x|\le X}\bigl|\psi(t,x)-e^{i\theta(t)}u_{\omega(t)}(x)\bigr|\le C(X)\,\eps^{-C}A_0\,\bigl(\omega(t)-\omega_*\bigr). \]
+The solution radiates at all times.
+\end{mainthm}
+Here ``small $\eps$'' means $\eps\le\eps_0(\delta,g,\om)$, and $C$, $C(X)$ depend on $\delta$, $g$, $\om$ only.
+So one and the same pulse descends through a gap, as in Theorem~\ref{T:B}, and then stays for ever, as in Theorem~\ref{T:C}. Theorem~\ref{T:B} is not contained in this statement. It is proved forwards in time from a prepared initial value, allows $\omega_0$ closer to $\omega^*$, and says how far the pulse has come at the explicit time $T$.
+
+\subsection{Clean waves in general}
+Theorem~\ref{T:A} rests on the asymptotics of $\lambda$, which we prove for a class of equations $P(\eps^2,-i\partial_X)y=F(y)$ that contains \eqref{NLS} for standing waves and the equations of water waves. The class and the constant $\Lambda$ are defined in Section~\ref{s:mod}. The limit wave $u_0$ has its complex singularities nearest to the real axis at $\pm i\beta$ (case \textup{(2)}) or at $\pm\alpha\pm i\beta$, $\alpha>0$ (case \textup{(4)}).
+\begin{mainthm}[Clean waves near the limit wave]\label{T:S}
+For an equation of the class of Section~\ref{s:mod} and small $\eps$:
+\begin{itemize}
+\item[\textup{(i)}] If there is no resonance, there is exactly one clean wave near $u_0$, up to translation.
+\item[\textup{(ii)}] If there is one resonance, in case \textup{(2)} with $\Lambda\ne0$, there is no clean wave near $u_0$.
+\item[\textup{(iii)}] If there is one resonance, in case \textup{(4)} with $\Lambda_1\ne0$, there are clean waves near $u_0$ for a sequence $\eps_n\to0$. With $k_0$ the resonant wave number, $\alpha k_0(\eps_n)=\arg\Lambda_1+\frac\pi2+n\pi+o(1)$ for all large $n$, and $\cos(\alpha k_0-\arg\Lambda_1)\to0$ along every sequence $\eps\to0$ for which clean waves near $u_0$ exist.
+\end{itemize}
+\end{mainthm}
+The condition $\Lambda\ne0$ cannot be omitted: Proposition~\ref{p:ex} gives an equation with two singularities that has a clean wave for every $\eps$. We show that it holds for all pure nonlinearities (Lemma~\ref{l:sign}) and for water.
+\begin{corollary}\label{c:water}
+Let $0<B<\frac13$. For steady waves on water of finite depth with Bond number $B$ there is $r(B)>0$ such that for $0<\eps<r(B)$ the Euler equations have no solitary wave near the Korteweg--de Vries soliton of decay rate $\eps$ that decays without ripples, symmetric or not.
+\end{corollary}
+
+\subsection{What was known}\label{s:known}
+\emph{Clean waves.} For equations $L_\eps u=F(u)$ Alfimov, Medvedeva and Pelinovsky \cite{AMP} stated the law $k_0(\eps_n)\sim(n\pi+\varphi_0)/\alpha$ for four singularities, with a heuristic argument and numerical examples. Baldom\'a, Guardia and Pelinovsky \cite{BGP} proved it for the equation $\eps^2u''''+(1-\eps^2)u''-u+u^2+2\gamma u^3=0$, $-\frac19<\gamma<0$, which belongs to our class, so for it Theorem~\ref{T:S}(iii) is not new. For fifth-order KdV equations with a second parameter, solitary waves appear at simple zeros of a Stokes constant \cite{TP,BGLP}. A survey of ``embedded solitons'' is \cite{CMYK}. In case (2) non-existence for the fifth-order KdV equation is due to Amick and McLeod \cite{AM}. The strategy of studying the equation near the complex singularity, whose Borel transform gives a convolution equation, and of finding a nonzero constant there is standard \cite{TP,BGLP,Lom}.
+
+\emph{Water.} The first non-existence theorem for the Euler equations is due to Sun \cite{Sun99}. \textbf{We could not obtain its text.} According to \cite{SunOWR,JBL} it concerns $B$ close to $\frac13$, and \cite{JBL} says that for other $B$ ``the problem remains fully open''; Faver \cite{Fav} mentions the theorem without a restriction. We believe that Corollary~\ref{c:water} is new for $B$ not close to $\frac13$. Waves with several humps are not excluded and may exist: see the formal construction for a model in \cite{CA}.
+
+\emph{Radiating pulses.} Formal arguments of the kind $M'\dot\omega=-\Gamma$ go back to Karpman \cite{Kar}. One-sided stability of clean pulses, with convergence like $1/t$ from one side, was found by Yang \cite{Yan01} for perturbations of an integrable fifth-order KdV equation, by Pelinovsky and Yang \cite{PY} for second-harmonic generation, and by Tan, Yang and Pelinovsky \cite{TYP} for general fifth-order KdV equations; see also \cite{Yan}. Some of these papers call the result a proof or a rigorous justification. The derivations in \cite{PY,TYP}, as far as we have read them, and in \cite{Yan01}, which we know through an automatic summary only, are expansions to leading order without estimates of the error; \cite{PY} itself calls its derivation formal. Oxtoby and Barashenkov \cite{OB} describe how a lattice soliton locks onto a velocity without radiation. So the scenario of Theorems~\ref{T:B}--\ref{T:D} is not new. For a linear model Wright \cite{Wri} proved the decay law.
+
+\emph{Tools.} Radiation damping in nonlinear Schr\"odinger equations was treated rigorously by Soffer and Weinstein \cite{SW} and in many later papers; there the emission is algebraically and not exponentially weak. The limit equation has no internal modes and no resonances. Rialland \cite{Ria} proved this for small $g$, without a number, and Martel \cite{Mar} states it in the abstract for a range that contains ours; we give a short proof with their transformation (Lemma~\ref{l:S}). The construction of solutions backwards from $t=\infty$ is a classical method \cite{Mer,MarK,CMM}, and so is the logarithmic phase of solutions of the cubic equation at infinity. New, as far as we know, are the proofs of Theorems~\ref{T:A}--\ref{T:D}, for a pulse whose radiation is exponentially weak and vanishes at some frequencies, and Theorem~\ref{T:S} in this generality. We searched arXiv, the web, Zenodo, GitHub and, in part, zbMATH Open, but not MathSciNet, and may have missed work.
+
+\emph{Earlier versions.} This paper replaces and unifies parts of preprints in \cite{Series}, where the statements were proved separately and in smaller ranges.
+
+\subsection{What is not claimed}\label{s:not}
+\begin{itemize}
+\item Theorem~\ref{T:D} gives one solution for each $\omega_0$, found by solving backwards in time. It does not say what the other solutions near $u_{\omega_0}$ do.
+\item None of Theorems~\ref{T:B}--\ref{T:D} is a stability result. As $\omega(t)-\omega_*$ tends to zero, an arbitrarily small perturbation may push the pulse below $\omega_*$, after which it leaves. So convergence for all time can be expected only for suitable initial values.
+\item In Theorem~\ref{T:B} the initial value $u_{\omega_0}$ itself is not covered. For it we have the law of radiation only up to times $e^{c/\eps}$ (Theorem~\ref{t:long}). Two small sets of $\omega_0$ in each gap are excluded: an interval of length $C(\kappa)\eps^3$ at the upper end, where we do not show that the pulse gets away from $\omega^*$ within the time $T$, and an exponentially small one at the lower end.
+\item No numbers are given for the size of $\eps$, for $\kappa_0$ or for $r(B)$, and no rates for $o(1)$.
+\item Theorem~\ref{T:S} concerns waves near $u_0$, with one hump. Case (4) gives infinitely many clean waves only as $\eps\to0$, not for a fixed equation.
+\end{itemize}
+
+\subsection{Plan and conventions}
+Section~\ref{s:mod} introduces the class of equations and $\lambda$; Section~\ref{s:asy} gives its asymptotics and proves Theorem~\ref{T:S}; Section~\ref{s:signs} treats the sign of $\Lambda$, including water. From Section~\ref{s:freq} on we consider \eqref{NLS} only. Theorem~\ref{T:A} is proved in Section~\ref{s:freq}, linear estimates are in Section~\ref{s:lin}, Theorem~\ref{T:B} is proved in Section~\ref{s:descent}, Theorem~\ref{T:C} in Section~\ref{s:stay} and Theorem~\ref{T:D} in Section~\ref{s:far}. Appendix~\ref{s:move} treats moving pulses and Appendix~\ref{s:num} numerical illustrations.
+
+$C$ and $c$ denote positive constants that may change from line to line; what they depend on is said in each section. We write $u(\xi)=\int\hat u(k)e^{ik\xi}dk$, so that products correspond to convolutions. ``Real'' for a Fourier multiplier means that it maps real functions to real functions. A few letters have different meanings in different sections: $\sigma$ is $1/C_*$ in Sections~\ref{s:stay} and~\ref{s:far}, while $\sigma_1$, $\sigma_2$ are the components in Section~\ref{s:lin}, and $p$, $q$, $\mu$ are local.
+\section{The class of equations and the obstruction \texorpdfstring{$\lambda$}{lambda}}\label{s:mod}
+\subsection{Hypotheses}
+Let $p\ge2$ be an integer and $\nu=2/(p-1)$. We consider
+\begin{equation}\label{E} P(\eps^2,z)\,\hat y=\bigl[F(\eps;\cM_1y,\dots,\cM_my)\bigr]^\wedge,\qquad y=\eps^\nu u(\eps X), \end{equation}
+where $z$ is the Fourier variable of $X$, and $P$, $\cM_i$ are real Fourier multipliers. Put $D(z)=P(0,z)$. We assume, for some $\delta_0>0$, $s\ge0$:
+\begin{itemize}
+\item[(H1)] $P$ is even in $z$, each $\cM_i$ is even or odd, and both are analytic for $|\im z|<\delta_0$ and small $\eps^2$. There $|\cM_i|\le C(1+|z|)^s$ and $|P(\eps^2,z)-D(z)|\le C\eps^2(1+|z|)^s$, and $|D(z)|\ge c(1+|z|)^s$ for large $|\re z|$. $F$ is real and maps even functions $y$ to even functions.
+\item[(H2)] Near $0$, $P=(\eps^2+z^2)H(\eps^2,z^2)$ with $H(0,0)=1$.
+\item[(H3)] $F$ is a power series in its arguments without constant and linear terms. The coefficients of degree $l$ are bounded by $C^l$ times $\eps^{\nu(p-l)}$ for $l<p$, by $C$ for $l=p$ and by $C^l\eps^{\max(0,2-\nu(l-p))}$ for $l>p$. For $l\le p$ they are, after division by the power of $\eps$, constants up to $O(\eps^2)$.
+\end{itemize}
+So at $\eps=0$ only the degree $p$ and degrees $l\ge2p-1$ remain. The powers of $\eps$ for $l<p$ arise automatically if $y=\eps^\nu u$ is inserted into an equation $\eps^{-2}P\hat u=[f(u)]^\wedge$ with a fixed polynomial $f$ of degree $p$. For $p=2$, (H3) says only that $F$ is a convergent series that begins with quadratic terms and is constant up to $O(\eps^2)$ in degree $2$. In terms of $u$, \eqref{E} is
+\begin{equation}\label{Eu}\eps^{-2}P(\eps^2,\eps k)\,\hat u=N_u,\qquad N_u=\eps^{-2-\nu}\bigl[F(\eps;\cM_i(\eps\,\cdot)\,\eps^\nu u)\bigr]^\wedge . \end{equation}
+A term of degree $l<p$ or $l=p$ has a limit as $\eps\to0$; terms of higher degree carry a factor $\eps^2$ at least when $u$ is fixed. So the formal limit is
+\begin{equation}\label{lim} u''=u-f(u),\qquad f(u)=\sum_{l=2}^pc_lu^l , \end{equation}
+where $c_l$ contains the values $\cM_i(0)$; an odd $\cM_i$ has $\cM_i(0)=0$. We assume $c_p\ne0$ and that \eqref{lim} has a real even solution $u_0\not\equiv0$ that decays exponentially.
+
+\emph{Resonance.} We say that there is \emph{no resonance} if $D(z)\neq0$ for all real $z\ne0$, and \emph{one resonance} if
+\begin{itemize}
+\item[(R)] the only real zeros of $D$ except $0$ are $\pm z_1$, $z_1>0$, and they are simple.
+\end{itemize}
+Then $D>0$ on $(0,z_1)$, $D'(z_1)<0$, and for small $\eps$, $P(\eps^2,\cdot)$ has one positive zero $z_0(\eps)=z_1+O(\eps^2)$. Put $k_0=z_0/\eps$.
+
+\emph{Examples.} (a) Standing waves of \eqref{NLS} with $\omega=1$: $P=(\eps^2+z^2)(1-z^2)$, $f(u)=u^3-gu^5$, $p=5$, $\nu=\frac12$, $k_0=1/\eps$. (b) Polynomials $f$ and any even $P$ with (H1), (H2). (c) Water waves and Whitham's equation, with $p=2$, $\nu=2$ (Section~\ref{s:water}).
+
+\subsection{The modified equation}
+Let $\cS=\{|\im k|<\delta\}$ with a small $\delta$, and let $\mathcal Z$ be the space of functions analytic in $\cS$ with
+\begin{equation}\label{near}\|v\|_{\mathcal Z}=\sup_{\cS}|v|\,e^{b_0|\re k|}(1+|k|)^4(1+|\eps k|)^s<\infty ,\end{equation}
+where $b_0>0$ is small and fixed. We say that $u$ is \emph{near} $u_0$ if $\|\hat u-\hat u_0\|_{\mathcal Z}\le\varrho$, with a small fixed $\varrho$, and call solutions of \eqref{Eu} near a translate of $u_0$ \emph{clean waves near $u_0$}. They decay exponentially. In case (R) let
+\[ \chi_\pm=\frac{e^{-(k\mp k_0)^2}-e^{-4k_0^2}e^{-(k\pm k_0)^2}}{1-e^{-8k_0^2}},\qquad \chi=\chi_++\chi_-, \]
+so that $\chi_\pm(\pm k_0)=1$, $\chi_\pm(\mp k_0)=0$. The \emph{modified equation} is
+\begin{equation}\label{mod}\hat u=\eps^2\,\frac{N_u-N_u(k_0)\chi_+-N_u(-k_0)\chi_-}{P(\eps^2,\eps k)} . \end{equation}
+It has no poles at $\pm k_0$. If there is no resonance, we omit $\chi_\pm$.
+\begin{lemma}\label{l:mod}
+Let $\delta,b_0,\varrho$ and then $\eps$ be small.
+
+\textup{(a)} Equation \eqref{mod} has exactly one even solution $\hat u_*$ near $\hat u_0$. It is real on $\R$ and depends continuously on $\eps$ and on parameters on which the equation depends continuously. So does the real number $\lambda:=N_{u_*}(k_0)$, and $u_*$ satisfies \eqref{Eu} up to the term $-\lambda\chi$ on the right side.
+
+\textup{(b)} Every clean wave near $u_0$ is a translate of $u_*$. In case \textup{(R)} there is a clean wave near $u_0$ if and only if $\lambda=0$. Without resonance $u_*$ is always clean.
+\end{lemma}
+\begin{proof}
+(a) $\mathcal Z$ is mapped into itself by the convolutions, taken over real $k'$, because $|\cM_i(\eps k)|\le C(1+|\eps k|)^s$; the factors $C^l\eps^{\nu(l-p)}$ make the power series converge. For $|\eps k|\ge c_0$ the map $h\mapsto\eps^2(h-h(k_0)\chi_+-h(-k_0)\chi_-)/P$ gains a factor $O(\eps)$: outside the discs of radius $\delta/2$ about $\pm k_0$ we have $|P|\ge c\eps(1+|\eps k|)^s$, and inside one uses the maximum principle. For $|\eps k|\le c_0$, $\eps^2/P=(1+k^2)^{-1}H^{-1}$, where $H^{-1}-1=O(\eps^2+|\eps k|^2)$ and $\cM_i(\eps k)-\cM_i(0)=O(|\eps k|)$; the powers of $k$ are absorbed by $(1+k^2)^{-1}$. So the right side of \eqref{mod} differs by $O(\eps)$, also in the Lipschitz norm, from $\hat u\mapsto[f(u)]^\wedge/(1+k^2)$. Its linearisation $K_0v=[f'(u_0)v]^\wedge/(1+k^2)$ is compact. A fixed vector of $K_0$ is the transform of a decaying solution of $v''=v-f'(u_0)v$, hence a multiple of $u_0'$, which is odd. So $1-K_0$ is invertible on even functions, and the contraction principle gives the first statements.
+
+(b) Now we do not assume evenness. We identify functions of $\xi$ with their transforms and put $\ell(v)=\int v\,u_0'\,d\xi$. The equation $(1-K_0)v=h$ means $(1-\partial_\xi^2-f'(u_0))v=(1-\partial_\xi^2)h$. The operator on the left is symmetric with kernel $\R u_0'$, so it is solvable exactly if $\int(1-\partial_\xi^2)h\,u_0'=0$, which fails for $h=u_0'$, where the integral is $\int u_0'^2+u_0''^2>0$. Hence
+\[ (v,\sigma)\mapsto\bigl((1-K_0)v-\sigma u_0',\ \ell(v)\bigr) \]
+is invertible on $\mathcal Z\times\mathbb C$. The estimates in (a) did not use parity. So for small $\eps$ the system consisting of \eqref{mod} with the additional term $\sigma\widehat{u_0'}$ on the right side, and of $\ell(u-u_0)=0$, has exactly one solution $(u,\sigma)$ near $(u_0,0)$. The pair $(u_*,0)$ is a solution: $N_{u_*}$ is even, so $u_*$ solves \eqref{mod}, and $\ell$ vanishes on even functions. Let $u$ be a clean wave near $u_0$. The function $\tau\mapsto\ell(u(\cdot+\tau)-u_0)$ is close in $C^1$ to the one with $u_0$ in place of $u$, whose derivative at $0$ is $\int u_0'^2>0$. So after a small translation $\ell(u-u_0)=0$. As $\eps^{-2}P\hat u=N_u$ in $\cS$, $N_u(\pm k_0)=0$, and $u$ solves the system with $\sigma=0$. Hence $u=u_*$ and $\lambda=0$. Conversely, if $\lambda=0$, \eqref{mod} is \eqref{Eu}.
+\end{proof}
+Theorem~\ref{T:S}(i) is contained in Lemma~\ref{l:mod}.
+
+\subsection{Singularities of the limit wave}
+Put $\mathsf G=(\nu+1)(\nu+2)$. Let $\beta>0$ be the largest number such that $u_0$ is analytic in $|\im\xi|<\beta$. We assume that on $\im\xi=-\beta$ it has either
+\begin{itemize}
+\item[\textbf{(2)}] one singular point $-i\beta$, or
+\item[\textbf{(4)}] two singular points $\pm\alpha-i\beta$, $\alpha>0$.
+\end{itemize}
+We write $\alpha_j-i\beta$ for these points: $\alpha_1=0$ in case (2), and $\alpha_1=\alpha$, $\alpha_2=-\alpha$ in case (4).
+\begin{lemma}\label{l:sing}
+All singularities of $u_0$ in $|\im\xi|\le\beta$ are points where $u_0\to\infty$. There are numbers $v_j\ne0$ with $(v_j\Gamma(\nu))^{p-1}=\nu(\nu+1)/c_p$ such that, as $k\to+\infty$,
+\begin{equation}\label{u0h}\hat u_0(k)=e^{-\beta k}k^{\nu-1}\Bigl(\sum_jv_je^{-i\alpha_jk}+O(k^{-\nu})\Bigr),\qquad [f'(u_0)]^\wedge(k)=e^{-\beta k}k\Bigl(\mathsf G\sum_je^{-i\alpha_jk}+O(k^{-\nu})\Bigr). \end{equation}
+In case \textup{(2)} $v_1$ is real; in case \textup{(4)} $v_2=\bar v_1$, and $p\ge3$.
+\end{lemma}
+\begin{proof}
+Let $f=f_0'$, $f_0(0)=0$; then $u_0'^2=u_0^2-2f_0(u_0)$. As long as $u_0$ stays bounded along a path, the differential equation continues it analytically, and by Painlev\'e's theorem for such equations $u_0$ has a limit in $\mathbb C\cup\{\infty\}$ at the first singular point of a path. Near $u=\infty$, $\int_u^\infty(v^2-2f_0(v))^{-1/2}dv$ is $u^{-(p-1)/2}$ times a convergent power series in $u^{-1}$, without a logarithm, since all powers in the integrand are below $-1$. Inversion gives, with $\tau=-i(\xi-\alpha_j+i\beta)$,
+\[ u_0=C_j\tau^{-\nu}\Bigl(1+\sum_{n\ge1}b_n\tau^{\nu n}\Bigr),\qquad C_j^{p-1}=\frac{\nu(\nu+1)}{c_p},\qquad f'(u_0)=\mathsf G\tau^{-2}(1+O(\tau^\nu)), \]
+where $C_j$ follows from $u''\approx-c_pu^p$ and $\partial_\xi^2=-\partial_\tau^2$, and $\mathsf G=pc_pC_j^{p-1}=p\nu(\nu+1)$ with $p\nu=\nu+2$. Now shift the path in $\hat u_0(k)=\frac1{2\pi}\int u_0e^{-ik\xi}d\xi$ slightly below $\im\xi=-\beta$, with vertical cuts. A term $\tau^{-b}$ gives $k^{b-1}e^{-\beta k-i\alpha_jk}/\Gamma(b)$. This gives \eqref{u0h} with $v_j=C_j/\Gamma(\nu)$. As $u_0$ is real and even, it is real on the imaginary axis, and its values at $\xi$ and $-\bar\xi$ are conjugate. If $p=2$, $u_0=\frac3{2c_2}\sech^2\frac\xi2$, which is case (2).
+\end{proof}
+\section{Asymptotics of \texorpdfstring{$\lambda$}{lambda}}\label{s:asy}
+We assume (H1)--(H3), (R) and case (2) or (4). The aim is Theorem~\ref{t:lam}. The proof compares $\hat u_*$, up to the resonance, with solutions of a limit problem in the variable $z=\eps k$.
+\subsection{The limit problem}
+For functions on $(0,z_1)$ let $(V*W)(z)=\int_0^zV(z')W(z-z')dz'$, and let $N^0[W]$ be $F(0;\cM_1W,\dots,\cM_mW)$ with products replaced by these convolutions and $\cM_i$ acting as multiplication by $\cM_i(z)$. By (H3) $N^0$ contains only the degrees $p$ and $l\ge2p-1$. Consider
+\begin{equation}\label{W} D\,W_j=N^0[W_j]\quad(0<z<z_1),\qquad W_j=z^{\nu-1}\bigl(v_j+O(z^2)\bigr)\quad(z\to0). \end{equation}
+\begin{lemma}\label{l:W}
+Equation \eqref{W} has exactly one solution. The limit $\Lambda_j:=\lim_{z\to z_1}N^0[W_j](z)$ exists and is finite. In case \textup{(2)} $\Lambda:=\Lambda_1$ is real; in case \textup{(4)} $\Lambda_2=\bar\Lambda_1$.
+\end{lemma}
+\begin{proof}
+On $z^{\nu-1}$ the term of degree $p$ with $\cM_i(0)$ gives $c_pv_j^{p-1}\Gamma(\nu)^p\Gamma(\nu+2)^{-1}z^{\nu+1}=v_j^0z^{\nu+1}$, by the choice of $v_j$ and $p\nu=\nu+2$; so the leading terms agree. The part linear in a perturbation acts, after division by $z^2$, on $z^{\nu-1+r}$ as the factor
+\begin{equation}\label{fac}\frac{\mathsf G}{(\nu+r)(\nu+r+1)} ,\end{equation}
+which is $1$ for $r=1$ and $\frac{\nu+1}{\nu+3}<1$ for $r=2$. All corrections are relatively $O(z^2)$: for $D$ by (H2), for the multipliers because odd ones occur in pairs, and a term of degree $l\ge2p-1$ gives $z^{l\nu-1}=z^{\nu+1}\cdot z^{\nu(l-p)}$ with $\nu(l-p)\ge2$. So for small $c'$ the contraction principle in the norm $\sup_{(0,c']}z^{-\nu-1}|\cdot|$ gives exactly one solution on $(0,c']$. For larger $z$ we proceed in intervals of length $c'$. If $W$ is known on $(0,r]$, $r\ge c'$, then for $z\in[r,r+c']$ a product of two unknown values does not occur, since both arguments would have to exceed $r$ and their sum $2r\ge r+c'\geq z$. So the unknown part enters $N^0[W]$ linearly, $D>0$, and the equation is a linear Volterra equation on this interval. At $z_1$, $W_j$ has at most a simple pole. In a convolution of $l\ge p$ factors only one can have its argument near $z_1$, and the product of the others is $O(y^{(l-1)\nu-1})=O(y)$ in $y=z-z'$, which compensates the pole. The sum over $l$ converges like a series $\sum C^lz^{l\nu}/\Gamma(l\nu)$. So the limit exists. The last statement holds because the coefficients of \eqref{W} are real: a pair of odd multipliers has a real product.
+\end{proof}
+
+\begin{theorem}\label{t:lam}
+As $\eps\to0$,
+\begin{equation}\label{lam}\lambda(\eps)=\eps^{-1-\nu}e^{-\beta k_0}\Bigl(\sum_j\Lambda_je^{-i\alpha_jk_0}+o(1)\Bigr). \end{equation}
+So the bracket is $\Lambda+o(1)$ in case \textup{(2)} and $2|\Lambda_1|\cos(\alpha k_0-\arg\Lambda_1)+o(1)$ in case \textup{(4)}.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{T:S} from Theorem~\ref{t:lam}]
+(ii) $\lambda\ne0$ for small $\eps$, and Lemma~\ref{l:mod}(b) applies. (iii) $k_0(\eps)$ is continuous and tends to infinity as $\eps\to0$. Fix a small $\theta>0$. When $\alpha k_0-\arg\Lambda_1$ passes from $n\pi+\frac\pi2-\theta$ to $n\pi+\frac\pi2+\theta$, the main term changes sign and has modulus $2|\Lambda_1|\sin\theta$ at both ends. For large $n$ the real continuous function $\lambda$ has a zero in between, and Lemma~\ref{l:mod}(b) gives a clean wave. As $\theta$ is arbitrary, the law follows. Conversely, a clean wave has $\lambda=0$, so the cosine is $o(1)$.
+\end{proof}
+The rest of the section is the proof of Theorem~\ref{t:lam}. It uses even functions only. $x=|\re k|$ and $z=\eps k$; constants do not depend on $\eps$.
+
+\subsection{Weights and products}\label{s:wei}
+Fix $0<\mu<\frac14\min(1,\beta)$ and $\gamma=\mu/4$. For $R>0$ let $j=(x-R)_+$ and
+\[ \varpi_R(k)=e^{-\beta x+\mu j}(1+\gamma j)^{-2},\qquad(1+\gamma j)^2\le4e^{\mu j/2}. \]
+Let $k=k'+k''$. Up to constants:
+\begin{itemize}
+\item[(w1)] if $\re k',\re k''\in[0,R]$, then $e^{-\beta x}\le e^{-\mu j/2}\varpi_R(k)$;
+\item[(w2)] if $\re k'>R\ge\re k''\ge0$, then $\varpi_R(k')\varpi_R(k'')\le e^{-\mu x''/2}\varpi_R(k)$;
+\item[(w3)] the integral of $\varpi_R(k')\varpi_R(k'')$ over $\re k',\re k''>R$ is at most $Ce^{-\mu R/2}\varpi_R(k)$;
+\item[(w4)] if $\re k''=-v<0$, then $\varpi_R(k')\varpi_R(k'')\le e^{-(2\beta-\mu)v}\varpi_R(k)$.
+\end{itemize}
+\begin{lemma}\label{l:prod}
+Let $1/\eps\ge cR$ and let $|h_i|\le C_0(1+\min(x,R))^{\nu-1}\varpi_R$ for $i=1,\dots,l$. Let $M\ge1$ and $M\eps\le\mu/8$. Then
+\[ \eps^{l\nu}|h_1*\dots*h_l|\le\eps^\nu\,C_0\,l^2\Bigl(\frac C{M^\nu}+C\eps^\nu\Bigr)^{l-1}e^{M\eps\min(x,2R)}\,(1+\min(x,R))^{\nu-1}\varpi_R(k), \]
+with $C$ depending on $C_0$, $\mu$, $\nu$.
+\end{lemma}
+\begin{proof}
+At least one variable $k_i$ has $\re k_i\ge x/l$, and for it $(1+\min(x_i,R))^{\nu-1}\le l\,(1+\min(x,R))^{\nu-1}$ if $\nu\le1$; for $\nu\ge1$ the factor $l$ is not needed. There are $l$ choices of $i$. We insert $1\le e^{M\eps x}\prod e^{-M\eps x_i}$ (for variables with positive real part) and integrate over the other $l-1$ variables. Each integral is at most
+\[ C_0\,\eps^\nu\int_0^\infty(1+x_i)^{\nu-1}e^{-M\eps x_i}dx_i\le C(\eps^\nu+M^{-\nu}). \]
+Variables with negative real part are controlled by (w4) and give a factor $O(\eps^\nu)$. For $x>R$ the exponentials in (w1)--(w3) absorb $e^{M\eps(x-R)}\le e^{\mu j/8}$.
+\end{proof}
+For $R\le k_0$ the exponential is bounded when $M$ is fixed. If $M$ is large, and then $\eps$ small, the sum over $l$ of the terms of $F$ converges, uniformly in $\eps$. The factors $(1+|z|)^s$ of the multipliers are carried along with $\hat u_*$, for which we prove bounds with $(1+|z|)^{-s}$. In what follows we discuss a single degree $l$; by this lemma, limits may be taken term by term.
+
+\subsection{Small wave numbers}
+\begin{lemma}\label{l:small}
+If $c_1>0$ is small and $R_1=c_1/\eps$, then for small $\eps$, on $\cS$,
+\[ |\hat u_*-\hat u_0|\le C\,\pi(x)\,\varpi_{R_1}(k)(1+|z|)^{-s},\qquad \pi(x)=\eps^2(1+\min(x,R_1))^{1+\nu}. \]
+\end{lemma}
+\begin{proof}
+We solve \eqref{mod} for $v=\hat u-\hat u_0$ by contraction in this norm.
+
+\emph{Residual.} For $|z|\le c_0$ the residual of $\hat u_0$ is relatively $O(\eps^2+|z|^2)$: this holds for $H$ and for even multipliers; odd ones occur in pairs; a degree $l$ with $p<l<2p-1$ gives relatively $\eps^2(1+x)^{\nu(l-p)}\le\eps^2(1+x)^2$, and a degree $l\ge2p-1$ gives $(\eps(1+x))^{\nu(l-p)}\le C(\eps^2+|z|^2)$, with convergence by Lemma~\ref{l:prod}. Since $\hat u_0=O((1+x)^{\nu-1}e^{-\beta x})$, the residual is at most $C\pi\varpi_{R_1}$; for $x>R_1$ the factor $e^{-\mu j/2}$ is used. For $|z|\ge c_0$ it is exponentially smaller.
+
+\emph{Linear part.} If $|v|\le(1+x)^{1+\nu}e^{-\beta x}$, then by \eqref{u0h} the main part of $e^{\beta k}|K_0v|$ is at most
+\[ \frac1{k^2}\int_0^kG\,r\Bigl|\sum_je^{-i\alpha_jr}\Bigr|(k-r)^{1+\nu}dr . \]
+In case (2) the modulus of the sum is $1$. In case (4) it is $2|\cos\alpha r|$, with mean $\frac4\pi$; as $|\cos\alpha r|-\frac2\pi$ has a bounded primitive, one integrates by parts. So the factor on $k^{1+\nu}$ is, up to $O(k^{-\min(1,\nu)})$,
+\begin{equation}\label{rate}\frac{\nu+1}{\nu+3}\le\frac35\ \text{ in case (2)},\qquad\frac4\pi\cdot\frac{\nu+1}{\nu+3}\le\frac2\pi\ \text{ in case (4)}, \end{equation}
+since $\nu\le2$ in general and $\nu\le1$ in case (4). (Without the mean the factor in case (4) could be $1$.) For complex $k$ the sum grows by at most a factor $e^{\alpha\delta}$, and $\delta$ is small. For $x=R_1+j$ the part with $x'\le R_1$ is at most \eqref{rate} times $(1+(3+\nu)j/R_1)e^{-\mu j/2}\le1$ if $R_1$ is large, and the part with $x'>R_1$ is $O(R_1^{-2})$. So there is $R_2$, independent of $\eps$, such that $K_0$ has norm at most $0.7$ as a map into functions on $x>R_2$. If $1-K_0$ were not invertible on even functions uniformly in $\eps$, there would be $\eps_n\to0$ and $v_n$ of norm one with $v_n-K_0v_n\to0$. By the choice of $R_2$, $\eps_n^{-2}v_n$ does not tend to zero on $x\le R_2$. A limit $v\ne0$ of a subsequence is even and satisfies $v=K_0v$, which was excluded in the proof of Lemma~\ref{l:mod}.
+
+\emph{Other terms.} For $x\le R_1$ a term with $r\ge2$ factors $v$ is at most $C|z|^{2(r-1)}\pi e^{-\beta x}\le Cc_1^2\pi e^{-\beta x}$, and terms of lower degree are smaller by powers of $(1+x)^{-1}$. For $x>R_1$ the weights give the same bound. The corrections of $H$ and $\cM_i$ in the linear part are $O(c_1+\eps)$, and for $|z|\ge c_0$ the division by $P$ gives a factor $O(\eps)$ as in Lemma~\ref{l:mod}. For small $c_1$ we have a contraction. As $\varpi_{R_1}\le Ce^{-(\beta-\mu)x}$, its fixed point is near $u_0$ and equals $\hat u_*$.
+\end{proof}
+
+\subsection{Up to the resonance}
+Let $\mathcal G(k)=1+\dfrac1{\eps(1+|x-k_0|)}$ and, for $R_1\le R\le k_0$,
+\[ Q_\eps(R)=\sup_{k\in\cS,\ x\ge R_1}\frac{|\hat u_*(k)|(1+|z|)^s}{\eps^{1-\nu}\,\mathcal G(k)\,\varpi_R(k)} . \]
+\begin{lemma}\label{l:B}
+There is $C_1$ with $Q_\eps(R)\le C_1$ for $R_1\le R\le k_0$ and small $\eps$.
+\end{lemma}
+\begin{proof}
+$Q_\eps$ is finite and continuous in $R$, and bounded at $R=R_1$ by Lemma~\ref{l:small}. If the claim fails for some large $C_1$, there are $\eps_n\to0$ and $R_n$ with $Q_{\eps_n}(R_n)=C_1$, and we may assume $\eps_nR_n\to z_\infty\in[c_1,z_1]$. We drop $n$. Put
+\[ h(k)=\eps^{\nu-1}e^{\beta k}\hat u_*(k),\qquad h_a(k)=\sum_jW_j(z)e^{-i\alpha_jk},\qquad d=h-h_a . \]
+In these variables a product of $l$ factors $\eps^\nu\hat u_*$ becomes the convolution in $z$ of $l$ factors $h$, and \eqref{E} becomes $Dh=N^0[h]$ up to small terms.
+
+\emph{(i) $d\to0$ uniformly for $\re z\in[\eta,z_\infty-\delta']$, for all $\eta,\delta'>0$.} First insert $h_a$ into the equation. Products with equal phases $e^{-i\alpha_jk'}$ give $\sum_jN^0[W_j]e^{-i\alpha_jk}$. In case (4) there are products with different phases; there the integrand oscillates like $e^{2i\alpha k'}$ in the difference of two variables. The functions $W_j$ are smooth on $(0,z_\infty-\delta']$ with the singularity $z^{\nu-1}$ at $0$, $\nu\le1$, so integration by parts gains $O(\eps^\nu)$ in each degree, and by Lemma~\ref{l:prod} the sum over all degrees tends to $0$. Terms of degree $l<p$ carry the factor $\eps^{\nu(p-l)}$, those with $p<l<2p-1$ a positive power of $\eps$, and parts with a negative variable are $O(\eps^\nu)$. So $h_a$ satisfies the equation up to $o(1)$. Only the known functions $W_j$ have to be split into phases, not $d$.
+
+\emph{Start.} By Lemma~\ref{l:small} and \eqref{u0h}, $|d|\le Cz^{\nu-1}((\eps/z)^\nu+z^2+\eps^2)$ for $C\eps\le z\le c$, while $|h|\le C\eps^{\nu-1}(1+x)^{\nu-1}$ for smaller $z$. Let $\eta_\eps=\eps^\theta$ with $0<\theta<\nu/(\nu+\frac32)$ and
+\[ E=\limsup_{\eps\to0}\ \sup_{\eta_\eps\le z\le c}|d|\,z^{-\nu-1/2}. \]
+On $[\eta_\eps,\eta]$ the quotient is at most $C\eta^{1/2}+o(1)$. On $[\eta,c]$ we use the equation for $d$. The contribution of $[0,\eta_\eps]$ and of the residual tends to zero for fixed $\eta$. The linear part has the kernel $Gr\sum_je^{-i\alpha_jr}$ up to relative errors $O(c)+o(1)$, and its factor on $z^{\nu+1/2}$ is, as in \eqref{rate},
+\begin{equation}\label{rate2} \frac{\mathsf G}{(\nu+\frac32)(\nu+\frac52)}\le0.762\ \text{ in case (2)},\qquad\frac4\pi\cdot\frac{\mathsf G}{(\nu+\frac32)(\nu+\frac52)}\le0.873\ \text{ in case (4)}. \end{equation}
+Terms with several factors $d$ are relatively $O(c^2)$. Hence $E\le\max(C\eta^{1/2},(0.88+Cc)E)$ for every $\eta$, and $E=0$ if $c$ is small. (The power $z^\nu$, for which \eqref{fac} is $1$, is excluded by the weight.)
+
+\emph{Continuation.} If $d\to0$ on $[\eta,c']$, consider $z\le\min(2c',z_\infty-\delta')$. In a term with at least two factors $d$ one argument is at most $z/2$, so the term is $o(1)$ times a linear one. As $D$ is bounded below, $d$ satisfies a linear Volterra inequality with small right side, and Gronwall's lemma gives $d\to0$. Finitely many steps suffice.
+
+\emph{(ii) Uniformly for $\re z\in[\eta,\eps R]$, up to the end also if $z_\infty=z_1$,}
+\begin{equation}\label{Nlim}\eps^{1+\nu}e^{\beta k}N_{u_*}(k)=\sum_jN^0[W_j](z)e^{-i\alpha_jk}+o(1). \end{equation}
+By (i) it remains to consider the part where one argument $z'$ lies in $[z_\infty-\delta',z_\infty]$. There $|h(k')|\le CC_1(1+(|z'-z_1|+\eps)^{-1})$. The product of the other $l-1$ factors, with the coefficient of degree $l$, is at most $C(\eps+|z-z'|)$: for $l\ge p$ because $(l-1)\nu-1\ge1$, and for $l<p$ because
+\[ \eps^{\nu(p-l)}(\eps+|z-z'|)^{(l-1)\nu-1}\le(\eps+|z-z'|)^{(p-1)\nu-1}. \]
+Since $|z-z'|\le2|z_1-z'|$, up to $O(\eps)$, the contribution is at most $CC_1(\delta'+\eps\log\frac1\eps)$. The same holds for $W_j$. Let $\delta'\to0$.
+
+\emph{(iii) All $x>R$.} The part of $N_{u_*}$ in which all variables are at most $R$ is bounded by $\eps^{-1-\nu}\varpi_R(C_N+o(1))$, where $C_N$ depends only on the $W_j$: for $x-R\le J$ by (ii), with absolute values, and for $x-R>J$ by the factor $e^{-\mu j/2}$ in (w1), if $J=J(C_1)$ is large. If some variable exceeds $R$, (w2)--(w4) and the argument of (ii) give at most $\eps^{-1-\nu}\varpi_R\cdot C(C_1)\,\eps^{\min(1,\nu)}\log\frac1\eps$. In a product at most one variable is within $z_1/(2\eps)$ of $k_0$ if $x\le\frac32k_0$, and it is integrated last, after Lemma~\ref{l:prod} has been applied to the others; for larger $x$ the factor $e^{-\mu R/2}$ in (w3) is available. The term with $\lambda$ in \eqref{mod} has a bound of the same form, since the $\chi_\pm$ are Gaussians and $\log\varpi_R$ is Lipschitz.
+
+\emph{(iv) Division.} We have $|P|\ge c$ for $c_1\le|z|\le c_0$, and $|P|\ge c\min(1,|z-z_0|+\eps)(1+|z|)^s$ for $|z|\ge c_0$ outside the discs about $\pm k_0$, where the maximum principle is used. So $|\hat u_*|(1+|z|)^s\le C_V\eps^{1-\nu}\mathcal G\,\varpi_R$ for $x\ge R_1$, where $C_V$ does not depend on $C_1$. If $C_1$ was chosen larger than $C_V$, this contradicts $Q_\eps(R)=C_1$.
+\end{proof}
+\begin{proof}[End of the proof of Theorem~\ref{t:lam}]
+By Lemma~\ref{l:B} with $R=k_0$ the arguments (i) and (ii) apply with $z_\infty=z_1$. At $k=k_0$, \eqref{Nlim} is \eqref{lam}, because $\eps k_0=z_0\to z_1$.
+\end{proof}
+\section{The sign of \texorpdfstring{$\Lambda$}{Lambda}}\label{s:signs}
+\subsection{Pure nonlinearities}
+\begin{lemma}\label{l:sign}
+Suppose that $F(0;\,\cdot\,)=c_py^p$, without multipliers. Let $W$ be the solution of $DW=|c_p|W^{*p}$ with $W=z^{\nu-1}(|v_1|+O(z^2))$. Then $W>0$ on $(0,z_1)$ and $W_j=\zeta_jW$, $\Lambda_j=\zeta_j|c_p|W^{*p}(z_1)\ne0$, where $\zeta_j=v_j/|v_j|$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:sing} $\zeta_j^{p-1}=|c_p|/c_p$, so $c_p(\zeta_jW)^{*p}=\zeta_j|c_p|W^{*p}$, and $\zeta_jW$ solves \eqref{W}. $W$ is positive near $0$. If $z_*<z_1$ were its first zero, then $0=D(z_*)W(z_*)=|c_p|W^{*p}(z_*)>0$. So $W>0$, and $W^{*p}(z_1)>0$ as an integral of a positive function.
+\end{proof}
+\begin{corollary}\label{c:pure}
+Let $P$ satisfy \textup{(H1), (H2), (R)}, and consider $\eps^{-2}P(\eps^2,\eps k)\hat u=[u^m-gu^{2m-1}]^\wedge$ with an integer $m\ge2$ and $g<m/(m+1)^2$. If $0<g<m/(m+1)^2$, there are clean waves near $u_0$ for a sequence $\eps_n\to0$. If $g\le0$, there are none for small $\eps$.
+\end{corollary}
+\begin{proof}
+The function $w=u_0^{-(m-1)}$ satisfies $w'^2=(m-1)^2(w^2-\frac{2w}{m+1}+\frac gm)$. Hence
+\begin{equation}\label{u0m} u_0^{m-1}=\frac{m+1}{1+b\cosh((m-1)\xi)},\qquad b^2=1-\frac{(m+1)^2}mg>0 . \end{equation}
+The singularities are the zeros of the denominator. If $g>0$, then $0<b<1$ and the nearest are $(m-1)\xi=\pm\arcosh\frac1b\pm i\pi$: case (4). If $g\le0$, then $b\ge1$ and they are $(m-1)\xi=\pm i(\pi-\arccos\frac1b)$: case (2). Use Lemma~\ref{l:sign} and Theorem~\ref{T:S}.
+\end{proof}
+\emph{The equation of light.} For $m=3$, $f=u^3-gu^5$ with $0<g<\frac3{16}$: $\nu=\frac12$, $\beta=\frac\pi2$, $\alpha=\alpha(g)$ as in Theorem~\ref{T:A}. On the segment from the real axis to $\alpha-\frac{i\pi}2$, with $y$ the distance from the real axis, $1+b\cosh2\xi=1+\cos2y-ib\sinh(2\alpha)\sin2y$ has nonnegative real part. So the square root in $u_0=2(1+b\cosh2\xi)^{-1/2}$ is the principal one, and near the end point the denominator is $\approx-2i\tau$ up to a positive factor. Hence $\arg v_1=\frac\pi4$ and
+\begin{equation}\label{lamC}\lambda(\eps)=\eps^{-3/2}e^{-\pi k_0/2}\Bigl(2\Lambda\cos\bigl(\alpha k_0-\tfrac\pi4\bigr)+o(1)\Bigr),\qquad\Lambda=|\Lambda_1|>0 . \end{equation}
+
+\subsection{An example with \texorpdfstring{$\Lambda=0$}{Lambda=0}}
+\begin{proposition}\label{p:ex}
+Let $P=(\eps^2+z^2)(1+\eps^2-z^2)$ and $F=(1+5\eps^2)y^2-\frac{10}3y^3$. This equation belongs to the class, with one resonance and case \textup{(2)}, and $y=\frac32\eps^2\sech^2(\eps X/2)$ is a clean wave for every $\eps>0$.
+\end{proposition}
+\begin{proof}
+Let $\sigma=\sech^2(\xi/2)$. Then $\sigma''=\sigma-\frac32\sigma^2$ and $(\sigma^2)''=4\sigma^2-5\sigma^3$. So $(1-\partial_\xi^2)\sigma=\frac32\sigma^2$, and $(1+\eps^2+\eps^2\partial_\xi^2)\frac32\sigma^2=\frac32(1+5\eps^2)\sigma^2-\frac{15}2\eps^2\sigma^3$. With $y=\frac32\eps^2\sigma$ this times $\frac32\eps^4$ is $(1+5\eps^2)y^2-\frac{10}3y^3$. (H3) holds with $p=2$.
+\end{proof}
+Accordingly $W=6z$ solves \eqref{W}: $W*W=6z^3$ and $W*W*W=\frac95z^5$, so $N^0[W]=6z^3-6z^5=(z^2-z^4)W$, and $\Lambda=N^0[W](1)=0$. So the number of singularities alone does not decide.
+
+\subsection{Water waves}\label{s:water}
+Consider steady irrotational waves on water of depth $1$ with Froude number $\mathsf F$ and Bond number $B$ (surface tension divided by density, gravity and the square of the depth), and parametrise the speed by the decay rate $\eps$ of the tail, $\mathsf F^2=(1-B\eps^2)\frac{\tan\eps}\eps$. Map the fluid conformally to a strip of width $1$. Let $y$ be the elevation as a function of the conformal variable $X$, $\hat a=z\coth z\,\hat y$ and $S=(1+a)^2+y'^2$. Bernoulli's law on the surface is
+\begin{equation}\label{bern}\frac12\Bigl(\frac1S-1\Bigr)+\mathsf F^{-2}y-\mathsf F^{-2}B\,\frac{y''(1+a)-y'a'}{S^{3/2}}=0 .\end{equation}
+Divided by $\frac13-B$, this has the form \eqref{E} with
+\[ P=\frac{z\coth z-\mathsf F^{-2}(1+Bz^2)}{\frac13-B},\qquad D(z)=\frac{z\coth z-1-Bz^2}{\frac13-B}, \]
+$p=2$, $\nu=2$, $s=2$, the multipliers $z\coth z$, $iz$, $iz\cdot z\coth z$, $-z^2$, and $c_2=\frac32/(\frac13-B)$; the limit wave is $u_0=(\frac13-B)\sech^2(\xi/2)$, case (2) with $\beta=\pi$. This, and the fact that solutions near $u_0$ give solutions of the Euler equations for small $\eps$, is verified in \cite{Crit}. We have (R): $\bigl(\frac13-B\bigr)D=z^2\bigl(\sum_{n\ge1}\frac2{z^2+n^2\pi^2}-B\bigr)$, and for $0<B<\frac13$ the bracket decreases for $z>0$ from $\frac13-B$ to $-B$, with a nonzero derivative.
+\begin{theorem}\label{t:pos}
+For water, $\Lambda>0$ for every $B\in(0,\frac13)$.
+\end{theorem}
+With Theorem~\ref{T:S}(ii) this proves Corollary~\ref{c:water}.
+\begin{proof}
+It is enough to consider \eqref{bern} without division by $\frac13-B$. In this proof $D=z\coth z-1-Bz^2$.
+
+\emph{The equation.} At $\eps=0$ the Bernoulli condition is $\frac12(S^{-1}-1)+y-B(y''(1+a)-y'a')S^{-3/2}=0$ with $a=(z\coth z)y$ and $S=(1+a)^2+y'^2$. Put $t=iX$, so that $y=\int W(z)e^{zt}dz$, and $\partial=\partial_t$, with symbol $z$. Let
+\[ P=1+(z\coth z+z)y,\qquad Q=1+(z\coth z-z)y . \]
+Then $S=PQ$, $y_t=\frac12(P-Q)$, and, since $z\coth z-z=e^{-2z}(z\coth z+z)$,
+\[ Q(t)=P(t-2) . \]
+With $\rho=\frac12\ln(PQ)$ and $w=\frac12\ln(P/Q)$ the Bernoulli condition becomes
+\begin{equation}\label{uw} \sinh\rho-Bw_t-y\,e^\rho=0 . \end{equation}
+
+\emph{The change of variables.} Define $s$ and $r$ by
+\begin{equation}\label{sr} P=\Bigl(\frac{1+s}{1-s}\Bigr)^2,\qquad r(t)=s(t-2),\quad\text{so that}\quad Q=\Bigl(\frac{1+r}{1-r}\Bigr)^2 . \end{equation}
+Multiplying \eqref{uw} by $\frac12(1-s^2)(1-r^2)$ gives the identity
+\begin{equation}\label{star}
+(s+r)-B(s-r)_t-\frac y2=\frac y2\bigl[(1+s)^2(1+r)^2-1\bigr]-sr(s+r)-B(s_tr^2-r_ts^2).
+\end{equation}
+
+\emph{Transforms.} Let $\hat s(z)$ be the transform of $s$ on $z>0$, and $e(z)=e^{-2z}$, $\varsigma(z)=(1-e^{-2z})/z$. Then $\hat r=e\hat s$. As $P-1=4\sum_{n\ge1}ns^n$ and $y_t=\frac12(P-Q)$,
+\begin{equation}\label{yhat} \hat y=2\varsigma\sum_{n\ge1}n\,(s^n)^\wedge . \end{equation}
+We move the terms with $n\geq2$ in \eqref{yhat} to the right side of \eqref{star}. The left side becomes
+\[ \Bigl[(1+e)-Bz(1-e)-\frac{1-e}z\Bigr]\hat s=\varsigma(z)D(z)\,\hat s , \]
+and $\varsigma D>0$ on $(0,z_1)$. The right side, called $M(z)$, is a sum of iterated convolutions of $\hat s$ with at least two factors.
+
+\emph{Signs.} In $M$ all quadratic terms and all terms of order at least four have nonnegative kernels, because $\hat y$ has positive coefficients in \eqref{yhat}. Negative contributions occur only at third order. We write kernels as symmetric functions of $\zeta_1,\zeta_2,\zeta_3>0$ with sum $z\le z_1$, and $e_i=e(\zeta_i)$, $\varsigma_i=\varsigma(\zeta_i)$. The negative ones are
+\[ -\tfrac13\Bigl[\sum_ie_i+\sum_{i<j}e_ie_j\Bigr]\ \text{ from }-sr(s+r),\qquad -\tfrac B3\sum_i\zeta_ie_je_k\ \text{ from }-Bs_tr^2, \]
+where $\{i,j,k\}=\{1,2,3\}$. The term $+Br_ts^2$ is positive. Among the positive third-order terms is the product of the linear part of $\frac y2$, with symbol $\varsigma$, and $s^2+r^2+4sr$. Its kernel is $\frac13\sum_i\varsigma_i[1+e_je_k+2(e_j+e_k)]$. Since $e^{2\zeta}-1\ge2\zeta$ we have $\varsigma_i\ge2e_i$, and this kernel is at least
+\[ \tfrac13\Bigl[2\sum_ie_i+8\sum_{i<j}e_ie_j\Bigr] . \]
+Finally $D(z)\ge0$ for $z\le z_1$ gives $Bz^2\le z\coth z-1\le z$, hence $B\zeta_i\le Bz\le1$. So the negative kernels add up to at most $\frac13[\sum e_i+2\sum e_ie_j]$ in absolute value, which is less than the positive one.
+
+\emph{Conclusion.} If $\hat s>0$ on $(0,z)$, $z\le z_1$, then $M(z)>0$. By \eqref{yhat} and $W\sim4(\frac13-B)z$ we have $\hat s\sim(\frac13-B)z>0$ near $0$. If $z_*<z_1$ were the first zero of $\hat s$, then $0=\varsigma D\hat s=M(z_*)>0$, a contradiction. So $\hat s>0$ on $(0,z_1)$ and $M(z_1)>0$. Near $z_1$ the poles of $W$ and $2\varsigma\hat s$ agree by \eqref{yhat}, the difference being at most logarithmic. Comparing their coefficients gives $\Lambda=2M(z_1)>0$.
+\end{proof}
+The same holds for $F=y^2$ and every $P$ with one resonance, by Lemma~\ref{l:sign}: for the fifth-order KdV equation, where it is known \cite{AM}, and for Whitham's equation with the symbol $m(z)=\sqrt{(1+Bz^2)\tanh z/z}$, $0<B<\frac13$. There $P$ is a positive multiple of $m(i\eps)-m(z)$, which is analytic for $|\im z|<\frac\pi2$ and grows like $|z|^{1/2}$. For real $z\neq0$, $m(z)=1$ is equivalent to $z\coth z-1-Bz^2=0$. So (H1), (H2) and (R) hold with the same $z_1$ as for water.
+\section{The clean frequencies}\label{s:freq}
+From now on we consider \eqref{NLS}. Now $C,c$ may depend on $g$ and $\om$.
+\subsection{Change of scale}
+\begin{lemma}\label{l:scale}
+Let $\omega_0>0$ and let $a_1,a_2>0$ be defined by $a_1-a_2=1-\eps^2$, $a_1a_2=\eps^2\omega_0$. Put
+\begin{equation}\label{scale}\eps'=\sqrt{a_2/a_1}=\eps\sqrt{\omega_0}\,(1+O(\eps^2)),\qquad g'=g\omega_0 . \end{equation}
+Then $\psi$ solves \eqref{NLS} if and only if $\psi(t,x)=\sqrt{\omega_0}\,\psi'\bigl(\omega_0t,\sqrt{\omega_0/a_1}\,x\bigr)$, where $\psi'$ solves \eqref{NLS} with $(\eps',g')$ in place of $(\eps,g)$.
+\end{lemma}
+\begin{proof}
+With $k=\sqrt{\omega_0/a_1}\,k'$ we have $L_\eps(k)+\omega_0=\omega_0(1+k'^2)(1-\eps'^2k'^2)=\omega_0(L_{\eps'}(k')+1)$, so $L_\eps(k)=\omega_0L_{\eps'}(k')$. And $f_g(\sqrt{\omega_0}\,\psi')=\omega_0^{3/2}f_{g'}(\psi')$.
+\end{proof}
+The frequencies are related by $\omega=\omega_0\omega'$. For $\omega=1$, $u_1$, $\lambda(1)$ and $\chi$ are defined by Section~\ref{s:mod} for example (a), where $k_0=1/\eps$. For other $\omega$ we define $u_\omega$, $\check\chi_\omega$ by Lemma~\ref{l:scale} with $\omega_0=\omega$:
+\[ u_\omega(x)=\sqrt\omega\,u_1'(\sqrt{\omega/a_1}\,x),\qquad \check\chi_\omega(x)=\check\chi'(\sqrt{\omega/a_1}\,x),\qquad\lambda(\omega)=\omega^{3/2}\lambda', \]
+where the prime refers to $(\eps',g')$ and frequency $1$. This gives \eqref{modw}. The decomposition of $L+\omega$ into two factors is unique, so the definition is compatible with further changes of scale: if $\omega=\omega_0\omega'$, the function $u_\omega$ corresponds to $u'_{\omega'}$ and zeros of $\lambda$ to zeros of $\lambda'$. The amplitude, the rate and the times of the main theorems transform as
+\begin{equation}\label{tr} a(\omega)=\sqrt{\omega_0}\,a'(\omega'),\qquad\omega-\omega_*=\omega_0(\omega'-\omega'_*),\qquad T=\kappa A_0^{-2}\iff T'=\omega_0T=\kappa A_0'^{-2},\qquad C_*=C_*' . \end{equation}
+So for each statement near a frequency $\omega_0\in[\om,1]$ we may assume that $\omega_0=1$, if $g$ is allowed to be any number in
+\[ J=[\tfrac12g\om,\ \tfrac1{10}] \]
+and all constants are uniform for $g\in J$. This is a compact interval in $(0,\frac3{16})$, and $\alpha$ is bounded from below on it. Uniformity for $g\in J$ is obtained in the same way everywhere: the estimates with explicit constants are continuous in $g$, and the indirect arguments use sequences $\eps_n\to0$, for which we may in addition assume $g_n\to g\in J$. We allow frequencies up to $1+\eps$, so the parameter $g\omega$ may exceed $\frac1{10}$ by $O(\eps)$. This does no harm, because Lemma~\ref{l:S}, the only source of the bound $\frac1{10}$, holds up to some $g_1>\frac1{10}$.
+
+\subsection{Asymptotics in the frequency}
+\begin{lemma}\label{l:unif}
+Uniformly for $\omega\in[\om,1+\eps]$,
+\begin{equation}\label{lamom}\lambda(\omega)=\omega^{3/2}\,\eps'^{-3/2}e^{-\pi/(2\eps')}\bigl(2\Lambda(g\omega)\cos\Phi(\omega)+o(1)\bigr),\qquad\Lambda(g\omega)\ge c>0, \end{equation}
+with $\eps'$ from \eqref{scale} for $\omega_0=\omega$.
+\end{lemma}
+\begin{proof}
+For fixed $g$ and $\omega=1$ this is \eqref{lamC}. The proof of Theorem~\ref{t:lam} holds for sequences $\eps_n\to0$, $g_n\to g\in J$, if the phase $\alpha(g_n)/\eps_n$ is not replaced by $\alpha(g)/\eps_n$: $g$ enters through $u_0$, $\alpha$ and $W$, which depend continuously on $g$. If the formula were not uniform on $J$, there would be a sequence $g_n$, convergent without loss of generality, that contradicts this. $\Lambda$ is positive and continuous on $J$. For general $\omega$ use \eqref{scale}; the phase $\alpha(g\omega)/\eps'$ differs from $\alpha(g\omega)/(\eps\sqrt\omega)$ by $O(\eps)$.
+\end{proof}
+\emph{The phase is monotone.} From $\cosh2\alpha=b^{-1}$, $b^2=1-\frac{16}3g\omega$, we get $\tanh^22\alpha=\frac{16}3g\omega$. With $y=2\alpha(g\omega)$ this reads $\sqrt\omega=\sqrt{3/(16g)}\tanh y$, so
+\begin{equation}\label{phase}\Phi(\omega)+\frac\pi4=\frac2\eps\sqrt{\frac g3}\;y\coth y . \end{equation}
+As $y\coth y$ increases for $y>0$, $y$ increases with $\omega$, and $y$ is bounded from below on $[\om,1+\eps]$, we have $c/\eps\le\Phi'\le C/\eps$.
+
+\begin{lemma}\label{l:cplx}
+There is $c_0>0$ such that \eqref{lamom} holds uniformly for $\omega=\omega_0+\eps s$ with $\omega_0\in[\om,1]$, $s\in\mathbb C$, $|s|\le c_0$, where $\lambda$, $\Lambda$ and $\Phi$ are continued analytically. For $\omega=1$ and fixed $g$, \eqref{lamC} holds uniformly for $k_0=1/\eps=r+s$, $r\to\infty$ real, $|s|\le c_0$, with $\lambda$ analytic in $s$.
+\end{lemma}
+\begin{proof}
+We go through the proof of Theorem~\ref{t:lam}. Let $c_0\le\delta/8$.
+
+\emph{Complex $k_0$.} The operator is $(1+k^2)(k_0^2-k^2)/k_0^2$. So $\eps$ enters only through $k_0$, and the limit wave and its singularities do not change. In Lemma~\ref{l:mod} the discs about $\pm k_0$ remain in the strip; outside them the lower bounds for the symbol are the same. The Gaussians centred at $\pm k_0$ change by bounded factors. The contraction gives a solution analytic in $s$. The linear operator in Lemma~\ref{l:small} contains only $u_0$, and its rate is unchanged. In Lemma~\ref{l:B} put $z=k/r$; the symbol $D(z)$ changes by $O(1/r)$. This gives \eqref{Nlim} for real $k$ up to $r$. The difference of the two sides of \eqref{Nlim} is analytic and bounded in the strip and $o(1)$ on the real axis to the left of $r$, hence $o(1)$ in $|k-r|\le c_0$ by the two-constants theorem: the harmonic measure of a real segment that ends at $r$ is bounded below in this disc. So we may insert $k=k_0$.
+
+\emph{Complex $\omega$.} By \eqref{scale}, $1/\eps'$ is as before, up to a real factor, and in addition $\im g'=O(c_0\eps)$. The singularities of the limit wave are at $\pm\alpha'\pm\frac{i\pi}2$ with $\im\alpha'=O(c_0\eps)$. So $|e^{\pm i\alpha'k}|\le e^{Cc_0\eps|\re k|}$. For $|\re k|\le2/\eps$ this is at most $e^{2Cc_0}$; for larger $|\re k|$ it is absorbed by the difference between $e^{-\pi|\re k|/2}$ and the slower decay of the weights. The rates \eqref{rate} and \eqref{rate2}, which for $\nu=\frac12$ are $0.546$ and $0.796$, change by $Cc_0$ and stay below one. In the limit problem the phases $e^{\pm i\alpha'k}$ are kept with the complex $\alpha'$: products of equal phases combine exactly, and unequal ones oscillate with the frequency $2\re\alpha'$ and bounded amplitude. The limit function depends continuously on $g'$. The choice of $c_0$ depends only on $\delta$ and on the distance of the rates from $1$, so it is uniform.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{T:A}]
+Divide $\lambda$ by $\omega^{3/2}\eps'^{-3/2}e^{-\pi/(2\eps')}$, which has no zeros. By Lemma~\ref{l:cplx} the quotient $q(s)$ differs from $2\Lambda\cos\Phi(\omega_0+\eps s)$ by $o(1)$ for $|s|\le c_0$, uniformly in $\omega_0$, and by Cauchy's estimate the same holds for the derivatives in $|s|\le c_0/2$. At the zeros of $\cos\Phi$ the derivative of the cosine in $s$ is bounded below in modulus, since $\eps\Phi'\ge c$. Let $\omega_0$ be such a zero. By Rouch\'e's theorem $q$ has for every small fixed $\theta$ exactly one zero in $|s|\le\theta$ if $\eps$ is small. It is simple, and real because $\lambda$ is real for real $\omega$. Away from these zeros $|\cos\Phi|$ is bounded below, so there are no other zeros of $\lambda$; near an end point of $[\om,1]$ the zero may lie outside. The gaps between consecutive zeros of $\cos\Phi$ are $\pi/\Phi'$ at an intermediate point. The rest follows. That $u_\omega$ is the only candidate for a clean wave of frequency $\omega$ near the limit wave is Lemma~\ref{l:mod}(b).
+\end{proof}
+In the same way, for fixed $g$ and $\omega=1$ there is for every large integer $n$ exactly one zero $\eps_n$ of $\lambda$ with $\alpha(g)/\eps_n=n\pi+\frac{3\pi}4+o(1)$, and it is simple.
+
+For later use we note that for a clean $\omega_*$, with $\eps'$ belonging to $\omega_*$,
+\begin{equation}\label{lamprime} c\,\eps^{-5/2}e^{-\pi/(2\eps')}\le|\lambda'(\omega_*)|\le C\eps^{-5/2}e^{-\pi/(2\eps')} . \end{equation}
+\section{Linear estimates}\label{s:lin}
+By Lemma~\ref{l:scale} we consider \eqref{NLS} for frequencies $\omega$ near $1$ and $g\in J$. Put
+\[ \Omega=L+1=(1+k^2)(1-\eps^2k^2),\qquad w_\omega=\partial_\omega u_\omega,\qquad(f_1,f_2)=\re\int f_1\bar f_2\,dx . \]
+The linearisation of $f$ at $u_\omega$ is $V_\omega e=m_1e+m_2\bar e$ with $m_1=2u_\omega^2-3gu_\omega^4$, $m_2=u_\omega^2-2gu_\omega^4$. All functions are even. As $\eps\to0$, $u_1\to u_0$ with $u_0^2=4/(1+b\cosh2x)$, $b=\sqrt{1-\frac{16}3g}$, and $w_1\to w_0=\partial_\omega\bigl(\sqrt\omega\,u_0(\sqrt\omega x;g\omega)\bigr)|_{\omega=1}$.
+
+\subsection{The spectrum of the limit problem}
+Let $L_+=-\partial^2+1-3u_0^2+5gu_0^4$ and $L_-=-\partial^2+1-u_0^2+gu_0^4$.
+\begin{lemma}\label{l:S}
+There is $g_1>\frac1{10}$ such that the following holds for $0<g\le g_1$. Let $\mu\ne0$ be real. A bounded solution of $L_-q=\mu p$, $L_+p=\mu q$ vanishes if \textup{(a)} it decays exponentially, or \textup{(b)} $\mu=\pm1$ and its derivatives decay exponentially.
+\end{lemma}
+So there are no nonzero real eigenvalues, embedded or not, and no resonances at the thresholds. This is not a new fact. Martel \cite{Mar} states in the abstract that there is neither an internal mode nor a resonance, and works with $0<g\le\frac18$ in our notation, but we did not find a separate proof of the statement there. For small $g$, without a number, it is proved by Rialland \cite[Theorem 1, Corollary 2]{Ria}. The transformation is taken from \cite{CGNT,Mar}. We add a short proof with an explicit range, in which the virial identity is applied directly to the stationary system.
+\begin{proof}
+Write $u=u_0$, $\rho=gu^4$ and $S=\partial-u'/u$. Then \cite[Lemma 2]{Mar}
+\[ S^2L_+L_-=M_+M_-S^2,\qquad M_-=-\partial^2+1+\rho,\quad M_+=-\partial^2+1-\tfrac13\rho . \]
+With $v_1=S^2q$ and $v_2=\mu^{-1}M_-v_1$ we have $M_-v_1=\mu v_2$, $M_+v_2=\mu v_1$. Multiply these equations by $2xv_1'+v_1$ and $2xv_2'+v_2$ and add. The right side becomes $2\mu(xv_1v_2)'$, and
+\[ \int2v_1'^2-x\rho'v_1^2+2v_2'^2+\tfrac13x\rho'v_2^2\;dx=0 . \]
+The boundary terms are the limits of $x(v_1^2+v_2^2-2\mu v_1v_2)$. In case (b) $v_i$ tends to constants $c_i$ with $c_1=\mu c_2$, and this is $x(c_1-\mu c_2)^2=0$ up to exponentially small terms. Next multiply by $\frac12\rho v_1$ and $\frac12\rho v_2$ and subtract:
+\[ \tfrac12\int\rho v_2'^2+\bigl(\rho-\tfrac13\rho^2-\tfrac12\rho''\bigr)v_2^2-\rho v_1'^2-\bigl(\rho+\rho^2-\tfrac12\rho''\bigr)v_1^2\;dx=0 . \]
+Add both identities and the integrals of $(s_1v_1^2)'$ and $(s_2v_2^2)'$ with $s_1=\rho(x-u'/u)$, $s_2=-\rho(\frac x3-u'/u)$. As $\rho'=4\rho u'/u$, this gives
+\[ \int(2-\tfrac\rho2)v_1'^2+2s_1v_1v_1'+\tfrac{\rho(1-\rho)}2v_1^2\,dx+\int(2+\tfrac\rho2)v_2'^2+2s_2v_2v_2'+\tfrac{\rho(1-\rho)}6v_2^2\,dx=0 . \]
+Let $l=|u'/u|$. Both integrands are positive definite if, for $x\ge0$,
+\begin{equation}\label{two} \frac{1-\rho}2>\frac{\rho\,(x+l)^2}{2-\rho/2},\qquad \frac{1-\rho}6>\frac{\rho\,(x/3+l)^2}{2+\rho/2}. \end{equation}
+The left sides decrease in $\rho$, and the right sides increase in $\rho$ and $l$. Here $\rho=16g(1+b\cosh2x)^{-2}$ increases with $g$, and $l=b\sinh2x/(1+b\cosh2x)\le\tanh x$. So it is enough to check \eqref{two} for $g=\frac1{10}$ and $l=\tanh x$. These are two inequalities in one variable. For $x\ge4$ they are obvious, since $\rho\le14e^{-4x}$; on $[0,4]$ they were verified by interval arithmetic with $19$ intervals, by two independent programs. This is the only place in the paper where a computer is used in a proof. The smallest differences of the two sides are about $0.114$ and $0.033$. By continuity in $g$ \eqref{two} also holds for $g\le g_1$ with some $g_1>\frac1{10}$.
+
+Hence $v_1=v_2=0$, and $S^2q=0$, so $q$ is a combination of $u$ and $xu$. Since $L_-u=0$, $L_-(xu)=-2u'$ and $L_+u'=0$, we get $\mu^2q=L_+L_-q=0$.
+\end{proof}
+It is well known that $L_-\ge0$ has the kernel $\R u_0$, that $L_+$ has one negative eigenvalue and the kernel $\R u_0'$, and that $(u_0,w_0)>0$ for $w_0=\partial_\omega u_0$ \cite[Section 2.2]{Mar}. So there are no other eigenvalues off the real axis either, and on even functions the generalised kernel is spanned by $iu_0$ and $w_0$.
+
+\subsection{A uniform resolvent estimate}
+In this subsection $\omega=1$, $u_*=u_1$, $V=V_1$, $w=w_1$, $\|f\|_\pm=\|\langle x\rangle^{\pm2}f\|_{L^2}$ and $r=p+iq$. We regard $r$ and $s=\bar r$ as independent; $-\Omega$ then acts on $s$.
+\begin{lemma}\label{l:res0}
+There is $C$ such that for small $\eps$, $g\in J$ and $0<\im\zeta\le1$ every even solution of $(\Omega-V-\zeta)r=F$ satisfies
+\[ \|r\|_-\le C\bigl(\|F\|_++|(p,u_*)|+|(q,w)|\bigr). \]
+\end{lemma}
+\begin{proof}
+Put $D=\sqrt{(1+\eps^2)^2-4\eps^2\zeta}$. Then
+\[ \frac1{\Omega-\zeta}=\frac1D\Bigl(\frac1{k^2-\varrho_1^2}-\frac1{k^2-\varrho_2^2}\Bigr),\qquad \varrho_1^2+\varrho_2^2=\eps^{-2}-1,\quad\varrho_2^2-\varrho_1^2=\frac D{\eps^2}, \]
+and the kernel is $\frac{i}{2D}\bigl(\varrho_1^{-1}e^{i\varrho_1|x|}+\varrho_2^{-1}e^{-i\varrho_2|x|}\bigr)$. By symmetry let $\re\zeta\ge0$. The maximum of $\Omega$ is $\Omega_m=(1+\eps^2)^2/(4\eps^2)$, attained at $k_m^2=(1-\eps^2)/(2\eps^2)$.
+
+\emph{(i) $|\zeta|\le M$.} Suppose there are $\eps_n\to0$, $g_n\to g$, $\zeta_n\to\zeta$ and solutions with $\|r_n\|_-+\|s_n\|_-=1$ while the right sides tend to $0$. The parts with $\varrho_2$ are $O(\eps)$. If $\zeta\ne1$, the parts with $\varrho_1$ converge in norm from $\|\cdot\|_+$ to $\|\cdot\|_-$; as $V$ decays, a subsequence converges to an outgoing solution $\ne0$ of the limit problem. If $\zeta>1$, conservation of the flux shows that it decays exponentially. By Lemma~\ref{l:S} only $\zeta=0$ is possible, and there the solution is a multiple $c\,iu_0$ with $c(u_0,w_0)=0$, a contradiction. If $\zeta=1$, write the kernel for $r$ as $D^{-1}(\frac i{2\varrho_1}+N_{\varrho_1})$, where $N_\varrho$ converges in norm to the kernel $-\frac12|x-y|$. So $r_n=c_n+D^{-1}N_{\varrho_1}G_n+o(1)$ with $G_n=F_n+V r_n$ and $c_n=\frac{i}{2\varrho_1D}\int G_n$. All other terms are bounded, hence so is $c_n$, and $\int G_n\to0$. The limit of a subsequence is bounded, and its derivatives decay exponentially because $\int G=0$. It vanishes by Lemma~\ref{l:S}(b), a contradiction.
+
+\emph{(ii) $|\zeta|\ge M$ and $\eps^2|\zeta-\Omega_m|\ge\delta_1$.} The free kernels are at most $C_{\delta_1}(M^{-1/2}+\eps)$, and a Neumann series applies if $M$ is large.
+
+\emph{(iii) $\eps^2|\zeta-\Omega_m|\le\delta_1$.} These are waves whose group velocity is that of the pulse. The kernel for $s$ is $O(\eps)$, so $s$ can be eliminated. If $|D|\ge N\eps$, the kernel for $r$ is $O(1/N)$. Otherwise let $\tau=\Omega_m-\zeta$; then $D=2\eps\sqrt\tau$, $|\tau|\le N^2/4$ and $\varrho_{1,2}=k_m\mp\sqrt{\tau/2}+o(1)$. Writing $r=e^{ik_mx}a+e^{-ik_mx}\tilde a$ one finds in the limit
+\begin{equation}\label{env}(-2\partial^2+m_1-\tau)a=-h ,\end{equation}
+and the same for $\tilde a$; the terms with $e^{\pm2ik_mx}m_1$ tend weakly to zero. In the limit $m_1=u_0^2(2-3gu_0^2)\ge0$, because $3g\max u_0^2=\frac94(1-b)\le2$ for $b\ge\frac19$, and $b\ge0.68$ for $g\in J$. Hence \eqref{env} has no eigenvalues, and no bounded solution for $\tau=0$, $h=0$, since $\int2|a'|^2+m_1|a|^2=0$. The argument of (i) gives a uniform bound.
+\end{proof}
+
+\subsection{Slowly varying frequency}
+From now on $\|f\|_\pm=\|e^{\pm\delta|x|}f\|_{L^2}$ with a small $\delta>0$. Let
+\begin{equation}\label{win} I=[1-K\eps,1+\eps], \end{equation}
+where $K$ is chosen, uniformly for $g\in J$, so large that $\Phi(1)-\Phi(1-K\eps)>3\pi$. By \eqref{phase} this is possible. Let $\omega(t)\in I$ and $\vartheta(t)=\dot\theta(t)$ be given functions with
+\[ \nu_1:=\sup_t\bigl(|\dot\omega|+|\vartheta-\omega|\bigr)\le A_0\eps^{-C}, \]
+where $A_0$ is exponentially small in $1/\eps$ and at least of the order of $\max_I|\lambda|$, $\max_I|\lambda'|$ up to powers of $\eps$. We treat $e$ and $\bar e$ as independent.
+
+The operator $L+\omega-V_\omega$ has, up to $O(\lambda)$, a two-dimensional generalised kernel. Instead of projecting it away we make it stable. Let $B_\omega$ be an operator of finite rank, with localised functions, such that for the flow of $\mathcal L_\omega=L+\omega-V_\omega+B_\omega$ the components $\sigma_1=(\re e,u_\omega)$, $\sigma_2=(\im e,w_\omega)$ satisfy $\dot\sigma_i=-\sigma_i$. This is possible because $(u_\omega,w_\omega)\ne0$. $B_\omega e$ contains only $\sigma_1,\sigma_2$ and inner products of $e$ with $\lambda\check\chi_\omega$ and $\partial_\omega(\lambda\check\chi_\omega)$. So
+\begin{equation}\label{c:B}\|B_\omega e\|_+\le C(|\sigma_1|+|\sigma_2|)+A_0\eps^{-C}\loc e . \end{equation}
+\begin{lemma}\label{c:l:res}
+There is $C$, independent of $\eps$, $\omega\in I$ and $\zeta$, such that for $0<\im\zeta\le1$ every even solution of $(\mathcal L_\omega-\zeta)r=F$ satisfies $\loc r\le C\|F\|_+$. The same holds for the adjoint operator.
+\end{lemma}
+\begin{proof}
+For $\omega=1$ and with the weights $\langle x\rangle^{\pm2}$ the estimate $\loc r\le C(\|F\|_++|\sigma_1|+|\sigma_2|)$ for $L+\omega-V_\omega$ is Lemma~\ref{l:res0}. The proof there is by contradiction along sequences and works for exponential weights, since $V$ decays exponentially, and for sequences $\omega_n\in I$, because of Lemma~\ref{l:scale}. Now $|\sigma_i|\,|1-i\zeta|\le C\|F\|_+$ and $|1-i\zeta|\ge1$ for $\im\zeta\ge0$, and $B_\omega r$ is controlled by \eqref{c:B}. The adjoint has the transposed resolvent.
+\end{proof}
+By Plancherel's theorem, for $ie_t=\mathcal L_\omega e+F$ with constant $\omega$ and $e(0)=0$,
+\begin{equation}\label{c:planch}\int_0^\infty\loc e^2dt\le C\int_0^\infty\|F\|_+^2dt . \end{equation}
+
+\begin{lemma}\label{c:l:decay}
+Let $S_\omega(\sigma)=e^{-i\sigma\mathcal L_\omega}$ on even functions. There is $C$ with
+\[ \|S_\omega(\sigma)F\|_-\le\eps^{-C}(1+\sigma)^{-3/2}\|F\|_+\qquad(\sigma\ge1,\ \omega\in I). \]
+\end{lemma}
+The power of $\eps^{-1}$ is harmless below, because this lemma is used only for $\sigma\ge\nu_1^{-1/4}$.
+\begin{proof}
+Let $R(\zeta)$ be the resolvent as an operator from $\|\cdot\|_+$ to $\|\cdot\|_-$. The free resolvent can be written with the roots $\pm\varrho_1,\pm\varrho_2$ of $L+\omega=\zeta$. The spectrum of $L+\omega$ has the edges $\omega$ (wave number $0$) and $\Omega_m=O(\eps^{-2})$ (vanishing group velocity). Because of the weights the free resolvent continues analytically across the real axis into a strip, as a function of $\zeta$ away from the edges and of $\sqrt{\zeta-\text{edge}}$ near them, except for the term $c\,(\zeta-\text{edge})^{-1/2}$ of rank one. All bounds are powers of $\eps^{-1}$. Up to the boundary $1-R_{\rm free}(V-B)$ has an inverse bounded by $\eps^{-C}$ by Lemma~\ref{c:l:res}; near an edge one separates the singular term of rank one, as in the proof of Lemma~\ref{l:res0}. By a Neumann series the inverse exists, with a similar bound, also at a distance at most $\eps^{C'}$ below the axis. So $R$ has no poles in this strip.
+
+For $|\zeta|\ge\eps^{-C}$ write $R=R_{\rm free}+R_{\rm free}(V-B)R_{\rm free}+\cdots$. The first term gives the free flow. Its part with large wave numbers has a group velocity bounded below, and integration by parts in $k$, with the exponential weights, gives the decay $\sigma^{-3/2}$ without derivatives of $F$: each integration gains the factor $(\sigma L'(k))^{-1}$, and the weights absorb the powers of $x$. The second term and the rest are $O(\eps^{-C}|\zeta|^{-3/2})$, which is integrable. We shift the contour of the inverse Laplace transform to the lower side of the strip. What remains on it is $O(e^{-\eps^{C'}\sigma})$. Around the edges the integrand is $c_0+c_1\sqrt{\zeta-\text{edge}}+\dots$, without a term $(\zeta-\text{edge})^{-1/2}$, since by Lemma~\ref{c:l:res} $R$ is bounded there; this gives $\sigma^{-3/2}$.
+\end{proof}
+
+\begin{lemma}\label{c:l:slow}
+Let $e$ solve
+\[ ie_t=(L+\vartheta(t))e-V_{\omega(t)}e+B_{\omega(t)}e+F_1+F_2,\qquad0\le t\le T. \]
+Then, with $C$ independent of $\eps$ and $T$,
+\[ \Bigl(\int_0^T\loc e^2dt\Bigr)^{1/2}+\sup_{t\le T}\|e\|_{L^2}\le C\Bigl(\|e(0)\|_{L^2}+\Bigl(\int_0^T\|F_1\|_+^2dt\Bigr)^{1/2}+\int_0^T\|F_2\|_{L^2}dt\Bigr). \]
+\end{lemma}
+The constant must not contain powers of $\eps^{-1}$, since one of the terms in $F_2$ has only the small factor $\kappa$.
+\begin{proof}
+\emph{(i) $e(0)=0$, $F_2=0$.} Divide $[0,T]$ into intervals $J_j$ of length $\ell_1=\nu_1^{-1/4}$, let $F_1=\sum_jF_j$ accordingly, let $\omega_j$ be the value of $\omega$ at a point of $J_j$, and let
+\[ PF_1(t)=-i\sum_j\int_{J_j\cap[0,t]}e^{-i\varphi_j(t,s)}S_{\omega_j}(t-s)F_j(s)\,ds,\qquad\varphi_j(t,s)=\int_s^t(\vartheta-\omega_j)\,dt', \]
+where $\varphi_j$ acts with opposite signs on $e$ and $\bar e$. For $t$ in $J_j$ or in the following interval, $|\varphi_j|\le C\nu_1\ell_1^2=C\nu_1^{1/2}$. There the phase can be dropped with a small error, and \eqref{c:planch} gives a contribution at most $C\|F_j\|_{L^2_t\|\cdot\|_+}$. At each time only two such contributions are present, so their sum is bounded by $C(\sum\|F_j\|^2)^{1/2}$. All other contributions have $t-s\ge\ell_1$. By Lemma~\ref{c:l:decay} and Young's inequality they are at most $\eps^{-C}\ell_1^{-1/2}\|F_1\|$, which is exponentially small relative to $\|F_1\|$.
+
+The function $PF_1$ solves the equation up to the terms
+\[ \bigl(V_{\omega_j}-V_{\omega(t)}-B_{\omega_j}+B_{\omega(t)}\bigr)PF_j\quad\text{and}\quad[\varphi_j,V_{\omega_j}-B_{\omega_j}]\text{-terms}. \]
+They are localised. For near times they carry the factor $C(\nu_1\ell_1+\nu_1^{1/2})$, for the others the factor $\eps^{-C}\ell_1^{-1/2}$. So the error is $EF_1$ with $\|E\|\ll1$, and $P(1-E)^{-1}F_1$ is the solution. This proves the estimate of $\loc e$. As $L+\vartheta-m_1$ is self-adjoint and the other terms are localised,
+\[ \tfrac d{dt}\|e\|^2\le C\loc e^2+C\|F_1\|_+\loc e , \]
+which gives the bound for $\sup\|e\|$.
+
+\emph{(ii) The other data.} The adjoint equation, with time reversed, satisfies the same assumptions. By (i) its solution operator maps $F_1$ with $\int\|F_1\|_+^2<\infty$ into $L^2$ at the final time. By duality the propagator $S(t,s)$ of the original equation satisfies $\int_s^T\loc{S(t,s)\varphi}^2dt\le C\|\varphi\|_{L^2}^2$. Minkowski's inequality gives the bound of $\loc e$ for $e(0)$ and $F_2$. The bound of the supremum follows again from the identity for the mass.
+\end{proof}
+
+\subsection{Starting from the pulse itself}
+The following theorem is not used later. It is the only statement of this paper about the initial value $u_\omega$ without additional radiation.
+\begin{theorem}\label{t:long}
+Let $0<g\le\frac1{10}$, $0<c<\frac\pi8$, $\psi(0)=u_1$ and $\Gamma_0=4\pi^2\eps\lambda(1)^2/(1+\eps^2)$. Then, as $\eps\to0$ with $\lambda(1)\ne0$,
+\[ \|\psi(t)-e^{it}u_1\|_{L^2}^2=\Gamma_0t\,(1+o(1))\qquad\text{uniformly for }\ \eps\log\tfrac1\eps\le t\le e^{c/\eps}. \]
+\end{theorem}
+So the pulse survives at least up to the time $e^{c/\eps}$ with an exponentially small loss.
+\begin{lemma}\label{l:time}
+Let $ir_t=\Omega r-V_1r+F$ with $r(0)=0$, $\sigma_1=(\re r,u_1)$, $\sigma_2=(\im r,w_1)$. With $C$ independent of $T$ and $\eps$,
+\[ \int_0^T\|r\|_-^2dt+\sup_{t\le T}\|r(t)\|_{L^2}^2\le C\int_0^T\bigl(\|F\|_+^2+\sigma_1^2+\sigma_2^2\bigr)dt+C\sup_{t\le T}(\sigma_1^2+\sigma_2^2). \]
+\end{lemma}
+\begin{proof}
+Write the equation with $\cL_1=\Omega-V_1+B_1$ and put $B_1r$ into $F$, using \eqref{c:B}; the part with $\loc r$ has an exponentially small factor. The first estimate and the bound of the supremum follow as in Lemma~\ref{c:l:slow}(i), here with constant frequency.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:long}]
+Write $\lambda=\lambda(1)$, $\check\chi=\check\chi_1$, $\psi=e^{it}(u_1+r)$, $T_\eps=e^{c/\eps}$. Then
+\[ ir_t=\Omega r-\lambda\check\chi-V_1r-\mathcal Q(r),\qquad r(0)=0, \]
+with $\mathcal Q$ of order at least two in $r$.
+
+\emph{The main part.} Let $ir_{0,t}=\Omega r_0-\lambda\check\chi$, $r_0(0)=0$. Then $\hat r_0=\lambda\chi(1-e^{-i\Omega t})/\Omega$ and
+\[ \|r_0\|^2=2\pi\lambda^2\int\chi^2\,\frac{4\sin^2(\Omega t/2)}{\Omega^2}\,dk . \]
+Near $\pm k_0$, $\Omega$ is linear with slope of modulus $2(1+\eps^2)/\eps$ up to a quadratic term with bounded coefficient. The kernel has width $\eps/t$, and each of the two points contributes $\pi t\eps/(1+\eps^2)$ with relative error $O(\frac\eps t\log\frac t\eps+\eps)$. So $\|r_0\|^2=\Gamma_0t(1+o(1))$ for $t/\eps\to\infty$.
+
+\emph{It leaves quickly.} The group velocity on the main part of the support of $\chi$ is of order $1/\eps$ and $\Omega''$ is bounded there. Two integrations by parts give $\|\langle x\rangle^{-2}e^{-i\Omega\tau}\check\chi\|\le C(1+\tau/\eps)^{-2}$ up to the contribution of the wave numbers with $\Omega'=0$. These are at a distance of order $1/\eps$ from $\pm k_0$, where $\chi\le e^{-c'/\eps^2}$, which is negligible for $t\le T_\eps$. Integrating in $\tau$, $\|\langle x\rangle^{-2}r_0(t)\|\le C|\lambda|\eps$.
+
+\emph{Linear part.} Let $r_L$ solve the linear equation with the source $-\lambda\check\chi$. For the operators $L_\pm$ belonging to $u_1$ instead of $u_0$ and to the symbol $\Omega$, \eqref{modw} gives $L_-u_1=-\lambda\check\chi$ and $L_+w=-u_1-\lambda_\omega\check\chi$, so
+\[ \tfrac d{dt}(p,u_1)=-\lambda(q,\check\chi),\qquad \tfrac d{dt}(q,w)=(p,u_1)+\lambda_\omega(p,\check\chi)+\lambda(\check\chi,w). \]
+All terms on the right contain a product of two exponentially small factors $e^{-\pi/(2\eps)}$, up to powers of $\eps$ and $t$. For $t\le T_\eps$ both components $(p,u_1)$, $(q,w)$ of $r_L=p+iq$, with $w=w_1$, are therefore at most $|\lambda|\eps$, and those of $r_0$ are $O(\|r_0\|_-)=O(|\lambda|\eps)$. Lemma~\ref{l:time}, applied to $r_1=r_L-r_0$ with $F=-V_1r_0$, gives $\|r_1\|^2\le C\lambda^2\eps^2(1+t)$. Compared with $\Gamma_0t\ge c\lambda^2\eps t$ this is $O(\eps+\eps/t)$.
+
+\emph{Nonlinear part.} In the same way, for $t\le T_\eps$ the linear flow without source is bounded in $L^2$ by $C(1+t)^{3/2}$ and in $H^1$ by $C\eps^{-C}(1+t)^{5/2}$: one compares it with the free flow, and the two components grow at most like $C(1+t)\|\varphi\|$. Moreover $\|r_L\|_{H^1}\le C|\lambda|\eps^{-C}(1+t)^{1/2}$. Let $r=r_L+r_N$. As long as $\|r\|_{H^1}\le1$, the nonlinear terms are at most $C\eps^{-C}\|r\|_{H^1}^2$ in $H^1$. By Duhamel's formula and a continuity argument,
+\[ \|r_N\|_{H^1}\le C\lambda^2\eps^{-C}(1+t)^{1+\frac52+1} . \]
+This is $o(|\lambda|(\eps t)^{1/2})$ if $|\lambda|t^4\eps^{-C}\to0$, which holds for $t\le T_\eps$ because $4c<\pi/2$.
+\end{proof}
+
+\section{Descent to the next clean frequency}\label{s:descent}
+By Lemma~\ref{l:scale} and \eqref{tr} we may assume $\omega_0=1$ and $g\in J$; all constants are uniform for $g\in J$. Let $I=[1-K\eps,1+\eps]$ be the interval \eqref{win} and
+\[ A_0=\max_I|a|,\qquad c\,\eps^{-1/2}e^{-\pi/(2\eps)}\le A_0\le C\eps^{-1/2}e^{-\pi/(2\eps)}, \]
+where the bounds follow from Lemma~\ref{l:unif} and \eqref{c:G} below. In the original variables $I$ becomes $\omega_0I$, with $\eps'$ in place of $\eps$. As $A_0$ is exponentially small, every fixed positive power of $A_0$ times $\eps^{-C}$ tends to $0$.
+
+\subsection{The law of mass balance}
+\begin{theorem}\label{t:law}
+There are $\kappa_0>0$ and $C$, independent of $\eps$, such that for $0<\kappa\le\kappa_0$ and small $\eps$ the following holds. For every $\omega_0\in[1-(K-1)\eps,1+\eps]$ there is an even initial value with $\|\psi(0)-u_{\omega_0}\|_{L^2}\le A_0^{1/4}\eps^{-C}$, and there are $C^1$ functions $\omega(t),\theta(t)$ with $\omega(0)=\omega_0$, such that, as long as $0\le t\le T=\kappa A_0^{-2}$ and $\omega(t)\in I$,
+\[ \psi=e^{i\theta(t)}u_{\omega(t)}+(\text{emitted wave})+e,\qquad\|e(t)\|_{L^2}\le A_0^{5/4}\eps^{-C}, \]
+where the emitted wave is bounded by $CA_0$, and
+\begin{equation}\label{law} M'(\omega)\,\dot\omega=-\Gamma(\omega)\bigl(1+O(\eps)\bigr)+m(t),\qquad \int_0^T|m|\,dt\le A_0\eps^{-C}. \end{equation}
+\end{theorem}
+The initial value is $u_{\omega_0}$ together with the wave that it would have emitted during the time $A_0^{-3/2}$ before $t=0$, smoothly switched on. If the emission started abruptly at $t=0$, waves with vanishing group velocity would remain near the pulse and decay only like $t^{-1/2}$, and our estimate of the nonlinear terms would not close. The proof takes Sections~\ref{s:near}--\ref{s:pf}. We consider $\omega_0=1$; the other cases are the same.
+
+\subsection{An approximate solution near the pulse}\label{s:near}
+Let $\chi_1$ be an even smooth function with $\chi_1=0$ for $|x|\le1$ and $\chi_1=1$ for $|x|\ge2$.
+\begin{lemma}\label{c:l:near}
+For $\omega\in I$ there are real numbers $G(\omega),\gamma(\omega)$ and a bounded even function $\rho_\omega$,
+\[ \rho_\omega=a(\omega)\,e^{-ik(\omega)|x|}\chi_1+(\text{exponentially decaying}),\qquad (\re\rho_\omega,u_\omega)=(\im\rho_\omega,w_\omega)=0, \]
+such that
+\begin{equation}\label{c:star}(L+\omega+\gamma)(u_\omega+\rho_\omega)-f(u_\omega+\rho_\omega)+a|a|^2e^{-ik|x|}\chi_1=-iG\,w_\omega+(\text{terms }\le A_0^3\eps^{-C}). \end{equation}
+Moreover $\|\rho_\omega\|_\infty\le CA_0$, $|G|+|\gamma|\le A_0^2\eps^{-C}$, each derivative in $\omega$ costs at most a factor $\eps^{-C}$, and
+\begin{equation}\label{c:G} |a(\omega)|=\pi\eps|\lambda(\omega)|(1+O(\eps)),\qquad M'(\omega)G(\omega)=\Gamma(\omega)(1+O(\eps)). \end{equation}
+The terms not written decay exponentially in $x$, except for a multiple of $e^{-ik|x|}\chi_1$ of size $CA_0^5$. If $\lambda(\omega)=0$, then $\rho_\omega=0$ and $G=0$.
+\end{lemma}
+\begin{proof}
+The linear problem is the resolvent equation at the frequency $\zeta=0+i0$, with two additional unknowns $G,\gamma$ that multiply $w_\omega$ and $u_\omega$. Because of $(u_\omega,w_\omega)\ne0$ and Lemma~\ref{c:l:res} it is uniquely solvable under the two conditions of orthogonality. The right side consists of $\lambda\check\chi$, of localised terms with $u\rho^2$, and of $|\rho|^2\rho-a|a|^2e^{-ik|x|}\chi_1$, which is localised as well. A contraction argument gives the first statements. The local term $\lambda\check\chi$ is orthogonal to the kernel up to $O(\lambda^2)$, which gives the bound for $G$ and $\gamma$.
+
+\emph{The amplitude.} To leading order $\rho=\rho_\omega$ is the outgoing solution of $(L+\omega)\rho=V_\omega\rho+\lambda\check\chi_\omega$. The amplitude of $e^{-ik|x|}$ in the outgoing solution of $(L+\omega)\rho=h$, $h$ localised and even, is $2\pi\hat h(k(\omega))/|L'(k(\omega))|$ in modulus, by residues. For $h=\lambda\check\chi_\omega$ this is $\pi\eps|\lambda|(1+O(\eps))$. In particular $\loc\rho=O(\eps\lambda)$, so $V_\omega\rho$ changes $\hat h$ by $O(\eps\lambda)$ only.
+
+\emph{The rate.} For the second formula multiply \eqref{c:star} by the conjugate of $u_\omega+\rho_\omega$, integrate over $|x|<X$ and take imaginary parts. The nonlinear terms are real, the term with $a|a|^2$ contributes $O(XA_0^4)$ to an expression of order $A_0^2/\eps$, and $\im\int(L\rho)\bar\rho$ is half of the flux \eqref{Gam} up to sign. So $G\,(w_\omega,u_\omega)=\frac12GM'=\frac12\Gamma$ up to a relative error $O(\eps)$.
+\end{proof}
+
+\subsection{Averages}\label{c:s:av}
+Let $\omega(t),\theta(t)$ be $C^1$ functions with
+\begin{equation}\label{c:odes}\dot\omega=-G(\omega)+m,\qquad\dot\theta=\omega+\gamma(\omega)+m' .\end{equation}
+The functions $m,m'$ will depend linearly on $e$ at first order, and we have no useful bound for their derivatives. Therefore the emitted wave is built from averages of $\omega$, $\theta$. We need two averages. The phase of the wave must follow $\theta$ closely, which allows only a short average. The rays, along which it travels for a time up to $T$, must be smooth, which requires a long one. (With the short average alone the term with $\partial_s^2\mathcal J$ below could not be controlled.)
+
+For $t<0$ we extend $\omega$, $\theta$ by the solution of \eqref{c:odes} with $m=m'=0$. For a width $\tau'>0$ let $\mu\ge0$ be smooth, $\operatorname{supp}\mu\subset(0,\tau')$, $\int\mu=1$, $|\mu^{(j)}|\le C\tau'^{-1-j}$, and
+\begin{equation}\label{c:avdef} \mathcal A_{\tau'}\theta(s)=\int\mu(r)\bigl[\theta(s-r)+r\,\omega(s-r)\bigr]dr,\qquad \mathcal A_{\tau'}\omega(s)=\int\mu(r)\,\omega(s-r)\,dr . \end{equation}
+With a fixed large $N$ put
+\begin{gather*} \tau=\eps^{-N},\quad\hat\omega=\mathcal A_\tau\omega,\quad\hat\theta=\mathcal A_\tau\theta;\qquad \tau_c=\eps^{-N}A_0^{-1},\quad\theta_c=\mathcal A_{\tau_c}\theta,\quad\omega_c=\dot\theta_c;\\ r=\hat\theta-\theta_c . \end{gather*}
+From \eqref{c:odes}
+\begin{equation}\label{c:qq} \frac d{ds}\mathcal A_{\tau'}\theta(s)=\int\mu(r)\bigl[\omega+\gamma+m'+r(-G+m)\bigr](s-r)\,dr . \end{equation}
+Since $\omega(s-r)-rG(\omega(s-r))=\omega(s)-\int_{s-r}^sm\,ds'+O(r^2\eps^{-C}A_0^4)$, up to terms with $\int|m|$ and a further factor $r\eps^{-C}A_0^2$, we obtain the following estimates. In all of them the norms are those of $L^2(0,T)$, and $\|m\|$, $\|m'\|$ stand for the parts of $m$, $m'$ that depend on $e$. The other terms come from $G$ and $\gamma$; each derivative of a function of $\omega$ along $\dot\omega=-G$ gives a factor $\eps^{-C}A_0^2$.
+\begin{equation}\label{c:av} \begin{aligned}
+&|\omega-\hat\omega|+|\theta-\hat\theta|\le A_0^2\eps^{-C}+\eps^{-C}\int_{t-\tau}^t(|m|+|m'|)\,ds,\qquad \|\ddot{\hat\omega}\|\le C\tau^{-1}\|m\|+\dots+A_0^4\eps^{-C}T^{1/2},\\
+&\|\dot r\|\le C\tau_c\|m\|+C\|m'\|+A_0^2\eps^{-C}T^{1/2},\qquad \sup|\dot r|\le C\tau_c^{1/2}\|m\|+C\tau^{-1/2}\|m'\|+A_0^2\eps^{-C},\\
+&\|\ddot r\|\le C\|m\|+C\tau^{-1}\|m'\|+\dots+A_0^4\eps^{-C}T^{1/2},\\
+&\|\partial_s^{j}\omega_c\|\le C\tau_c^{1-j}\|m\|+C\tau_c^{-j}\|m'\|+\dots+A_0^{2j}\eps^{-C}T^{1/2}\qquad(j=1,2,3).
+\end{aligned}\end{equation}
+The dots stand for $\|m\|+\|m'\|$ with a factor $\eps^{-C}A_0$ relative to the terms displayed. The derivatives have been put on $\mu$, $r\mu$. In $\ddot r$ the averages of $\dot\omega$ at the two scales appear; their parts with $G$ differ only by $O(A_0^4\eps^{-C})$.
+
+\subsection{Far from the pulse}
+Let $s=s(t,x)$ be defined by
+\[ |x|=|L'(k(\omega_c(s)))|\,(t-s), \]
+the time at which the wave found at $(t,x)$ was emitted, up to a small error. We have $|\partial_\omega L'(k(\omega))|\le C\eps$, $t-s\le C\kappa A_0^{-2}$ and $|\dot\omega_c|\le CA_0^2/\eps+C\tau_c^{-1/2}\|m\|+C\tau_c^{-3/2}\|m'\|$, where the last two terms will be much smaller than $A_0^2$. So $\partial|x|/\partial s=-|L'|(1+O(\kappa))$, and the rays do not cross. Put
+\begin{equation}\label{c:tail}\Psi_{\rm tail}=\varsigma(s)\,a(\hat\omega(s))\,\mathcal J^{-1/2}\exp i\bigl[\theta_c(s)+\omega_c(s)(t-s)-k(\omega_c(s))|x|+r(s)+|a(\hat\omega(s))|^2(t-s)\,(1+O(A_0^2))\bigr], \end{equation}
+where
+\[ \mathcal J=-\frac{\partial|x|/\partial s}{|L'(k(\omega_c(s)))|}=1-(t-s)\,\partial_s\log|L'(k(\omega_c(s)))|=1+O(\kappa) \]
+is the factor of spreading, and the last term in the phase is its shift by the self-interaction of the emitted wave, which is at most $C\kappa$. Note that $\theta_c+r=\hat\theta$. The function $\varsigma$ is a smooth cut-off: with
+\[ \ell=A_0^{-3/2},\qquad \varsigma=0\ \text{ for }s\le-2\ell,\qquad\varsigma=1\ \text{ for }s\ge-\ell,\qquad|\varsigma^{(j)}|\le C\ell^{-j}. \]
+At $t=0$ the tail has length $O(\ell/\eps)$, hence the $L^2$ norm $CA_0(\ell/\eps)^{1/2}=A_0^{1/4}\eps^{-C}$.
+
+\emph{The remainder.} Without the factors $\varsigma a(\hat\omega)$ and $e^{ir}$, and without the self-interaction, \eqref{c:tail} is the usual approximation by rays with the phase $S=\theta_c+\omega_c(t-s)-k(\omega_c)|x|$. Because of $\dot\theta_c=\omega_c$ and $k'(\omega)=1/|L'(k(\omega))|$ one has $\partial_tS=\omega_c(s)$ and $\partial_{|x|}S=-k(\omega_c(s))$ exactly, and $\mathcal J^{-1/2}$ satisfies the transport equation. A function of $s$ alone is constant along the rays. So multiplication by $b(s)=\varsigma a(\hat\omega)e^{ir}$ gives no term of first order. As $L$ is a polynomial, $L(D)(bv)=\sum_n\frac1{n!}(D^nb)\,L^{(n)}(D)v$ is a finite sum. There remain products with at least two derivatives with respect to $s$ of the quantities $\varsigma$, $a(\hat\omega)$, $r$, $\mathcal J$, $\omega_c$. Since $\partial_xs=O(\eps)$ and $L''=O(1)$ at $k(\omega)$, they are bounded by
+\begin{equation}\label{c:rem}\begin{aligned} &C\eps^2\bigl(|\partial_s^2(\varsigma a)|+|a||\ddot r|+|a|\dot r^2+|\partial_s(\varsigma a)||\dot r|\bigr)\\ &\quad+\eps^{-C}\bigl(|a|(|\partial_s^2\mathcal J|+|\partial_s\mathcal J|^2+|\dot\omega_c||\partial_s\mathcal J|)+(|\partial_s(\varsigma a)|+|a||\dot r|)(|\partial_s\mathcal J|+|\dot\omega_c|)\bigr)\end{aligned} \end{equation}
+and smaller terms, which contain a third derivative or a further factor of the same kind. Here
+\begin{equation}\label{c:J2} |\partial_s\mathcal J|\le\eps^{-C}\bigl(|\dot\omega_c|+T(|\ddot\omega_c|+\dot\omega_c^2)\bigr),\qquad |\partial_s^2\mathcal J|\le\eps^{-C}\bigl(|\ddot\omega_c|+\dot\omega_c^2+T(|\partial_s^3\omega_c|+|\ddot\omega_c||\dot\omega_c|+|\dot\omega_c|^3)\bigr) . \end{equation}
+The self-interaction terms contribute $A_0^2$ with each derivative; the term $|a|\,|\partial_s^2(|a(\hat\omega)|^2)|(t-s)$ is at most $\eps^{-C}\kappa A_0(|\ddot{\hat\omega}|+\dot{\hat\omega}^2)$. In $L^2_x$ one has $dx=O(\eps^{-1})ds$.
+
+\subsection{Matching}
+Let
+\[ \Psi=e^{i\theta}\bigl(u_\omega+\rho_\omega-a(\omega)e^{-ik(\omega)|x|}\chi_1\bigr)+\chi_1\Psi_{\rm tail}. \]
+The first part is localised. In a region $|x|\le C$ the tail was emitted during the last $O(\eps)$ units of time. At $x=0$ its phase is $\hat\theta$ and its wave number is $k(\omega_c)+k'(\omega_c)\dot r+O(\dot r^2)+\dots=k(\dot{\hat\theta})+\dots$, so that the long average does not enter at first order. By \eqref{c:av} and \eqref{c:qq}
+\begin{equation}\label{c:match}\bigl|\Psi_{\rm tail}-a(\omega)e^{i\theta-ik(\omega)|x|}\bigr|\le(1+|x|)^C\eps^{-C}A_0\Bigl(A_0^2+\int_{t-2\tau}^t(|m|+|m'|)\,ds+\langle|m'|\rangle_\tau+\dot r^2+|\dot\omega_c|\Bigr), \end{equation}
+where $\langle\,\cdot\,\rangle_\tau$ is an average over $(t-\tau,t)$.
+Such differences are multiplied by localised functions or by derivatives of $\chi_1$. They enter with the exponentially small factor $A_0$, and powers of $\eps^{-1}$, including those of $\tau$, do no harm.
+
+The parts of the remainders in \eqref{c:star} and \eqref{c:match} that do not contain $m$, $m'$ or $e$ are, up to $A_0^5\eps^{-C}$, functions of $x$ and $\omega(t)$ only, because along $\dot\omega=-G$ the earlier values are functions of $\omega(t)$. They consist of terms with at least three factors $\lambda$, $a$ or with a factor $\dot\omega$, so they are at most $\eps^{-C}A_0\,a(\omega)^2$. Their components along the kernel are included in $G$ and $\gamma$. This changes $G$ and $\gamma$ by at most $\eps^{-C}A_0\,a(\omega)^2$ and does not affect \eqref{c:G}. (The definition is implicit, since the averages depend on $G$; a contraction with the factor $A_0\eps^{-C}$ gives the solution. It is again a smooth function of $\omega$, and each derivative costs at most a factor $\eps^{-C}$.) So these parts of size $A_0^3$ do not occur in $m$, $m'$.
+
+\subsection{Modulation}\label{c:s:modul}
+Write $\psi=\Psi+e^{i\theta}e$ and determine $\omega,\theta$ by
+\[ (\re e,u_\omega)=(\im e,w_\omega)=0 . \]
+Then
+\begin{equation}\label{c:e} ie_t=(L+\dot\theta)e-V_{\omega(t)}e+F_1+F_2,\qquad e(0)=0 . \end{equation}
+Here $F_1$ is localised. It consists of $-imw_\omega$, $m'u_\omega$ (up to exponentially small corrections), of terms of the type $u\rho e$ and $ue^2$, and of the remainders from Lemma~\ref{c:l:near} and \eqref{c:match}. $F_2$ is not localised. It consists of the terms $|\Psi_{\rm tail}|^2e$, $\Psi_{\rm tail}^2\bar e$, $\Psi_{\rm tail}|e|^2$, $\bar\Psi_{\rm tail}e^2$, $|e|^2e$, of quintic terms, which are smaller, and of the remainder \eqref{c:rem}.
+
+Differentiating the two conditions and using $(L+\omega-V_\omega)$ on $iu_\omega$ and $w_\omega$, where \eqref{modw} leaves only terms with $\lambda$ and $\partial_\omega\lambda$, we get
+\begin{equation}\label{c:m} |m|+|m'|\le\eps^{-C}\bigl(A_0\loc e+\loc e^2\bigr)+A_0^5\eps^{-C},\qquad |m|\le C\eps^{-1}A_0\loc e+\dots,\end{equation}
+up to averages of $|m|+|m'|$ over times at most $2\tau_c$, with the factor $\eps^{-C}A_0^3$ for the long average and $\eps^{-C}A_0^2$ for the short one.
+In the second estimate only the part linear in $e$ is displayed. To derive it, take the derivative of $(\re e,u_\omega)=0$ and insert \eqref{c:e}. The term $((L+\omega-V_\omega)e,iu_\omega)$ reduces by \eqref{modw} to $-\lambda(\im e,\check\chi_\omega)$. The part $-imw_\omega$ of $F_1$ gives $m\,(w_\omega,u_\omega)$, and $(w_\omega,u_\omega)=\frac12M'\ge c$. The other terms linear in $e$ are products $u_\omega\rho_\omega e$ of size $CA_0\loc e$. As $|\lambda|\le C\eps^{-1}A_0$, the second estimate follows.
+
+\subsection{Proof of Theorem~\ref{t:law}}\label{s:pf}
+Let $E(t)$ be the sum of the left sides in Lemma~\ref{c:l:slow} on $[0,t]$ for $e$ and for $\eps^2e_{xx}$. Then $\|e\|_\infty\le\eps^{-C}E$. We assume $E\le A_0^{9/8}$ and show a better bound. By \eqref{c:m}, $\nu_1\le A_0\eps^{-C}$, so Lemma~\ref{c:l:slow} applies to \eqref{c:e}. Because $\sigma_1=\sigma_2=0$ for $e$, the additional term $B_\omega e$ can be put into $F_1$ by \eqref{c:B}, with the factor $A_0\eps^{-C}$.
+
+\emph{The second derivative.} $\eps^2e_{xx}$ satisfies the same equation with the additional term $\eps^2(V_{xx}e+2V_xe_x)$, which is localised and at most $C\eps(\loc e+\loc{\eps^2e_{xx}})$, because $\eps\loc{e_x}\le C(\loc e+\loc{\eps^2e_{xx}})$. Its components are $\eps^2(e,\partial_x^2u_\omega)$ and similar, hence $O(\eps^2)\loc e$. In $\eps^2\partial_x^2(\Psi_{\rm tail}^2\bar e)$ derivatives of the tail produce factors $C/\eps$, which are compensated by $\eps^2$. So this term is at most $CA_0^2(|e|+\eps|e_x|+\eps^2|e_{xx}|)$, without a loss.
+
+\emph{Localised terms.} The terms linear in $e$ contribute at most $A_0\eps^{-C}E$, those quadratic in $e$ at most $\eps^{-C}E^2$. The remainders contribute $A_0^3\eps^{-C}T^{1/2}\le A_0^2\eps^{-C}$.
+
+\emph{Terms that are not localised.} Since $|\Psi_{\rm tail}|\le CA_0$ with $C$ independent of $\eps$,
+\begin{equation}\label{c:key}\int_0^T\bigl\||\Psi_{\rm tail}|^2e\bigr\|+\bigl\|\Psi_{\rm tail}^2\bar e\bigr\|\,dt\le CA_0^2T\,E=C\kappa E . \end{equation}
+This is the term that limits the time $T$. The terms $\Psi_{\rm tail}|e|^2$ and $|e|^2e$ give $\eps^{-C}(TA_0E^2+TE^3)$.
+
+\emph{The remainder of the tail.} The smooth part of \eqref{c:rem}, with $G$ and $\gamma$ only, is at most $\eps^{-C}A_0^5$ at each point and gives $T\,\eps^{-C}A_0^5(T/\eps)^{1/2}\le A_0^2\eps^{-C}$. The switching on gives
+\[ C\,T\,\eps^2A_0\ell^{-2}(\ell/\eps)^{1/2}\le A_0^{-1}\ell^{-3/2}\eps^{-C}=A_0^{5/4}\eps^{-C}. \]
+In the region of the switching $m$ and $m'$ vanish, and the products of $\varsigma'$ with $\dot r$, $\partial_s\mathcal J$ and $\dot\omega_c$ are smaller. The terms with $m,m'$ are estimated by \eqref{c:av} and \eqref{c:m}, that is by $\|m\|\le C\eps^{-1}A_0E+\dots$ and $\|m'\|\le\eps^{-C}A_0E+\dots$, and by $\tau_cA_0=\eps^{-N}$.
+\begin{itemize}
+\item \emph{Terms with $\ddot{\hat\omega}$ and $\ddot r$.} As $|\partial_\omega a|\le C\eps^{-1}A_0$, they are at most
+\[ C\,T\eps^2\eps^{-1/2}\bigl(\eps^{-1}A_0\|\ddot{\hat\omega}\|+A_0\|\ddot r\|\bigr)\le C\,TA_0\,\eps^{3/2}\bigl(\eps^{-C_1}\tau^{-1}A_0E+\eps^{-1}A_0E\bigr)+\dots\le C\kappa\,\eps^{1/2}E+\dots \]
+if $N$ is chosen larger than $C_1+2$.
+\item \emph{Terms with $\dot r^2$.} By \eqref{c:av}, $\|\dot r\|\le\eps^{-C}(E+A_0)$ and $\sup|\dot r|\le\eps^{-C}(A_0^{1/2}E+A_0^2)$. So they are at most $\eps^{-C}TA_0\sup|\dot r|\,\|\dot r\|\le\eps^{-C}(A_0^{-1/2}E^2+A_0^{1/2}E+A_0^2)$.
+\item \emph{Terms with $\dot r\,\partial_sa$.} They are at most $\eps^{-C}TA_0\bigl(A_0^2\|\dot r\|+\|m\|\sup|\dot r|\bigr)\le\eps^{-C}(A_0E+A_0^{1/2}E^2+A_0^2)$.
+\item \emph{The term with $\partial_s^2\mathcal J$.} The factor $T\partial_s^3\omega_c$ gives
+\[ \eps^{-C_2}T\cdot A_0\cdot T\bigl(\tau_c^{-2}\|m\|+\tau_c^{-3}\|m'\|+A_0^6T^{1/2}\bigr)\le\eps^{2N-C_3}E+A_0^2\eps^{-C}, \]
+where $C_3$ does not depend on $N$. This is small if $N$ is large. Here the long average is needed.
+\item \emph{The other terms with $\mathcal J$ and $\omega_c$.} By \eqref{c:av}, $\sup|\dot\omega_c|\le\eps^{-C}(A_0^2+A_0^{3/2}E)$ and $\sup|\ddot\omega_c|\le\eps^{-C}(A_0^4+A_0^{5/2}E)$, while in $L^2_t$ the exponents of $A_0$ are lower by $1$ in the first terms and by $\frac12$ in the second ones. So $\partial_s\mathcal J$ is at most $\eps^{-C}(A_0^2+A_0^{1/2}E)$, in $L^2_t$ at most $\eps^{-C}(A_0+E)$, like $\dot r$. The products of two of these quantities are bounded in the same way as $\dot r^2$ and $\dot r\,\partial_sa$.
+\end{itemize}
+The dots stand for terms with a further factor $A_0$ or $E$ that is not compensated by $T$. All terms without $\kappa$ or $\eps^{2N-C_3}$ are at most $\eps^{-C}(A_0^{1/2}+A_0^{-1/2}E+TA_0E+TE^2)E+A_0^2\eps^{-C}$.
+
+\emph{Conclusion.} Altogether
+\[ E\le(C\kappa+o(1))E+A_0^{5/4}\eps^{-C}+\eps^{-C}\bigl(A_0^{-1/2}E^2+TA_0E^2+TE^3\bigr). \]
+For $E\le A_0^{9/8}$ we have $A_0^{-1/2}E\le A_0^{5/8}$, $TA_0E\le A_0^{1/8}$ and $TE^2\le A_0^{1/4}$. With $C\kappa_0\le\frac14$ this gives $E\le A_0^{5/4}\eps^{-C}<A_0^{9/8}$, and by continuity the bound holds as long as $t\le T$ and $\omega\in I$. Finally, by \eqref{c:m} and the Cauchy--Schwarz inequality,
+\[ \int_0^T|m|\,dt\le\eps^{-C}\bigl(A_0T^{1/2}E+E^2+A_0^5T\bigr)\le A_0\eps^{-C}. \]
+Together with $\dot\omega=-G+m$ and \eqref{c:G} this is \eqref{law}, after $m$ has been multiplied by $M'(\omega)$.\qed
+
+\subsection{Close to a clean frequency}
+Let $\omega_*$ be a zero of $\lambda$ in $I$ and $\sx =\omega-\omega_*$. By Theorem~\ref{T:A} and its proof, Cauchy's estimate and \eqref{c:G},
+\begin{equation}\label{quad}\frac{\Gamma(\omega)}{M'(\omega)}=C_*\sx ^2\Bigl(1+O\bigl(\tfrac \sx \eps\bigr)+O(\eps)\Bigr)\ \ (|\sx |\le2c_1\eps),\qquad C_*=\frac{\Gamma''(\omega_*)}{2M'(\omega_*)},\quad cA_0^2\eps^{-3}\le C_*\le CA_0^2\eps^{-3}, \end{equation}
+with a small $c_1>0$; and $\Gamma\ge c(\theta)A_0^2/\eps$ at all points of $I$ whose distance from the zeros of $\lambda$ is at least $\theta\eps$.
+\begin{proposition}\label{p:above}
+Let $A_0^{1/16}\le \sx _0\le c_1\eps$ and $a_0=A_0\sx _0/\eps$. If the solution is prepared as in Theorem~\ref{t:law}, but with $a_0$ in place of $A_0$ in the length of the initial radiation, and $\omega(0)=\omega_*+\sx _0$, then for $0\le t\le\kappa a_0^{-2}$
+\[ \sx (t)=\frac{\sx _0}{1+\vartheta_0(t)+C_*\sx _0t\,(1+\vartheta(t))},\qquad|\vartheta_0|\le A_0^{1/2},\quad|\vartheta|\le C\tfrac{\sx _0}\eps+o(1). \]
+\end{proposition}
+\begin{proof}
+The pulse radiates less than in Theorem~\ref{t:law}: as long as $0\le \sx \le2\sx _0$, $|a(\omega)|\le Ca_0$. We repeat the proof with $a_0$ in place of $A_0$, with the cut-off length $\ell=a_0^{-3/2}$ and the time $\kappa a_0^{-2}$. However, the derivatives $\partial_\omega a$, $\partial_\omega\lambda$, $\partial_\omega\rho$ are still of the order $A_0\eps^{-C}$. For this reason the short average is now taken over the longer time $\tau=A_0^{-1/4}$; the long one is taken over $\tau_c=\eps^{-N}a_0^{-1}$, and $\tau\ll\tau_c$. We have $|\lambda|\le C\eps^{-1}a_0$, so the part of $m$ linear in $e$ is at most $C\eps^{-1}a_0\loc e$, and each derivative along $\dot\omega=-G$ gives a factor $\eps^{-C}A_0a_0$, where $\tau_cA_0a_0\ll1$. The part of \eqref{c:rem} with $\ddot{\hat\omega}$ is then at most $\kappa\,(\eps/\sx _0)\,\eps^{-C}\tau^{-1}E\le A_0^{1/8}E$. The terms with $\ddot r$, $\dot r^2$, $\partial_s^2\mathcal J$ are bounded as before with $a_0$ in place of $A_0$, by $C\kappa\eps^{1/2}E$, $\eps^{-C}a_0^{-1/2}E^2$ and $\eps^{2N-C}E$, and those with $\dot r\,\partial_sa$ by $\eps^{-C}(A_0E+A_0a_0^{-1/2}E^2)$, up to terms $a_0^{3/2}$ without $E$. The remainder from the matching is at most $A_0^{3/4}a_0^2\eps^{-C}$, in $L^2_t$ at most $A_0^{3/4}a_0\eps^{-C}\ll a_0^{5/4}$. The estimates close as before and give $E\le a_0^{5/4}\eps^{-C}$ and
+\[ \int|m|\,dt\le A_0^{3/4}\eps^{-C}. \]
+The value of $\sx _0/(1+C_*\sx _0t)$ at $t=\kappa a_0^{-2}$ is at least $c\,\eps \sx _0^2/\kappa\ge c\,\eps A_0^{1/8}/\kappa$, which is much larger. Integrating
+\[ \frac{d}{dt}\frac1\sx =C_*\bigl(1+O(\tfrac \sx \eps)+O(\eps)\bigr)-\frac{m}{M'\sx ^2} \]
+we obtain the formula: the last term contributes at most $\sx _0^{-1}\cdot A_0^{3/4}\eps^{-C}\sx _0^{-3}\le \sx _0^{-1}A_0^{1/2}$ to $1/\sx $, which gives $\vartheta_0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{T:B}}
+Let $\omega_0=1$, $\sx =\omega-\omega_*$, $\sx _0=1-\omega_*$. By the choice of $K$, $\omega_*$ and the next lower zero of $\cos\Phi$ are in $I$, at a distance at least $c\eps$ from its lower end. We take $c_1<\frac12$ so small that $|\vartheta|\le\frac12$ in Proposition~\ref{p:above}. ``The solution'' is that of Proposition~\ref{p:above} if $\sx _0\le c_1\eps$, and that of Theorem~\ref{t:law} otherwise.
+
+\emph{(a) $A_0^{1/16}\le \sx _0\le c_1\eps$.} As $a_0\le A_0$, Proposition~\ref{p:above} applies up to the time $T$. It gives $\sx >0$ and $\sx (T)\le2/(C_*T)\le C\eps^3/\kappa$ by \eqref{quad}.
+
+\emph{(b) $\sx _0\ge c_1\eps$ and $1\le\omega^*-c_1\eps$.} As long as $c_1\eps\le \sx \le \sx _0+\eps^2$, $\Gamma\ge cA_0^2/\eps$. By \eqref{law}, $\sx \le \sx _0-ctA_0^2/\eps+A_0\eps^{-C}$, so $\sx =c_1\eps$ is reached at a time $t_1\le C\eps^2A_0^{-2}\le T/2$. After that, as long as $\eps^4\le \sx \le2c_1\eps$,
+\begin{equation}\label{inv}\frac d{dt}\frac1\sx =C_*\Bigl(1+O\bigl(\tfrac \sx \eps\bigr)+O(\eps)\Bigr)-\frac m{M'\sx ^2},\qquad\int_0^T\frac{|m|}{M'\sx ^2}dt\le\eps^{-8}A_0\eps^{-C}=o(1). \end{equation}
+With $c_1$ small the bracket is between $\frac12$ and $2$. Hence $\frac1\sx \ge\frac1{c_1\eps}-o(1)$, so $\sx $ does not reach $2c_1\eps$, and
+\[ \frac1{\sx (t)}\le\frac1{c_1\eps}+2C_*T+o(1)\le\frac C\eps+\frac{C\kappa}{\eps^3}<\eps^{-4}, \]
+so $\sx $ does not reach $\eps^4$. Therefore \eqref{inv} holds up to $t=T$. It gives $\sx (T)>0$ and $\sx (T)\le2/(C_*(T-t_1))+\dots\le C\eps^3/\kappa$.
+
+\emph{(c) $\omega^*-c_1\eps\le1\le\omega^*-C(\kappa)\eps^3$.} Then $\omega^*\le1+c_1\eps$ is in $I$. Let $y=\omega^*-\omega$, $y_0=\omega^*-1$, and let $C_*$ now belong to $\omega^*$. While $\frac12y_0\le y\le c_1\eps$ we have $\dot y\ge\frac34C_*y^2-|m|/M'$. The integral of $|m|$ changes $1/y$ by at most $4y_0^{-2}A_0\eps^{-C}\ll y_0^{-1}$. So $y=c_1\eps$ is reached within the time $2/(C_*y_0)\le2\eps^3/(cA_0^2y_0)\le T/2$ if $C(\kappa)=4/(c\kappa)$. From then on the argument of (b) applies with $T/2$ in place of $T$; it uses only \eqref{law}.
+
+In all cases $\omega(t)\in I$ on $[0,T]$, so Theorem~\ref{t:law} was applicable, and $\sx >0$. The bounds of the initial value, of the emitted wave and of $e$ are those of Theorem~\ref{t:law}, with $a_0\ge A_0^{17/16}$ in place of $A_0$ in case (a). By \eqref{tr} the statement for general $\omega_0$ follows; the lower bound for $\omega_0-\omega_*$ becomes $\omega_0^{31/32}A_0^{1/16}$, which is at most $A_0^{1/16}$.\qed
+\section{A pulse that stays}\label{s:stay}
+In this section we prove Theorem~\ref{T:C}. By Lemma~\ref{l:scale} and \eqref{tr} we may assume that $\omega_*=1$ and $g\in J$; we keep the letter $\omega_*$. From now on $\eps$ and $g$ are fixed, and $C$, $c$ may depend on them. The smallness of $\eps$ is used in two ways only: $\lambda'(\omega_*)$ is exponentially small in $1/\eps$, and in the condition of Lemma~\ref{e:l:W0}. By \eqref{lamprime} and Lemma~\ref{l:unif} both hold for $\eps\le\eps_0$ uniformly in $g\in J$. We write
+\[ u=u_{\omega_*},\quad w=w_{\omega_*},\quad\lambda'=\lambda'(\omega_*)\ne0,\quad\check\chi=\check\chi_{\omega_*},\quad k_*=k(\omega_*),\quad \sV=-L'(k_*)>0 . \]
+$\sV$ is the speed of the emitted wave $e^{i\omega_*t-ik_*|x|}$. By evenness we work on $y=|x|\ge0$ where convenient. $\chi_1$ is the cut-off of Section~\ref{s:near}.
+
+\subsection{Idea}
+Put $\sx (t)=\omega(t)-\omega_*$. Mass balance gives $\dot \sx =-C_*\sx ^2+\dots$, and the pulse emits a wave of amplitude $\approx a_1\sx (t)$ and local wave number $k_*-\sx /\sV$. Far away it obeys a cubic Schr\"odinger equation in the frame that moves with the speed $\sV$. A wave emitted at the time $s$ is changed by dispersion when $t$ is of the order $C_*\sV^2s^2$, that is at a distance of the order $\sqrt t$ from the front $|x|=\sV t$. The usual expansions fail there: their relative error is a power of $C_*$ and does not decrease with $t$. But in this region the problem is self-similar, and we replace the expansion by an exact self-similar solution. All other regions are covered by expansions in powers of $t^{-1}$. This gives an approximate solution with error $O(t^{-M})$ for any $M$. After this a crude estimate for the linearised equation, with growth $(T/t)^{K_1}$ and any finite $K_1$, is sufficient.
+
+\subsection{The expansion near the pulse}\label{e:s:near}
+Write $V_+=f'(u)=3u^2-5gu^4$, $V_-=f(u)/u=u^2-gu^4$, and for complex $\varphi$
+\[ \cL\varphi=(L+\omega_*)\varphi-\cV\varphi,\qquad\cV\varphi=Df(u)\varphi=V_+\re\varphi+iV_-\im\varphi . \]
+$\cL$ is real-linear and symmetric for $\langle\varphi,\psi\rangle=\re\int\varphi\bar\psi$. We have
+\begin{equation}\label{e:ker} \cL(iu)=0,\qquad\cL w=-u-\lambda'\check\chi,\qquad(u,w)=\tfrac12M'(\omega_*)>0 . \end{equation}
+Let $\mathcal X$ be the space of even functions $a\,e^{-ik_*|x|}\chi_1(x)+(\text{exponentially decaying})$, where $\chi_1$ is even, $0$ for $|x|\le1$ and $1$ for $|x|\ge2$, and $\mathcal Y$ the space of exponentially decaying even functions (with a small fixed rate and the usual number of derivatives).
+\begin{lemma}\label{e:l:fred}
+$\cL:\mathcal X\to\mathcal Y$ is a Fredholm operator of index $0$ over $\R$ with kernel $\R\,iu$. Its range consists of the $F$ with $\int u\im F=0$.
+\end{lemma}
+\begin{proof}
+$L+\omega_*$ is invertible from $\mathcal X$ to $\mathcal Y$: the only real zeros $\pm k_*$ of the symbol are simple, and $\mathcal X$ prescribes the outgoing solution. $\cV$ is compact. So the index is $0$. By Lemma~\ref{l:res0} (with $\zeta\to0$), a $\varphi\in\mathcal X$ with $\cL\varphi=0$ satisfies $\loc\varphi\le C'(|(\re\varphi,u)|+|(\im\varphi,w)|)$, with $C'$ independent of $\eps$ and a weighted norm $\loc\cdot$. After subtracting a multiple of $iu$ we have $(\im\varphi,w)=0$. As $w$ is localised, $0=\langle\cL\varphi,w\rangle=\langle\varphi,\cL w\rangle=-(\re\varphi,u)-\lambda'(\re\varphi,\check\chi)$, so $|(\re\varphi,u)|\le C|\lambda'|\loc\varphi$. Since $\lambda'$ is exponentially small in $1/\eps$, $\varphi=0$. The range has codimension $1$ and is contained in the given space, because $u$ is localised and $\cL iu=0$.
+\end{proof}
+
+We look for a formal solution $\psi=e^{i\theta}\Xi(\sx ;y)$, $\dot\theta=\omega_*+\sx $, $\dot \sx =-\mathcal G(\sx )$, with
+\[ \Xi=u+\sum_{n\ge1}\sx ^n\varphi_n,\qquad\mathcal G=\sum_{n\ge2}g_n\sx^n . \]
+The equation is
+\begin{equation}\label{e:near}(L+\omega_*+\sx )\Xi-f(\Xi)=-i\mathcal G(\sx )\,\partial_\sx \Xi . \end{equation}
+\begin{proposition}\label{e:p:near}
+There are unique real $g_n$ and functions $\varphi_n$ with $(\im\varphi_n,w)=0$ of the form
+\[ \varphi_n=\chi_1e^{-ik_*|y|}p_n(|y|)+(\text{exponentially decaying}),\qquad p_n\text{ a polynomial},\ \deg p_n\le n-1, \]
+that solve \eqref{e:near} formally. Moreover $p_1=a_1\ne0$, $M_1:=(\re\varphi_1,u)>0$ and
+\begin{equation}\label{e:Cstar} g_2=C_*:=\frac{\sV|a_1|^2}{M_1}>0 . \end{equation}
+\end{proposition}
+\begin{proof}
+Order $\sx $: $\cL\varphi_1=-u$. The right side is real, so Lemma~\ref{e:l:fred} applies. By \eqref{e:ker}, $\varphi_1=w+\rho_1$ with $\cL\rho_1=\lambda'\check\chi$, up to a multiple of $iu$. By \eqref{c:G} and its proof the amplitude of $\rho_1$ is $|a_1|=\pi\eps|\lambda'|(1+O(\eps))\neq0$; as $\rho_1$ is exponentially small in $1/\eps$, $M_1=\frac12M'(\omega_*)+(\text{exponentially small})>0$.
+
+Order $\sx ^n$, $n\ge2$: $\cL\varphi_n=-\varphi_{n-1}-ig_n\varphi_1+h_n$, where $h_n$ contains $-ig_j(n+1-j)\varphi_{n+1-j}$ for $2\le j<n$ and terms of the Taylor expansion of $f$ at $u$ with at least two factors $\varphi_i$, $i<n$. For large $|y|$ the right side is, up to exponentially decaying terms, $e^{-ik_*|y|}$ times a polynomial, because $f(e^{i\tau}\zeta)=e^{i\tau}f(\zeta)$ and only the terms without $u$ remain. Its degree is at most $n-2$: this is clear for the linear terms, and a product of three (five) factors has degree at most $n-3$ ($n-5$). On polynomials, $e^{iky}(L+\omega_*)e^{-iky}|_{k=k_*}=L(-k_*-i\partial_y)+\omega_*=i\sV'\partial_y+\dots$ with $\sV'=\pm \sV\ne0$ lowers the degree by exactly one and has a right inverse that raises it by one. Subtracting $\chi_1e^{-ik_*|y|}\tilde p_n$ with $\deg\tilde p_n\le n-1$ we are left with an equation $\cL\tilde\varphi=F$, $F\in\mathcal Y$. The condition in Lemma~\ref{e:l:fred} is a real linear equation for $g_n$ with the coefficient $(\re\varphi_1,u)=M_1\ne0$. The solution in $\mathcal X$ adds a constant to $\tilde p_n$.
+
+For \eqref{e:Cstar} integrate the balance of mass of \eqref{e:near} over $|y|<X$. The nonlinear terms do not contribute. To the order $\sx ^2$ the mass is $\|u\|^2+2\sx M_1$, so its derivative is $-2M_1g_2\sx ^2$, and the flux is $2\sV|a_1|^2\sx ^2$. (Exponentially small terms in $X$ and terms $O(X\sx^3)$ are dropped.)
+\end{proof}
+We fix a large $N$ and the solution, for large $t$, of
+\begin{equation}\label{e:xode}\dot \sx =-\sum_{n=2}^Ng_n\sx^n,\qquad\dot\theta=\omega_*+\sx , \end{equation}
+with $\sx >0$, $\sx \to0$. After a translation of time, $\sx $ has an asymptotic expansion
+\[ \sx =\frac\sigma t\Bigl(1+\sum_{1\le m,\ i\le m}c_{m,i}\,t^{-m}\log^it\Bigr),\qquad\sigma:=\frac1{C_*},\qquad\theta-\omega_*t=\sigma\log t+\text{const}+O(t^{-1}\log t), \]
+and the constant can be removed. Let $\Xi_N$ be the sum up to $n=N$, and
+\[ r_N(t,y)=e^{i\theta}e^{-ik_*y}\sum_{n=1}^N\sx^np_n(y) . \]
+For $|y|\le t^{1/4}$, $e^{i\theta}\Xi_N$ satisfies \eqref{NLS} up to an error $O(t^{-N/2})$, and $r_N$ does so as well; the latter is so because outside the pulse the two agree up to exponentially small terms and because the coefficients are polynomials.
+
+\subsection{The radiation far from the pulse}\label{e:s:far}
+\subsubsection{Moving frame and expansions}
+Let $y>0$. Write $\bar r=e^{-i\omega_*t+ik_*y}v(t,Y)$, $Y=y-\sV t$. Then \eqref{NLS} for $r$ becomes
+\begin{equation}\label{e:veq} iv_t=P(D)v+|v|^2v-g|v|^4v,\qquad D=-i\partial_Y,\qquad P(\xi)=\tfrac q2\xi^2+4\eps^2k_*\xi^3+\eps^2\xi^4, \end{equation}
+with $q=12\eps^2k_*^2-2(1-\eps^2)=10+O(\eps^2)$. The equation is defocusing. $P(\xi)>0$ for real $\xi\ne0$, since the discriminant of $P/\xi^2$ is $16\eps^4k_*^2-2\eps^2q=-4\eps^2+O(\eps^4)<0$; and for $\xi>0$ all derivatives $P',P''$ are positive.
+
+By an \emph{expansion} we mean a finite sum of terms with an error of the order of any desired power of $t^{-1}$ if enough terms are taken; the error may be differentiated. In all formal calculations below each step solves an equation for one more term. We use that a formal solution of \eqref{e:veq} is determined by certain free data, so that two expansions with the same data agree. We need \eqref{e:veq} only for $Y\ge-\sV t$.
+
+\subsubsection{Region I, $-\sV t\le Y\le-t^{1/2+\eta/2}$: Taylor series in $t$}
+Consider $v=\sum_{l\ge0}t^lf_l(Y)$ with
+\begin{equation}\label{e:fl} f_{l+1}=\frac{-i}{l+1}\Bigl[Pf_l+\sum f_{i}f_{j}\bar f_{k}-\dots\Bigr],\qquad f_0(Y)=|Y|^{-i\sigma}\sum_{m\ge1}|Y|^{-m}q_m(\log|Y|),\end{equation}
+where the sum is over $i+j+k=l$, the dots stand for the quintic term, and $q_m$ are polynomials. By induction $f_l$ is $|Y|^{-i\sigma}$ times a sum of terms $|Y|^{-m}\log^i|Y|$ with $m\ge1+2l$: $D^2$ raises $m$ by $2$, and a product of three has $m\ge3+2l$. So the terms are bounded by $|Y|^{-1}(t/Y^2)^l$ up to logarithms, and the series is an expansion in Region I.
+\begin{lemma}\label{e:l:left}
+There is a unique $f_0$ of this form for which $\sum t^lf_l(y-\sV t)$, re-expanded for large $t$ and fixed $y$, is the expansion of $v_N:=e^{i\omega_*t-ik_*y}\,\bar r_N$ (for all $N$). We have $|q_1|=\sV|a_1|\sigma$, a constant.
+\end{lemma}
+\begin{proof}
+At $y=0$, $v_N=e^{-i(\theta-\omega_*t)}\sum \sx ^n\overline{p_n(0)}=t^{-i\sigma}\sum_{m\ge1}t^{-m}\tilde q_m(\log t)$. The term $t^lf_l(-\sV t)$ is of relative order $t^{-l}$, so the coefficients $q_m$ are determined recursively, the first by $|q_1|\sV^{-1}=|a_1|\sigma$. Now both sides are formal solutions of \eqref{e:veq} of the form $t^{-i\sigma}\sum_{m\ge1}t^{-m}P_m(\log t,y)$ with polynomials $P_m$. In the variables $(t,y)$ the equation is $VDv=iv_t-(P(D)v+\dots)$ with $D=-i\partial_y$. As $\partial_t$ and the nonlinear terms raise the order in $t^{-1}$, $Dv$ is one order smaller than $v$, and $D^2v$ two orders. So the equation determines $\partial_yP_m$ from the $P_{m'}$ with $m'<m$, and the values at $y=0$ determine the solution.
+\end{proof}
+
+\subsubsection{Region II, $|Y|\le t^{1/2+\eta}$: the self-similar core}
+Let $z=Y/\sqrt t$ and
+\begin{equation}\label{e:core} v=t^{-(1+i\sigma)/2}\sum_{j\ge0}\ \sum_{0\le i\le i(j)}t^{-j/2}\log^it\;W_{j,i}(z) . \end{equation}
+Insert this into \eqref{e:veq}. The cubic and quartic parts of $P$ have the relative orders $t^{-1/2}$, $t^{-1}$, and the quintic term has the relative order $t^{-1}$. For $W_0=W_{0,0}$ we obtain
+\begin{equation}\label{e:W0}\tfrac q2W''-\tfrac i2(zW)'+\tfrac\sigma2W-|W|^2W=0, \end{equation}
+and for $j\ge1$, successively for decreasing $i$, linear equations
+\begin{equation}\label{e:Wj}\tfrac q2W''-\tfrac i2zW'-\tfrac i2(1+i\sigma+j)W-2|W_0|^2W-W_0^2\bar W=S_{j,i}, \end{equation}
+where $S_{j,i}$ depends on the functions found before. In Region I the terms $t^l|Y|^{-m-i\sigma}\log^i|Y|$ become $t^{-(1+i\sigma)/2}\,t^{-j/2}|z|^{-m-i\sigma}$ with $j=m-1-2l\ge0$, up to logarithms. So \eqref{e:fl} prescribes for each $W_{j,i}$ a formal expansion as $z\to-\infty$ in terms $|z|^{-1-j-2l-i\sigma}\log^{i'}|z|$, which solves \eqref{e:W0}, \eqref{e:Wj} formally.
+
+\begin{lemma}\label{e:l:W0}
+Let $\mathsf K=\sV M_1/q$. There is an absolute constant $C_2$ such that, if $C_2(1+\mathsf K)^{C_2}\le\sigma$, \eqref{e:W0} has a solution $W_0$ on $\R$ with the prescribed expansion as $z\to-\infty$, and
+\[ \Bigl||W_0(z)|^2-\frac{\mathsf K}{1+p^{-2}}\Bigr|\le C_2(1+\mathsf K)^{C_2}\sigma^{-1}\min(p^2,1),\qquad z=\sqrt{\sigma q}\,(p-1/p),\quad p>0 . \]
+\end{lemma}
+Here $\mathsf K\le C(g)/\eps$ and $\sigma=1/C_*\ge c\,\eps^{C}e^{\pi/\eps}$, so the condition holds for small $\eps$. This is the only place where smallness is used in this section.
+\begin{proof}
+\emph{Near $-\infty$.} Let $W^{(J)}$ be a partial sum of the prescribed expansion. For the difference one has an equation with the source $O(|z|^{-J})$. The linear equation $\frac q2W''-\frac i2(zW)'+\frac\sigma2W=0$ has solutions that behave like $|z|^{-1-i\sigma}$ and $e^{iz^2/(2q)}|z|^{i\sigma}$. Variation of constants from $-\infty$ and a contraction in the space with the norm $\sup|z|^{J-2}|W|$ on $(-\infty,-z_0]$ give the solution. It does not depend on $J$, since a difference of two would be a solution of a linear equation that is smaller than all its nontrivial solutions.
+
+\emph{Continuation.} Let $z=\sqrt{\sigma q}\,\zeta$, $\zeta=p-1/p$. With $U=(i\sigma)^{-1}W_\zeta$, \eqref{e:W0} is the system
+\[ W_\zeta=i\sigma U,\qquad U_\zeta=i\sigma(\zeta U+W-N)+W,\qquad N=\tfrac2\sigma|W|^2W . \]
+Without $N$ and the last $W$ the exponents are $i\sigma p$ and $-i\sigma/p$. Put $W=A+B$, $U=pA-B/p$, and
+\[ A=\frac p{\sqrt{1+p^2}}\,e^{i\sigma E_+}\mathfrak a_+,\quad B=\frac1{\sqrt{1+p^2}}\,e^{i\sigma E_-}\mathfrak a_-,\qquad E_+=\tfrac{p^2}2+\log p,\quad E_-=-\log p+\tfrac1{2p^2}. \]
+With $E=E_+-E_-$, $E'(p)=(1+p^2)^2/p^3$, a direct calculation gives
+\begin{align*}
+\mathfrak a_+'&=\frac{e^{-i\sigma E}\mathfrak a_-}{1+p^2}-\frac{2i}{p^2(1+p^2)}\bigl|p\mathfrak a_++\mathfrak a_- e^{-i\sigma E}\bigr|^2\bigl(p\mathfrak a_++\mathfrak a_- e^{-i\sigma E}\bigr),\\
+\mathfrak a_-'&=-\frac{e^{i\sigma E}\mathfrak a_+}{1+p^2}+\frac{2i}{p(1+p^2)}\bigl|p\mathfrak a_++\mathfrak a_- e^{-i\sigma E}\bigr|^2\bigl(p\mathfrak a_+ e^{i\sigma E}+\mathfrak a_-\bigr),
+\end{align*}
+where $'=d/dp$. As $p\to0$ the solution found above has $\mathfrak a_-\to0$ and $|\mathfrak a_+|\to r_0$ with $ r_0\sqrt{\sigma q}=|q_1|$, hence $ r_0^2=\sV^2|a_1|^2\sigma/q=\mathsf K$ by \eqref{e:Cstar}.
+
+Suppose that $|\mathfrak a_+|^2\le2\mathsf K$ and $|\mathfrak a_-|\le\min(p^2,1)$ on $(0,p_1)$. In the equation for $\mathfrak a_-$ the terms without $\mathfrak a_-$ are $e^{i\sigma E}$ times functions bounded by $C(1+\mathsf K)^{3/2}(1+p^2)^{-1}$ and $C(1+\mathsf K)^{3/2}p^2(1+p^2)^{-1}$. We integrate by parts, using $1/E'=p^3(1+p^2)^{-2}$ and $|\mathfrak a_+'|\le C(1+\mathsf K)^{3/2}(p+p^{-1}|\mathfrak a_-|\min(1,p))(1+p^2)^{-1}$. Of the terms linear in $\mathfrak a_-$, the one with $|\mathfrak a_+|^2\mathfrak a_-$ has an imaginary coefficient and does not change $|\mathfrak a_-|$; the one with $\mathfrak a_+^2\bar{\mathfrak a}_- e^{2i\sigma E}$ is integrated by parts as well. The terms of higher order in $\mathfrak a_-$ have integrable coefficients, multiplied by $\sup|\mathfrak a_-|$. This yields
+\[ |\mathfrak a_-|\le C(1+\mathsf K)^C\sigma^{-1}\min(p^3,1) . \]
+In $\frac d{dp}|\mathfrak a_+|^2$ the term $-2ip(1+p^2)^{-1}|\mathfrak a_+|^2\mathfrak a_+$ of $\mathfrak a_+'$ gives nothing. All others contain $\mathfrak a_-$ and have the coefficient $C(1+\mathsf K)(1+p^2)^{-1}$ at most, if $|\mathfrak a_-|\le Cp$ for $p\leq 1$ is used. So $||\mathfrak a_+|^2-\mathsf K|\le C(1+\mathsf K)^{C}\sigma^{-1}$. By continuity the bounds hold for all $p$. The formula for $|W_0|^2$ follows.
+\end{proof}
+(A numerical solution of \eqref{e:W0} with $q=1$, $\sigma=40$, $\mathsf K=0.5$ gave $|W_0|^2$ within $0.013\mathsf K$ of $\mathsf K(1+p^{-2})^{-1}$; for $\sigma=5$, $\mathsf K=2$ the solution blew up. So a condition of this kind seems to be necessary. The numbers are not used.)
+
+The equations \eqref{e:Wj} are linear with smooth coefficients. They have solutions on $\R$ with the prescribed expansions at $-\infty$: subtract a partial sum and integrate from $-\infty$; the fundamental solutions grow or decay like powers of $|z|$.
+\begin{lemma}\label{e:l:plus}
+As $z\to+\infty$, each $W_{j,i}$ has an asymptotic expansion in terms
+\begin{equation}\label{e:terms} e^{im\Theta(z)}\,z^{(1-m)(-1-i\mu)}\,z^{b}\log^{i'}z,\qquad m\in\Z,\quad\Theta=\frac{z^2}{2q}+(\sigma-2\mathsf K_\infty)\log z,\quad\mu=\sigma-4\mathsf K_\infty, \end{equation}
+with integers $b$ such that $\varrho:=b+m-1\le3j$, which may be differentiated. Here $\mathsf K_\infty=\lim|W_0|^2$. For given $B>0$ only finitely many terms with $\varrho\ge-B$ occur.
+\end{lemma}
+\begin{proof}
+\emph{(1) Formal solutions.} Insert \eqref{e:terms} into \eqref{e:W0} and \eqref{e:Wj}. The operator on the left multiplies $e^{im\Theta}$ by $-\frac{m^2-m}{2q}z^2+O(1)$. So for $m\ne0,1$ the coefficients are found by division, for decreasing $\varrho$. For $m=1$ and $m=0$ the main part is a first-order operator $\frac i2(z\partial_z-j)$ and $-\frac i2(z\partial_z+1+j)$, respectively, acting on $z^\varrho\log^{i'}z$ after the phases have been removed; the constants in $\Theta$ and $\mu$ cancel the corresponding terms of $|W|^2W$. For $m=1$ write $G_0(a+ib)$ for a perturbation of the leading term $G_0$; then there is the additional term $-2\mathsf K_\infty a$ in the equation for $b$, which is triangular. All other terms lower $\varrho$ by $2$ or more. So formal solutions exist, with powers of $\log z$, and they depend on two free complex numbers, the coefficients at $m=1$, $\varrho=j$ and at $m=0$, $\varrho=-1-j$. (The details are in the proof of Lemma~\ref{e:l:match}, where $t$ is included.)
+
+\emph{The highest power.} In $S_{j,i}$ the cubic part of $P$ contributes a factor $z^3$ at most, applied to $W_{j-1,\cdot}$, the quartic part $z^4$, applied to $W_{j-2,\cdot}$, and in products $j$ and $\varrho$ are added. So if the claim holds for smaller $j$, $S_{j,i}$ contains only $\varrho\le3j$. For $m\ne0,1$ the equation at $\varrho+2$ for $\varrho\in\{3j+1,3j+2,\dots\}$ has no source, so the coefficient is $0$. For $m=0,1$ the only free or resonant powers are $-1-j$ and $j$, which are at most $3j$.
+
+\emph{(2) Actual solutions, $j\ge1$.} Here the expansion of $W_0$ is used; it is shown in (3), which uses only the method of (2). Write $W=e^{i\Theta}h_1+z^{-1-i\mu}h_0$ and $W'=\frac{iz}qe^{i\Theta}h_1+O(z^{-1})$-multiple of $z^{-1-i\mu}h_0$, as in the proof of Lemma~\ref{e:l:W0}. Then $(h_1,h_0)$ satisfies a real-linear system $h'=O(z^{-1})h+(\text{source})$. Hence the fundamental matrix from $z_1$ to $z_2$ is bounded by $C(\max z_i/\min z_i)^{C}$. Take a partial sum of a formal solution of the homogeneous equation with a residual $O(z^{-J})$, $J$ large. Integrating from $+\infty$ we find an actual solution that differs from it by $O(z^{-J+C})$. The four real parameters of the formal solutions give in this way four linearly independent actual solutions, because their leading terms are independent (with $a\ne0$, $b$ grows like $\log z$). So these are all solutions of the homogeneous equation, and each has an expansion. (The solution does not depend on $J$ if $J$ is large.) For the inhomogeneous equation one particular solution is obtained in the same way, and any other differs from it by a solution of the homogeneous equation.
+
+\emph{(3) $W_0$.} By the proof of Lemma~\ref{e:l:W0}, $|\mathfrak a_+|^2$ converges at the rate $O(p^{-1})$, and after an integration by parts in the oscillating terms $p^{2i\mathsf K_\infty}\mathfrak a_+$ and $p^{-4i\mathsf K_\infty}\mathfrak a_-$ converge at the rate $O(p^{-1}\log p)$. Let $W^{(J)}$ be a partial sum of the formal solution of \eqref{e:W0} with these two limits as free numbers, and $d$ the pair $(h_1,h_0)$ for $W_0-W^{(J)}$. Then $d=O(z^{-c})$ with some $c>0$ and
+\[ d'=\mathcal A(z)d+O(z^{-1}|d|^2)+O(z^{-J}), \]
+where $\mathcal A$ is the system of (2) for $j=0$. By (2), $d$ is the sum of a solution of the homogeneous system and of $O(z^{-2c}\log^Cz+z^{-J+C})$; here the inhomogeneous terms are integrated from $+\infty$, and one uses that for $j=0$ the solutions of the homogeneous system behave like constants and logarithms, so that the fundamental matrix is bounded by powers of logarithms. No solution of the homogeneous system except $0$ tends to $0$. So $d=O(z^{-2c}\log^Cz+z^{-J+C})$. Repeating this we reach any power. The derivatives follow from the equations.
+\end{proof}
+Thus the partial sums of \eqref{e:core} are an expansion for $|z|\le t^\eta$ if $\eta<\frac16$. We fix $\eta=\frac1{24}$.
+
+\subsubsection{Region III, $Y\ge t^{1/2+\eta/2}$: long times}
+Let $\vk>0$ be defined by $Y=tP'(\vk)$. In this region $\vk\ge ct^{-1/2+\eta/2}$. We look for
+\begin{equation}\label{e:outer} v=\sum_{m\in\Z}e^{im\phi(t,\vk)}\,t^{-1/2}\sum_{j\ge0,i}t^{-j/2}\,t^{(m-1)i\mu_1}\log^it\;A_{m,j,i}(\vk),\qquad\phi=t\bigl(\vk P'(\vk)-P(\vk)\bigr)-|\mathfrak A(\vk)|^2\log t, \end{equation}
+with $\mu_1=\sigma-2\mathsf K_\infty$ and $\mathfrak A=A_{1,0,0}$, where $A_{m,j,i}=0$ if $j<|m-1|$. For $m=1$, $j=0$ this is the well-known form of solutions of \eqref{e:veq} at large times.
+\begin{lemma}\label{e:l:outer}
+Let $\mathfrak A\in C^\infty(0,\infty)$ vanish for $\vk\ge1$ and have as $\vk\to0$ an expansion $\vk^{i\mu'}\sum_{b\ge0}\vk^b\pi_b(\log\vk)$, $\mu'\in\R$, with polynomials $\pi_b$ and $\pi_0$ constant. Then \eqref{e:outer} can be solved formally. The free data are $\mathfrak A$ and, for $m=0$, an expansion $b(Y)=Y^{-1-i\mu_1}\sum_{l\ge0}Y^{-l}\tilde\pi_l(\log Y)$. The $A_{m,j,i}$ are smooth on $(0,\infty)$ and have expansions at $\vk=0$ in terms $\vk^{b}\log^{i'}\vk$ (times fixed imaginary powers) with $b\ge-j$. The series is an expansion in Region III.
+\end{lemma}
+\begin{proof}
+Since $\phi_t=-P(\vk)+O(t^{-1}\log t)$ and $\phi_Y=\vk+O(t^{-1}\log t)$, a term with the factor $e^{im\phi}$ is multiplied by the linear part $P(D)-i\partial_t$ to leading order by
+\[ d_m(\vk)=P(m\vk)-mP(\vk). \]
+For $m\ge2$, $d_m>0$, because $P(\vk)/\vk$ increases for $\vk>0$. For $m\le-1$, $d_m=P(m\vk)+|m|P(\vk)>0$. At $\vk\to0$, $d_m=\frac q2m(m-1)\vk^2(1+O(\vk))$. So the terms with $m\ne0,1$ are obtained by division from terms already known; since the nonlinear terms carry a factor $t^{-1}$, this produces $(t\vk^2)^{-1}$.
+
+For $m=1$ the leading operator is transport along $\vk=\text{const}$, and the factor $t^{-1/2}$ takes care of the spreading. The coefficient $A=A_{1,j,i}$, $j\ge1$, satisfies an equation
+\[ -\tfrac{ij}2A-2\mathfrak A\re(\bar{\mathfrak A}A)=S,\]
+the logarithm in $\phi$ being responsible for the cancellation of the other terms. $S$ is known (terms with a higher power of the logarithm are found first). The real determinant of the left side is $j^2/4\ne0$: with $A=\mathfrak A(a+ib)$ the equations are triangular, and where $\mathfrak A=0$ the matrix is $-ij/2$. So $A$ is smooth, also where $\mathfrak A$ vanishes. $S$ contains two derivatives in $\vk$ with a factor $t^{-1}$, hence again $(t\vk^2)^{-1}$ near $\vk=0$.
+
+For $m=0$ the leading operator is $-i\partial_t$ at fixed $Y$, that is $-i(\partial_t-\frac{P'}{tP''}\partial_\vk)$, and there is the real potential $2|\mathfrak A(\vk)|^2/t$. The leading term is
+\[ v_0=b(Y)\exp\Bigl(-2i\int_0^t|\mathfrak A(\vk(Y,t'))|^2\frac{dt'}{t'}\Bigr), \]
+where $Y=t'P'(\vk(Y,t'))$; the integrand vanishes for small $t'$, where $\vk\ge1$. For fixed $Y$, $dt'/t'=-P''d\vk/P'$, so the integral depends on $\vk$ only, and as $\vk\to0$ it is $\mathsf K_\infty\log(1/\vk)$ plus an expansion. The next terms are given by integrals of the same kind over known sources; if the integral diverges at $\vk\to0$ or $\infty$ it is started at $\vk=1$. In terms of $t$ and $\vk$, $Y^{-1-l}=t^{-1-l}P'(\vk)^{-1-l}$. This has the form \eqref{e:outer} with $j\ge1$ and singularities $\vk^{-j}$ at most. For $\vk\ge1$ only $m=0$ is present and the series is a Taylor series as in \eqref{e:fl}; there the terms are at most $Y^{-1}(t/Y^2)^l$, up to logarithms and lower-order terms with the higher parts of $P$.
+
+In Region III, $(t\vk^2)^{-1}\le Ct^{-\eta}$ and $t^{-j/2}\vk^{-j}\le Ct^{-j\eta/2}$. So we have an expansion.
+\end{proof}
+
+\subsubsection{Matching}
+We make precise what a formal solution between the Regions II and III is. Let
+\[ \vartheta_1=\frac{z^2}{2q}+(\sigma-2\mathsf K_\infty)\log z-\frac\sigma2\log t,\qquad\vartheta_0=-(\sigma-4\mathsf K_\infty)\log z-\frac\sigma2\log t , \]
+and let $\mathcal D$ be the set of formal series
+\begin{equation}\label{e:D} v=t^{-1/2}\sum_{m\in\Z}e^{i(m\vartheta_1+(1-m)\vartheta_0)}\sum_{j\ge0}\ \sum_{\varrho\le3j}t^{-j/2}z^\varrho\,\Pi_{m,j,\varrho}(\log t,\log z),\end{equation}
+$\varrho\in\Z$, with polynomials $\Pi$, only finitely many $m$ for each $(j,\varrho)$, and with the following terms for $j=0$: $\varrho=0$ occurs only for $m=1$, with a constant $\Pi_{1,0,0}$, $|\Pi_{1,0,0}|^2=\mathsf K_\infty$, and $\varrho=-1$ only for $m=0$. For $z=t^s$, $\frac\eta2\le s\le\eta=\frac1{24}$, a term has the size $t^{-1/2-j/2+s\varrho}$ up to logarithms. Since $\varrho\le3j$, only finitely many terms are larger than a given power of $t^{-1}$.
+
+We order the pairs: $(j',\varrho')$ is \emph{earlier} than $(j,\varrho)$ if $j'<j$, or if $j'=j$ and $\varrho'>\varrho$. For each $j$ the numbers $\varrho$ are bounded from above, so this is a well-ordering and we may use induction.
+\begin{lemma}\label{e:l:match}
+\textup{(a)} A formal solution of \eqref{e:veq} in $\mathcal D$ is determined by $\Pi_{1,0,0}$ and by the following free data. For $m=1$, $\varrho=j\ge1$: the polynomial $\Pi_{1,j,j}$, written as a polynomial in $\log t$ and $\log\bar\vk$ with $\bar\vk=z/\sqrt t$, at $\log t=0$. For $m=0$, $\varrho=-1-j$: the polynomial $\Pi_{0,j,-1-j}$, written in $\log t$ and $\log(z\sqrt t)$, at $\log t=0$.
+
+\textup{(b)} The core series, with the expansions of Lemma~\ref{e:l:plus} inserted, is a formal solution in $\mathcal D$. The series \eqref{e:outer} re-expanded for $\vk\to0$ is one, too, for all data as in Lemma~\ref{e:l:outer} with $|\mathfrak A(0+)|^2=\mathsf K_\infty$ and $\mu'=\sigma-2\mathsf K_\infty$. For a suitable choice of $\mathfrak A$ and $b$ the two coincide term by term.
+\end{lemma}
+\begin{proof}
+(a) Multiply \eqref{e:veq} by $t$. On the component $m$, with the phases removed, the linear part $t(i\partial_t-P(D))$ acts on $t^{-1/2}h(t,z)$ as follows.
+\begin{itemize}
+\item Multiplication by $-\frac{m^2-m}{2q}z^2$. This is the main term for $m\ne0,1$.
+\item A first-order operator that changes neither $j$ nor $\varrho$. For $m=1$ it is $i(t\partial_t+\frac12z\partial_z)$, the derivative at fixed $\bar\vk$; for $m=0$ it is $i(t\partial_t-\frac12z\partial_z-\frac12)$, the derivative of $t^{-1/2}h$ at fixed $Y$. Constants from the logarithmic phases cancel the terms $|\Pi_{1,0,0}|^2$, $2|\Pi_{1,0,0}|^2$ of the cubic part.
+\item Terms that lower $\varrho$ by $2$: $\frac q2\partial_z^2$ and derivatives of the logarithmic phases.
+\item The cubic and quartic parts of $P$: they raise $j$ by $1$ and $2$ and raise $\varrho$ by at most $3$ and $4$.
+\end{itemize}
+In the cubic term the pairs $(j,\varrho)$ and the numbers $m$ are added (with $-m$ for the conjugate factor). The quintic term raises $j$ by $2$. Consider the terms of the equation at $(j,\varrho)$. A coefficient $\Pi_{\cdot,j,\varrho}$ itself enters a cubic product at $(j,\varrho)$ only if the other two factors are $\Pi_{1,0,0}$ or its conjugate. In every other product at $(j,\varrho)$ all three factors are earlier than $(j,\varrho)$ or are among the leading ones: if $(j_1,\varrho_1)+(j_2,\varrho_2)+(j_3,\varrho_3)=(j,\varrho)$ and $j_1=j$, then $j_2=j_3=0$, so $\varrho_2,\varrho_3\le0$ and $\varrho_1\ge\varrho$, with equality only for $\varrho_2=\varrho_3=0$; if $j_1<j$, the factor is earlier.
+
+\emph{$m\ne0,1$.} The terms of the equation at $(j,\varrho+2)$ contain $\Pi_{m,j,\varrho}$ through $-\frac{m^2-m}{2q}z^2$ and otherwise only coefficients at $(j,\varrho+2)$, products of earlier ones, and coefficients with smaller $j$. So $\Pi_{m,j,\varrho}$ is determined. This is done first for each $(j,\varrho)$.
+
+\emph{$m=1$.} On $t^{-j/2}z^\varrho\Pi$, $t\partial_t+\frac12z\partial_z$ is $\frac{\varrho-j}2$ plus a nilpotent operator that lowers the degree in the logarithms. Write $\Pi_{1,j,\varrho}=\Pi_{1,0,0}(a+ib)$. The equation is
+\[ (t\partial_t+\tfrac12z\partial_z)a=S_1,\qquad(t\partial_t+\tfrac12z\partial_z)b+2\mathsf K_\infty a=S_2, \]
+with $S_1$, $S_2$ determined by what was found before. (The products $\Pi_{1,0,0}^2\bar\Pi_{m'}$ have the number $2-m'$, so $m'=1$, and $\Pi_{0}$ does not enter linearly.) If $\varrho\ne j$, there is exactly one solution in polynomials. If $\varrho=j$, the operator is $t\partial_t$ at fixed $\bar\vk$ on polynomials in $\log t$, $\log\bar\vk$. It is onto, and its kernel consists of the polynomials in $\log\bar\vk$. This gives the free data.
+
+\emph{$m=0$.} The products linear in $\Pi_{0,j,\varrho}$ are $2|\Pi_{1,0,0}|^2\Pi_{0,j,\varrho}$, which is cancelled by the phase, and $\Pi_{1,0,0}^2\bar\Pi_{m'}$ with $m'=2$, already known. The operator is $-\frac{j+\varrho+1}2$ plus a nilpotent one. So there is exactly one solution for $\varrho\ne-1-j$, and for $\varrho=-1-j$ the operator is $t\partial_t$ at fixed $Y=z\sqrt t$ on polynomials in $\log t$, $\log Y$.
+
+(b) The core series has the form \eqref{e:D} by Lemma~\ref{e:l:plus}, and the leading terms for $j=0$ are those described there. It solves \eqref{e:veq} formally, because \eqref{e:W0} and \eqref{e:Wj} are satisfied and asymptotic expansions may be inserted and differentiated. In \eqref{e:outer} put $\vk=\frac zq t^{-1/2}(1+c_1zt^{-1/2}+\dots)$. A term $t^{-j'/2}\vk^{b'}$, $b'\ge-j'$, becomes a series of terms $t^{-(j'+b'+k)/2}z^{b'+k}$, $k\ge0$; so $j=j'+b'+k\ge0$ and $\varrho=b'+k\le j$. The phase gives, besides $m\vartheta_1$ and a phase that belongs to $\vartheta_0$, powers of $t^{-1/2}z^3$, $t^{-1}z^4$, \dots\ and of $\log t\,(|\mathfrak A(\vk)|^2-\mathsf K_\infty)$, hence terms with $\varrho\le3j$. For given $(j,\varrho)$ only finitely many terms contribute, since $b'\ge-j'$ and $j'=j-\varrho$ apart from the finitely many choices in the phase. So the series is in $\mathcal D$. In \eqref{e:outer} the free data for $m=1$ are the expansion of $\mathfrak A$ (terms $\vk^b\log^i\vk$ without $\log t$), and for $m=0$ the expansion of $b(Y)$. The map from the coefficients of $\mathfrak A$ to $\Pi_{1,j,j}|_{\log t=0}$ is triangular in $j$ and invertible, because the leading term of $\vk$ is $\bar\vk/q$; the same holds for $b$. So we can prescribe formal expansions of $\mathfrak A$ and $b$ for which the free data are those of the core series. By Borel's lemma, for sums with logarithms, there are functions with these expansions, $\mathfrak A$ vanishing for $\vk\ge1$. By (a) the two formal solutions coincide.
+\end{proof}
+Terms at the ends of the ranges are included: $b$ and $\mathfrak A$ take up exactly the terms $\varrho=-1-j$, $m=0$ and $\varrho=j$, $m=1$, where the first-order operators are not invertible.
+
+\begin{proposition}\label{e:p:far}
+For every $M$ there are $N$ and a function $R(t,y)$, $t\ge t_1$, $y\ge0$, smooth, with
+\begin{enumerate}
+\item[(i)] $\|iR_t-LR+f(R)\|_{H^2(y\ge0)}\le Ct^{-M}$;
+\item[(ii)] $|\partial_y^jR|\le Ct^{-1/2}$ for $j\le 6$, and $|\partial_y^jR|\le Ct^{-1}$ for $0\le y\le\frac12\sV t$; $\|R\|_{H^2}\le C$;
+\item[(iii)] $|\partial_t^i\partial_y^j(R-r_N)|\le Ct^{-M}$ for $0\le y\le t^{1/4}$, $i\le 1$, $j\le6$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By construction the re-expansion of \eqref{e:core} for $z\to-\infty$ is the series of Region I, term by term. In $t^{1/2+\eta/2}\le|Y|\le t^{1/2+\eta}$ both are expansions with the same terms: finitely many terms $t^{-j/2}|z|^{-l}$ remain with an error $O(t^{-M'})$. So partial sums differ by $O(t^{-M'})$ there.
+
+The core series and the series of Region III are matched by Lemma~\ref{e:l:match} below: with the free data chosen there, once and for all and independently of $N$, partial sums differ by $O(t^{-M'})$ in $t^{\eta/2}\le z\le t^\eta$.
+
+We glue partial sums with smooth functions of $\log|z|/\log t$. The residual contains the errors of the expansions and the differences multiplied by derivatives of the cut-offs. This gives $O(t^{-M'})$ at each point of $|Y|\le Ct$. For larger $Y$ the residual is $O(t^{M''}Y^{-2M''-1})$. Hence (i), with $\bar R=e^{-i\omega_*t+ik_*y}v$.
+
+(ii) In Region I, $|v|\le C|Y|^{-1}$; in the others $|v|\le Ct^{-1/2}$. Derivatives in $Y$ do not increase the order, since $\vk$ is bounded where $m=1$ is present. The $L^2$ norm is finite: $\int_{|Y|>\sqrt t}Y^{-2}dY\le Ct^{-1/2}$, and the part $m=1$ occupies the length $Ct$ with the square $Ct^{-1}$. (iii) is Lemma~\ref{e:l:left}.
+
+\emph{The constants.} The functions $f_0$, $W_{j,i}$, $\mathfrak A$, $b$ were chosen independently of $N$. In (ii) all terms after the first are smaller by a power of $t^{-1}$. So the constants in (ii) can be taken independent of $M$ and $N$, if $t\ge t_1(M)$.
+\end{proof}
+The radiation contains, by the choice of $\mathfrak A$, a front part that was not emitted by the pulse for $t\ge t_1$. This is no restriction, because it belongs to the initial value.
+
+\subsection{The approximate solution}
+Let $R$, $\Xi_N$ be as above and
+\[ \Psi(t,y)=e^{i\theta}\Bigl[\Xi_N-\chi_1e^{-ik_*|y|}\sum_{n\le N}\sx ^np_n(|y|)\Bigr]+\chi_1(y)R(t,|y|) . \]
+\begin{lemma}\label{e:l:Psi}
+For every $M$ we can choose $N$ such that $\mathcal E:=i\Psi_t-L\Psi+f(\Psi)$ satisfies $\|\mathcal E(t)\|_{H^2}\le Ct^{-M}$. Put $\tilde\Psi=e^{-i\theta}\Psi$. Then
+\begin{equation}\label{e:DV} Df(\tilde\Psi)-Df(u)=\cV_1(t)+\cV_2(t),\qquad|\partial_y^j\cV_1|\le Ct^{-1}e^{-c|y|},\quad|\partial^j_y\cV_2|\le Ct^{-1}\quad(j\le2), \end{equation}
+and $\tilde\Psi=u+\sx \varphi_1+O(t^{-2}(1+|y|)^C)$ for $|y|\le t^{1/4}$, with the same estimate for derivatives. The constants in \eqref{e:DV} do not depend on $M$ and $N$, if $t\ge t_1(M)$.
+\end{lemma}
+\begin{proof}
+For $|y|\le t^{1/4}$, $\Psi=e^{i\theta}\Xi_N+\chi_1(R-r_N)$, and we use Section~\ref{e:s:near} and Proposition~\ref{e:p:far}(iii). For $|y|\ge t^{1/4}$ the first part of $\Psi$ and its products with $R$ are $O(e^{-ct^{1/4}})$, and we use (i). In \eqref{e:DV} the terms with a factor $u$ or another localised factor form $\cV_1$; here $|R|\le Ct^{-1}$ for $|y|\le\frac12\sV t$ is used. $\cV_2$ contains the terms with at least two factors $R$. The last statement holds because the leading terms $\sx w$, $\sx \rho_1$ and those in Proposition~\ref{e:p:far}(ii) do not depend on $M$.
+\end{proof}
+
+\subsection{Backward estimates}
+\subsubsection{The linear estimate}
+Let $\|F\|_\pm=\|e^{\pm\delta|y|}F\|_{L^2}$ with a small $\delta>0$.
+\begin{lemma}\label{e:l:lin}
+There is $C_0$, independent of $\eps$ and of the interval $[t_1,t_2]$, such that an even solution of $ie_t=\cL e+F_1+F_2$ with
+\begin{equation}\label{e:orth}(\re e,u)=(\im e,w)=0\end{equation}
+satisfies
+\[ \sup\|e\|_{L^2}+\Bigl(\int\loc e^2dt\Bigr)^{1/2}\le C_0\Bigl(\|e(t_2)\|_{L^2}+\Bigl(\int\|F_1\|_+^2dt\Bigr)^{1/2}+\int\|F_2\|_{L^2}dt\Bigr). \]
+\end{lemma}
+\begin{proof}
+With $e(t_1)$ on the right this is Lemma~\ref{c:l:slow} for the constant frequency $\omega_*$. There an operator $B$ of finite rank is added to $\cL$. Under \eqref{e:orth}, $\|Be\|_+\le C|\lambda'|\loc e$, so $Be$ can be moved into $F_1$ and absorbed. Now let $\tilde e(t)=\overline{e(-t)}$. As $\overline{\cL e}=\cL\bar e$, $\tilde e$ satisfies an equation of the same form with $\overline{F_i(-t)}$, and \eqref{e:orth} is preserved. This gives the estimate from $t_2$ backwards.
+\end{proof}
+
+\subsubsection{Decomposition}
+Let $\psi=\Psi+e^{i\theta}\sd $ be a solution of \eqref{NLS}. Then
+\begin{equation}\label{e:del} i\sd _t=\cL\sd +\sx \sd -(\cV_1+\cV_2)\sd -\mathcal Q(\sd )-e^{-i\theta}\mathcal E, \end{equation}
+where $\mathcal Q$ is at least quadratic in $\sd $. Put
+\[ \sd =\mathsf a\,iu+\mathsf b\,w+e,\qquad\text{with \eqref{e:orth}},\quad\text{so}\quad\mathsf b=\frac{(\re\sd ,u)}{(w,u)},\quad\mathsf a=\frac{(\im\sd ,w)}{(u,w)} . \]
+\begin{lemma}\label{e:l:mod}
+With $\mathcal S:=\|\sd \|_{H^2}^2+t^{-M}$ (for $\|\sd \|_{H^2}\leq 1$),
+\begin{align*}
+|\mathsf b'|&\le C\bigl(t^{-2}|\mathsf a|+t^{-1}|\mathsf b|+t^{-1}\loc e+\mathcal S\bigr),\\
+|\mathsf a'-\mathsf b|&\le C|\lambda'|(|\mathsf b|+\loc e)+C\bigl(t^{-1}(|\mathsf a|+|\mathsf b|+\loc e)+\mathcal S\bigr).
+\end{align*}
+\end{lemma}
+\begin{proof}
+$(w,u)\mathsf b'=(\im(i\sd _t),u)=\langle i\sd _t,iu\rangle$. The term $\langle\cL\sd ,iu\rangle=\langle\sd ,\cL iu\rangle$ is zero. All terms with $\mathsf b$ and $e$ in $\sx \sd -\cV_1\sd -\cV_2\sd $ are bounded as stated. We have to show that the terms with $\mathsf a$ cancel to the order $t^{-1}$. By Lemma~\ref{e:l:Psi} they are, up to $O(t^{-2}|\mathsf a|)$,
+\[ \mathsf a \sx \Bigl[\|u\|^2-\bigl(\im D^2f(u)[\varphi_1,iu],u\bigr)\Bigr]. \]
+Differentiating $f(e^{i\tau}\zeta)=e^{i\tau}f(\zeta)$ in $\tau$ at $0$ and then in $\zeta$ in the direction $\rho$, we get $D^2f(u)[\rho,iu]=i\cV\rho-\cV(i\rho)$, whose imaginary part is $(V_+-V_-)\re\rho$. The real part of $\cL\varphi_1=-u$ is $(L+\omega_*-V_+)\re\varphi_1=-u$. Taking the scalar product with $u$ and using $(L+\omega_*-V_-)u=0$ we find $\int(V_+-V_-)u\re\varphi_1=\|u\|^2$. So the bracket vanishes.
+
+$(u,w)\mathsf a'=(\im\sd _t,w)=-\langle i\sd _t,w\rangle$ and $-\langle\cL\sd ,w\rangle=-\langle\sd ,\cL w\rangle=(\re\sd ,u)+\lambda'(\re\sd ,\check\chi)$ by \eqref{e:ker}. The first term is $(u,w)\mathsf b$.
+\end{proof}
+The cancellation is a consequence of the invariance $\psi\mapsto e^{i\tau}\psi$. It is necessary: a term $t^{-1}\mathsf a$ in $\mathsf b'$, together with $\mathsf a'=\mathsf b$, would give a growth faster than any power.
+
+For $e$ we obtain from \eqref{e:del} and \eqref{e:ker}: $ie_t=\cL e+F_1+F_2$ with
+\begin{equation}\label{e:F}\begin{aligned} F_1&=(\mathsf a'-\mathsf b)u-\mathsf b\lambda'\check\chi-i\mathsf b'w+\sx (\mathsf a iu+\mathsf b w)-\cV_1\sd -\cV_2(\mathsf a iu+\mathsf b w),\\ F_2&=\sx e-\cV_2e-\mathcal Q(\sd )-e^{-i\theta}\mathcal E . \end{aligned}\end{equation}
+
+\subsubsection{Growth}
+Let
+\[ \cN(t)=t^{1/2}|\mathsf b(t)|+t^{-1/2}|\mathsf a(t)|+\|e(t)\|_{H^2} . \]
+\begin{proposition}\label{e:p:grow}
+There are $K_1$, $C$, $t_2$ such that the following holds for $t_2\le t\le T$. If $\sd $ solves \eqref{e:del} on $[t,T]$ and $\cN(s)\le s^{-3}$ there, then
+\[ \cN(t)\le C\Bigl(\frac Tt\Bigr)^{K_1}\cN(T)+C\int_t^T\Bigl(\frac st\Bigr)^{K_1}s^{1/2}\|\mathcal E(s)\|_{H^2}ds . \]
+The same is true for the difference of two solutions, if both satisfy the hypothesis, with $\mathcal E$ replaced by $0$.
+\end{proposition}
+\begin{proof}
+Let $n$ be a large integer, $I=[s,(1+\frac1n)s]$, $s_+$ the right end. We put $\mathsf A=\sup_Is^{-1/2}|\mathsf a|$, $\mathsf B=\sup_Is^{1/2}|\mathsf b|$, $\mathsf E=\sup_I\|e\|+(\int_I\loc e^2)^{1/2}$ and omit at first $\mathcal Q$, $\mathcal E$. The length of $I$ is $s/n$. Lemma~\ref{e:l:mod} gives
+\begin{align*}
+\mathsf B&\le2\cN(s_+)+C\bigl(n^{-1}\mathsf A+n^{-1}\mathsf B+n^{-1/2}\mathsf E\bigr),\\
+\mathsf A&\le2\cN(s_+)+C\bigl(n^{-1}\mathsf B+n^{-1/2}\mathsf E+n^{-1}\mathsf A\bigr).
+\end{align*}
+For example, $\mathsf a$ contributes to $\mathsf B$ at most $Cs^{1/2}\cdot\frac sn\cdot s^{-2}\cdot s^{1/2}\mathsf A$, and $e$ at most $Cs^{1/2}\cdot s^{-1}(\frac sn)^{1/2}\mathsf E$. By Lemma~\ref{e:l:lin} and \eqref{e:F}
+\[ \mathsf E\le C\cN(s_+)+C\bigl(|\lambda'|n^{-1/2}\mathsf B+n^{-1/2}\mathsf A+s^{-1}n^{-1/2}\mathsf B+s^{-1}\mathsf E+n^{-1}\mathsf E\bigr)+C_1|\lambda'|\mathsf E . \]
+The last term comes from $(\mathsf a'-\mathsf b)u$. Here $C_1$ is bounded by a power of $1/\eps$, so $C_1|\lambda'|\le\frac14$. The term $n^{-1}\mathsf E$ comes from $F_2$, since $|\sx |+|\cV_2|\le Ct^{-1}$. If $n$ and $s$ are large, we get $\mathsf A+\mathsf B+\mathsf E\le C\cN(s_+)$ in the $L^2$ norm.
+
+\emph{Second derivatives.} Let $h=e_{yy}$. Then $ih_t=\cL h-[\partial_y^2,\cV]e+\partial_y^2(F_1+F_2)$. Write $h=a_2iu+b_2w+e_2$ with \eqref{e:orth} for $e_2$. As $a_2$, $b_2$ are scalar products of $e$ with $w''$, $u''$ up to constant factors, $|a_2|+|b_2|\le C\loc e$, and by the equation for $e$ their derivatives are at most $C(\loc e+\|F_1\|_++\|F_2\|)$. So $e_2$ satisfies an equation as in Lemma~\ref{e:l:lin}, with additional localised terms bounded by $C(\loc e+\loc{e_y})$ and by the norms of $F_1$, $F_2$. We use $\loc{e_y}\le\tau\loc{e_{yy}}+C_\tau\loc e$ with a small $\tau$. In $\partial_y^2F_1$ the new terms are $\partial_y^2(\cV_1e)$, with the factor $s^{-1}$, and in $\partial_y^2F_2$ we have $\|\partial_y^2(\cV_2e)\|\le Cs^{-1}\|e\|_{H^2}$. As before we obtain $\sup_I\cN\le C_2\cN(s_+)$.
+
+\emph{The other terms.} $\|\mathcal Q(\sd )\|_{H^2}+\|\mathcal Q\|_+\le C\|\sd \|_{H^2}^2\le Cs\,\cN^2\le Cs^{-2}\cN$, where for $\|\cdot\|_+$ only the localised part is needed and the rest belongs to $F_2$. Their contributions are at most $Cs^{-1/2}\sup\cN$ and are absorbed. $\mathcal E$ gives the additional term $C\int_Is^{1/2}\|\mathcal E\|ds$.
+
+Now divide $[t,T]$ into intervals $I$. There are at most $1+\log(T/t)/\log(1+\frac1n)$ of them, and each contributes a factor $C_2$. This is the claim with $K_1=\log C_2/\log(1+\frac1n)$. The equation for a difference is the same, with a bilinear remainder.
+\end{proof}
+The number $K_1$ depends on $\eps$ and is large. This does no harm, because the power $M$ in Lemma~\ref{e:l:Psi} is chosen after it. Here it is essential that $K_1$ depends only on the constants in \eqref{e:DV}, in Lemma~\ref{e:l:mod} (for the linear terms) and in Lemma~\ref{e:l:lin}, which do not depend on $M$; only $t_2$ does. It is also essential that the condition in Lemma~\ref{e:l:W0} does not involve $M$.
+
+\subsection{Proof of Theorem~\ref{T:C}}
+Let $M=K_1+10$ and let $\Psi$ be the function of Lemma~\ref{e:l:Psi} for this $M$. For $T=T_n\to\infty$ let $\psi_n$ be the solution of \eqref{NLS} with $\psi_n(T_n)=\Psi(T_n)$; the Cauchy problem is locally well posed in $H^2$, since $f$ is smooth and $L$ generates a unitary group. By Proposition~\ref{e:p:grow}, as long as $\cN\le s^{-3}$ on $[t,T_n]$,
+\[ \cN(t)\le C\int_t^\infty\Bigl(\frac st\Bigr)^{K_1}s^{1/2-M}ds\le Ct^{3/2-M}<\tfrac12t^{-3}\qquad(t\ge t_0), \]
+if $t_0$ is large. By continuity $\psi_n$ exists on $[t_0,T_n]$ and $\|\psi_n-\Psi\|_{H^2}\le Ct^{2-M}$. For $T_m>T_n$, the difference $\psi_m-\psi_n$ is at the time $T_n$ at most $CT_n^{2-M}$, so $\cN\le CT_n^{5/2-M}$, and at $t\in[t_0,T_n]$
+\[ \|\psi_m-\psi_n\|_{H^2}\le Ct^{1/2}(T_n/t)^{K_1}T_n^{5/2-M}\to0\qquad(n\to\infty). \]
+So $\psi_n$ converges in $C([t_0,T'];H^2)$ for every $T'$ to a solution $\psi$ with
+\begin{equation}\label{e:fin}\|\psi(t)-\Psi(t)\|_{H^2}\le Ct^{2-M}\le Ct^{-8} . \end{equation}
+Put $\omega=\omega_*+\sx $ with $\sx $ from \eqref{e:xode}; it has the stated asymptotic form and is positive. By Lemma~\ref{e:l:Psi}, $|\Psi-e^{i\theta}(u+\sx \varphi_1)|\le C(X)t^{-2}$ for $|y|\le X$. Since $|a'(\omega_*)|=|a_1|(1+O(\eps))$ by \eqref{c:G} and $M_1=\frac12M'(\omega_*)$ up to an exponentially small error, \eqref{e:Cstar} is the asserted formula for $C_*$. Finally we translate time by $t_0$, and transform back to general $\omega_*$ by Lemma~\ref{l:scale}; $\varphi_1$ is replaced by $\omega_*^{-1/2}\varphi_1(\sqrt{\omega_*/a_1}\,\cdot)$ with the constant $a_1$ of \eqref{scale}.\qed
+
+\smallskip
+The proof gives more than the theorem states: by \eqref{e:fin}, $\psi$ is described on the whole line by $\Psi$, and the exponent $8$ can be replaced by any other number if $t_0$ is increased.
+
+\section{From a distance, for ever}\label{s:far}
+In this section we prove Theorem~\ref{T:D}. Theorem~\ref{T:B} describes a pulse that descends through a gap during a long finite time, Theorem~\ref{T:C} one that stays for ever but starts extremely near to $\omega_*$. Here both are joined.
+
+\emph{Normalisation.} By Lemma~\ref{l:scale} and \eqref{tr} we may assume $\omega_0=1$ and $g\in J$, as in Section~\ref{s:descent}. The product $C_*t\,(\omega-\omega_*)$ does not change. Since $\omega_0\le1$, the condition $\omega_*+A_0^{1/16}\le\omega_0\le\omega^*-\delta\eps$ implies the same condition for the new quantities, if $\delta$ is replaced by $\delta/2$. The factors in the norms are bounded in terms of $\om$ and are contained in $\eps^{-C}$. By the choice of $K$ in \eqref{win}, $\omega_*$ lies in $I$. The next clean frequency $\omega^*$ need not lie in $I$; we use only frequencies in $[\omega_*,\,1+\frac\delta2\eps]$, and assume $\delta\le1$ without loss of generality. All constants are uniform for $g\in J$ and may depend on $\delta$ where this is said.
+
+\emph{Notation.} $u_\omega$, $a(\omega)$, $\rho_\omega$, $G$, $\Gamma$, $M(\omega)$, $A_0=\max_I|a|$ are those of Section~\ref{s:descent}, and $\sV$, $k_*$, $q$, $P$, $C_*$, $\mathsf K=\sV M_1/q\le C/\eps$ those of Section~\ref{s:stay}, taken at $\omega_*$, which is now a point of $I$ and not necessarily $1$. We write $a$ also for $|a|$. As before $\sigma=1/C_*$, so $c\,\eps^3A_0^{-2}\le\sigma\le C\eps^3A_0^{-2}$ by \eqref{quad}. All functions are even in $x$, and $y=|x|$. In contrast to Section~\ref{s:stay}, constants $C,c$ do not depend on $\eps$.
+
+\subsection{Idea} The solution of Theorem~\ref{T:C} is followed backwards in time. By the law of mass balance the frequency increases backwards, up to near $\omega^*$. There are two things to do. An approximate solution is needed for all the time, with an error that is a high power of $A_0$ while the frequency is at a distance from $\omega_*$, and a high power of $1/t$ afterwards. And an error must not grow by more than fixed powers of $\sigma$ and $t$ when it is followed backwards. The second is the main point. It rests on three facts: the linearised flow has the same norm forwards and backwards; the emitted wave is spreading, so that a suitable energy of a perturbation riding on it decreases; and what has left the pulse does not return.
+
+\subsection{Conventions} $C$ is independent of $\eps$ and of the orders $M,N$ of approximation chosen later. We say that a quantity is \emph{negligible} if for every $n$ it is at most $C_n\eps^{-C_n}t^{-n}$ times the norms that occur; since $t\ge c\,\sigma$ in all what follows, this contains any power of $A_0$.
+
+\subsection{The reference solution}\label{f:s:ref}
+\subsubsection{Near the pulse}
+For $\omega\in[\omega_*,1+\frac\delta2\eps]$ we look for a formal solution $e^{i\theta}\Phi(\omega;y)$ with $\dot\theta=\omega$, $\dot\omega=-\mathcal G(\omega)$, where $\Phi=u_\omega+\rho_\omega+\Phi_2+\Phi_3+\dots$, $\mathcal G=G+G_2+\dots$. We start with Lemma~\ref{c:l:near}. In each step the remainder of the previous one is inserted. By Lemma~\ref{c:l:res} the resolvent equation with two additional unknowns is solvable, with polynomials times $e^{-ik(\omega)y}$ allowed at infinity as in Proposition~\ref{e:p:near}. (The phase correction $\gamma$ in \eqref{c:star} is removed by a change of the parameter $\omega$.) Each step gains a factor $A_0^2\eps^{-C}$, because either $\partial_t=-\mathcal G\partial_\omega$ or two factors $\rho$ occur, and $\partial_\omega$ costs $\eps^{-C}$. Near $\omega_*$ all corrections carry the factor $\omega-\omega_*$, as $\rho_{\omega_*}=0$. For $\sx=\omega-\omega_*\to0$ the expansion in powers of $\sx$ is that of Proposition~\ref{e:p:near}, by the uniqueness there. In particular $\mathcal G=C_*\sx^2(1+O(\sx/\eps)+o(1))$, and $\mathcal G\ge c(\delta)A_0^2\sx^2\eps^{-3}$ on the whole interval, by \eqref{quad} and the remark after it.
+
+\subsubsection{The time scale}
+Let $\omega(t)$ be the solution of $\dot\omega=-\mathcal G(\omega)$ whose asymptotic expansion is $\omega_*+\sigma/t+\dots$ as after \eqref{e:xode}, followed backwards to the time $t_s$ with $\omega(t_s)=\omega_0$. Then $t\,(\omega(t)-\omega_*)/\sigma$ lies between two positive constants depending on $\delta$; so $t_s\ge c(\delta)\sigma/\eps$. (If this time is not positive we translate $t$ by $C\sigma/\eps$; the statements below do not change.) As $a(\omega)\le CA_0(\omega-\omega_*)/\eps$ and $\sigma\le C\eps^3A_0^{-2}$,
+\begin{equation}\label{f:a2t}a(\omega(t))^2\,t\le C(\delta)\,\eps\,(\omega(t)-\omega_*),\qquad a(\omega(t))\ge\eps^C\sigma^{1/2}/t .\end{equation}
+
+\subsubsection{The emitted wave for $t_s\le t\le t_1$}\label{f:s:wkb}
+Let $t_1=\sigma^{C_1}$ with $C_1$ to be chosen. Put $\bar r=e^{-i\omega_*t+ik_*y}v(t,Y)$, $Y=y-\sV t$, as in Section~\ref{e:s:far}, so that
+\begin{equation}\label{f:v}iv_t=P(D)v+|v|^2v-g|v|^4v .\end{equation}
+We solve \eqref{f:v} by geometrical optics: $v=e^{iS}(\mathfrak v_0+\mathfrak v_1+\dots)$ with boundary values at $y=0$ from the near expansion. The rays are labelled by the time $s$ of emission. The wave number on the ray is $\vk(s)$ with $\sV\vk(s)+P(\vk(s))=\omega(s)-\omega_*$, thus $0<\vk(s)\le C\eps^2$, and
+\begin{equation}\label{f:ray}Y=-\sV s+P'(\vk(s))(t-s),\qquad \mathcal J=1+\frac{P''(\vk)|\dot\vk(s)|(t-s)}{\sV+P'(\vk)}\ge1 .\end{equation}
+As $\vk(s)$ decreases, the rays do not cross. The amplitude is $\mathfrak v_0=\varsigma(s)\,a(\omega(s))\mathcal J^{-1/2}(1+\dots)$ with the phase of self-interaction, which is at most $C\mathsf K\log t$. We choose
+\[ \ell=A_0^{-3/2},\qquad\varsigma(s)=B\bigl(\tfrac{s-t_s}\ell+2\bigr),\quad B>0\text{ smooth},\ B(\tau)=e^{\tau}\ (\tau\le-1),\ B=1\ (\tau\ge0). \]
+For $s\le t_s-C\ell\log\sigma$ we stop $\vk(s)$ at a constant value, smoothly; there $\varsigma$ is a high power of $\sigma^{-1}$.
+\begin{lemma}\label{f:l:wkb}
+For every $N$ the partial sum has a remainder with $\int_{t_s}^{t_1}\|\cdot\|_{H^2}dt\le A_0^{N}\sigma^{C}\eps^{-C_N}$. We have $\|v(t_s)\|_{L^2}\le A_0^{1/4}\eps^{-C}$ .
+\end{lemma}
+\begin{proof}
+Each further term is given by an integral along the ray of two derivatives of the previous one with respect to $Y$ at fixed $t$. Here $\partial_Y=-(\sV\mathcal J)^{-1}(1+O(\eps))\partial_s$. For $s\ge t_s$ a derivative $\partial_s$ costs $C/s$. The ray spreads when $\mathcal J\ge2$, that is for $t-s\ge cs^2/\sigma$, and then $\mathcal J\ge ct\sigma/s^2$. So one step costs at most
+\[ \int_s^\infty\frac{dt}{s^2\mathcal J^2}\le C\,\frac{s^2/\sigma}{s^2}=\frac C\sigma . \]
+In the region of the cut-off $\partial_s$ costs $1/\ell$, and we get $\sigma^{-1}(t_s/\ell)^2\le A_0\eps^{-C}$. The derivatives of $\mathcal J$ and of the phase of self-interaction are of the same kind, with factors $\eps^{-C}\log t\leq \eps^{-C}$ for $t\le t_1$. The last statement is $A_0(\ell/\eps)^{1/2}$.
+\end{proof}
+
+\subsubsection{The emitted wave for $t\ge t_1$}
+Here we use the approximate solution of Section~\ref{s:stay}, in which the free functions $\mathfrak A(\vk)$ and $b(Y)$ are still to be chosen. We need two additions: the size of the constants, and the comparison at $t=t_1$.
+\begin{lemma}\label{f:l:core}
+Let $W_{j,i}$ be the core functions in \eqref{e:core} and $z=\sqrt{\sigma q}(p-1/p)$. For given $j$ and $N$, $W_{j,i}$ is the sum of the first $N$ terms of its expansion by geometrical optics in powers of $1/\sigma$ and of an error at most $\eps^{-C_{j,N}}\sigma^{C_j-N}(p+p^{-1})^{C_j}$; the same holds for derivatives. Here $C_j$ does not depend on $N$. In particular $|W_{j,i}|\le\eps^{-C}\sigma^{C_j}(p+p^{-1})^{C_j}$.
+\end{lemma}
+\begin{proof}
+We use the variables $(\mathfrak a_+,\mathfrak a_-)$ of the proof of Lemma~\ref{e:l:W0}, in which \eqref{f:v} at the order $j$ reads
+\[ \frac{d}{dp}\binom{\mathfrak a_+}{\mathfrak a_-}=\mathcal M(p)\binom{\mathfrak a_+}{\mathfrak a_-}+\text{source} . \]
+The entries of $\mathcal M$ without an oscillating factor are $O((1+\mathsf K)\min(p,1/p))$ and $O(j/p)$; the others carry $e^{\pm i\sigma E}$ or $e^{\pm2i\sigma E}$, where $E'(p)=(1+p^2)^2/p^3\ge4$. As the phase has no stationary point, integrations by parts are possible uniformly in $p$; each gains $p^3/(\sigma(1+p^2)^2)$, and a derivative of a coefficient costs at most $C/p$. So a formal solution in powers of $\sigma^{-1}$ exists in which $\mathfrak a_-$ is $e^{i\sigma E}$ times such a series, and the weights in $p$ do not become worse with the order. The prescribed behaviour at $z\to-\infty$ means $\mathfrak a_-\to0$ as $p\to0$ and fixes $\mathfrak a_+$ there; the prescribed terms $|z|^{-1-j-2l}$ are powers of $p/\sqrt\sigma$ and vanish for $p\to0$. The difference between the solution and the partial sum satisfies the same linear system with a source of the order $\sigma^{-N}$. After integration by parts of the oscillating entries the fundamental matrix from $p_1$ to $p_2$ is bounded by $(1+\mathsf K\log(2+p_2/p_1))^C(p_2/p_1+p_1/p_2)^{C_j}$: the linearisation of $-2i\,p\,(1+p^2)^{-1}|\mathfrak a_+|^2\mathfrak a_+$ is triangular ($\delta|\mathfrak a_+|$ is not changed and enters into $\delta\arg\mathfrak a_+$), the term with $|\mathfrak a_+|^2\mathfrak a_-$ has an imaginary coefficient, and the terms $j/p$ give powers. So $\mathsf K$ does not occur in an exponent. For $j=0$ the system is nonlinear, but by Lemma~\ref{e:l:W0} the difference is $O(\eps^{-C}\sigma^{-1})$, and the quadratic terms are absorbed step by step.
+\end{proof}
+\begin{lemma}\label{f:l:join}
+\textup{(a)} For fixed $M$, the approximate solution $\Psi^{\infty}$ of Lemma~\ref{e:l:Psi} of order $M$ satisfies its estimates for $t\ge\sigma^{C_M}$, with constants $\sigma^{C_M}$.
+
+\textup{(b)} Let $m_1>0$. There are $C'$, $C''$, independent of $m_1$ and $C_1$, such that if the number $n_*$ of terms ($j\le n_*$) taken in \eqref{e:core} is at least $C'$, $C_1\ge C(n_*,M,m_1)$ and $N\ge N(C_1,n_*,m_1)$, then $\mathfrak A$ and $b$ can be chosen so that for small $\eps$
+\[ \|\Psi^\infty(t_1)-\Psi^{\rm go}(t_1)\|_{H^2}\le \sigma^{-m_1}t_1^{-n_*/C''}, \]
+where $\Psi^{\rm go}$ is the solution of Section~\ref{f:s:wkb} of order $N$, joined with the near expansion.
+\end{lemma}
+\begin{proof}
+(a) The functions $f_l$ of \eqref{e:fl} are given by finitely many algebraic operations, and the $W_{j,i}$ by Lemma~\ref{f:l:core}. The coefficients in Region III are obtained from $\mathfrak A$ and $b$ by divisions by $d_m(\vk)$, multiplications and integrals; $\mathfrak A$ and $b$ are chosen in (b) with bounds $\sigma^{C}$. So for a given order all constants are at most $\sigma^{C_M}$, and an expansion in powers of $t^{-c}$ with such coefficients is an expansion for $t\ge\sigma^{C_M}$ with a larger $C_M$.
+
+(b) As $t\to\infty$ on a fixed ray, the terms of geometrical optics have limits: for $m=1$ the amplitude $\mathfrak A^{(N)}(\vk)$, a sum of $N$ terms, smooth in $\vk>0$ and exponentially small for $\vk>2\vk(t_s)$. There are no other harmonics and no part with $m=0$ in \emph{any} order of $1/\sigma$, because $\mathfrak a_-$ has no free part. We expand the terms of geometrical optics for $t\to\infty$ in powers of $t^{-1/2}$ in the Regions I, II, III of Section~\ref{e:s:far}, and the functions found there in powers of $\sigma^{-1}$. Both are double formal series, which solve \eqref{f:v} formally with the same boundary values.
+\begin{itemize}
+\item In Region I the coefficients are determined algebraically by the boundary values, so they coincide.
+\item In Region II for given $j$ both are formal solutions of \eqref{e:W0}, \eqref{e:Wj} in powers of $\sigma^{-1}$ with $\mathfrak a_-\to0$ for $p\to0$. They coincide by the uniqueness in Lemma~\ref{f:l:core}.
+\item In the overlap of II and III we use the class $\mathcal D$ of \eqref{e:D} with coefficients that are series in $\sigma^{-1}$. The induction in the proof of Lemma~\ref{e:l:match} applies in each order: there $z\ge t^{\eta/2}\ge\sigma$, so the division by $\frac{m^2-m}{2q}z^2$ is harmless; here we use $C_1\ge48$, as $\eta=\frac1{24}$. (It would not be possible at $z=0$, that is inside the core.)
+\end{itemize}
+Hence the free data that the core prescribes for $\mathfrak A$ at $\vk=0$ agree with those of $\mathfrak A^{(N)}$ up to $\sigma^{C_{n_*}-N}$, in finitely many orders, and those for $b$ and for the harmonics vanish up to such errors. We put $\mathfrak A=\mathfrak A^{(N)}+\sigma^{C_{n_*}-N}(\text{a function given by Borel's lemma})$, where the last function has its support in $\vk\le\vk(2t_s)$. There $|\mathfrak A^{(N)}|$ is bounded below by $\eps^{C}$, so that the bound for $(\sqrt n)_{YY}/\sqrt n$ in (P2) is not destroyed. We choose $b=O(\sigma^{C_{n_*}-N})$. Lemma~\ref{e:l:outer} requires that $\mathfrak A$ vanishes for $\vk\ge1$. So we multiply $\mathfrak A$ by a smooth function that is $1$ for $\vk\le\frac12$ and $0$ for $\vk\ge1$. As $\vk(t_s)\le C\eps^2$, $\mathfrak A$ and its derivatives are smaller than any power of $\sigma^{-1}$ for $\vk\ge\frac12$; so this changes $\Psi^\infty(t_1)$, $t_1=\sigma^{C_1}$, by less than any power of $\sigma^{-1}$.
+
+At $t=t_1$ we compare partial sums. The terms of order higher than $n_*$ in $t^{-1/2}$ are at most $\sigma^{C_{n_*}}t_1^{-cn_*}$, those of order higher than $N$ in $\sigma^{-1}$ at most $A_0^{N}\sigma^{C_{n_*}}t_1^{C}$. We choose first $C_1$, then $N$.
+\end{proof}
+We denote by $\Psi$ the function that is $\Psi^{\rm go}$ for $t\le t_1$ and $\Psi^\infty$ for $t>t_1$, and by $R$ its emitted part.
+
+\subsubsection{Properties used below}\label{f:s:prop}
+Let $v$ belong to $R$, $v=v_0+v_1$, $v_0=\sqrt n\,e^{i\phi}$, where $v_0$ is the part $m=1$ (for $t\leq t_1$ all of $v$) and $\vk(t,Y)=\phi_Y$. By the constructions,
+\begin{enumerate}
+\item[(P1)] $n\le C\mathsf K/t$; $\ 0\le\vk\le C\eps^2$; $\vk_Y\ge-\eps^{-C}A_0/t$. (For the leading term $\vk_Y\ge0$ by \eqref{f:ray}: $\vk$ decreases and $Y$ decreases with $s$.)
+\item[(P2)] $n_t+(P'(\vk)n)_Y=0$ and $\vk_t+(P(\vk)+n)_Y=0$ up to relative errors which, integrated in $dt$, are at most $\eps^{-C}A_0^{1/2}(1+\log t)$; $(\sqrt n)_{YY}/\sqrt n\le\eps^{-C}\ell^{-2}$, and it decreases like $\mathcal J^{-2}$ when the ray spreads. Derivatives of $\vk$ and $\log n$ in $Y$ cost at most $\eps^{-C}\ell^{-1}\mathcal J^{-1}$.
+\item[(P3)] $|v_1|\le A_0n^{1/2}+\sigma^Ct^{-3/2}$ for $t\ge t_1$.
+\item[(P4)] On rays with label $s\ge t'/2$ one has $|v|\le2\sup_{s\geq t'/2}a(\omega(s))\le C a(\omega(t'))$.
+\end{enumerate}
+
+\subsection{The growth of perturbations}\label{f:s:growth}
+Let $\mathcal P(t,t')$ be the propagator of the linearised equation $i\sd_t=L\sd-Df(\Psi)\sd$ on even functions.
+\begin{proposition}\label{f:p:G}
+There is $C_G$, independent of $\eps,\delta,M,N$, such that for $t',t\ge t_s$
+\[ \|\mathcal P(t,t')\|_{L^2\to L^2}\le\sigma^{C_G}\max(t,t')^{C_G} . \]
+\end{proposition}
+\subsubsection{Forwards is enough}
+$Df(\Psi)$ and $L$ are symmetric for the real scalar product $\re\int\varphi\bar\psi$, and $-i$ is orthogonal. So $\mathcal P$ preserves the symplectic form $\re\int i\varphi\bar\psi$, hence $\mathcal P(t',t)=\mathcal P(t,t')^{-1}=-i\,\mathcal P(t,t')^{T}i$ and the two norms are equal. From now on $t\ge t'$.
+
+\subsubsection{The far flow}
+Let $\mathcal U(t,t')$ be the propagator of
+\begin{equation}\label{f:far} iF_t=P(D)F+2|v|^2F+v^2\bar F \end{equation}
+on the whole line. This is the linearisation of \eqref{f:v} in the variables $(t,Y)$ used there; the quintic terms are at most $C\mathsf K^2t^{-2}$ and are omitted from the formulas. For $y<1$ we continue $v$ by $0$, smoothly. When $F$ is used in the original equation, the substitution $\bar r=e^{-i\omega_*t+ik_*y}v$ is understood.
+\begin{lemma}\label{f:l:far}
+$\|\mathcal U(t,t')\|_{L^2\to L^2}\le\eps^{-C}t$.
+\end{lemma}
+\begin{proof}
+\emph{(i) Wave numbers.} Let $\Pi$ be a smooth projection on $|\xi|\le1$, $1$ for $|\xi|\le\frac12$, and $F_1=\Pi F$, $F_2=(1-\Pi)F$. $|v|^2$ is not oscillating and by (P2) each commutator with it gains $\eps^{-C}\ell^{-1}$. In $v^2\bar F$ a wave number $\xi$ is mapped to $2\vk-\xi$. The difference of phases is
+\[ P(\xi)+P(2\vk-\xi)-2P(\vk)\ge c\,(\xi-\vk)^2, \]
+because $P''\ge c$ on $\R$ after symmetrisation: the left side is $\int_0^{\zeta}(\zeta-\tau)(P''(\vk+\tau)+P''(\vk-\tau))d\tau$, $\zeta=\xi-\vk$, and $P''(\vk+\tau)+P''(\vk-\tau)\ge2q$ for $\vk\geq 0$. So for $|\xi|\ge\frac14$ the term $v^2\bar F$ is removed by a normal form $F\mapsto F+\mathcal B(v^2\bar F)$ with a bounded operator $\mathcal B$ of order $-2$ and the size $C\mathsf K/t$. What remains is $O(\mathsf K^2t^{-2})+O(\eps^{-C}t^{-1}\ell^{-1})$; the integral of the first is $\leq \mathsf K^2/t_s$, that of the second for $t\le t_s/A_0$ at most $\eps^{-C}\ell^{-1}\log$, and later the derivatives of $v$ decrease. $2|v|^2$ is real. So the $L^2$ norm of $F_2$ changes by a factor $1+o(1)$ and by $o(1)\|F_1\|$.
+
+\emph{(ii) The band.} Put $F_1=e^{i\phi}h$. With $Q(Y,\xi)=P(\vk+\xi)-P(\vk)-P'(\vk)\xi$, $\mathsf w=P'(\vk)$, and with (P2),
+\[ ih_t=Q(Y,D)h+\tfrac12(\mathsf w D+D\mathsf w)h+n(h+\bar h)+(\text{errors}). \]
+On the band $Q\ge c\,\xi^2$. Let
+\[ \mathcal H=\tfrac12\langle Qh,h\rangle+\int n(\re h)^2dY . \]
+For $Q=\frac q2\xi^2$ one finds
+\begin{equation}\label{f:Edot}\frac{d\mathcal H}{dt}=-\frac q2\int\mathsf w_Y|h_Y|^2-\int n\,\mathsf w_Y(\re h)^2+(\text{errors}). \end{equation}
+Indeed the transport by $\mathsf w$ contracts $h_Y$, and with $n_t+(\mathsf w n)_Y=0$ the terms with $\re h$ combine to the second one; the contributions of $Q$ and of $n$ to $\mathcal H$ cancel each other by conservation. For general $Q$ the first term becomes $-\frac12\langle\vk_YP''(\vk)\,\xi\,\partial_\xi Q\,h,h\rangle$ up to $\vk_{YY}$, since $\vk$ is constant on the rays up to $n_Y$; as $\xi\partial_\xi Q\ge0$ on the band the sign is the same. By (P1) both terms are negative up to $\eps^{-C}A_0t^{-1}\mathcal H$. The errors are the terms with $n_Y$ just mentioned, which have no sign but are smaller by the factor $\mathsf K/\sigma$ than those with $\vk_Y$ or carry $\ell^{-1}\mathsf K/t$ in the region of the cut-off, further $\int(|\mathsf w_{YYY}|+|\varpi_Y|)(|h|^2+|h||h_Y|)$ and $\int n|\varpi||h|^2$ with $\varpi\approx\frac q2(\sqrt n)_{YY}/\sqrt n$, and the contributions of $v_1$ and of $F_2$.
+
+\emph{(iii) $L^2$.} From the equation for $h$, $\frac d{dt}\|h\|\le2\sup\sqrt n\,\|\sqrt n\re h\|+\dots\le C(\mathsf K/t)^{1/2}\mathcal H^{1/2}+\dots$. So with $\bar{\mathcal H}=\sup_{[t',t]}\mathcal H$
+\[ \|h(t)\|\le(1+o(1))\|h(t')\|+C(\mathsf K t)^{1/2}\bar{\mathcal H}^{1/2}. \]
+With (P2) the errors in \eqref{f:Edot} are at most $\mu(t)\,(\mathcal H+\mathsf K^{-1}t^{-1}\|h\|^2)$ with $\int\mu\,dt\le\eps^{-C}A_0^{1/2}(1+\log t)$: the cut-off region contributes $\mathsf K t\,\ell^{-2}$-type terms for $t\le\eps^{-C}\sigma$ only, that is $A_0\eps^{-C}$, resp.\ $A_0^{1/2}\eps^{-C}$ for the term with $\varpi_Y$. By Gronwall's lemma $\bar{\mathcal H}\le t^{o(1)}\eps^{-C}(\mathcal H(t')+\|h(t')\|^2)$. On the band $\mathcal H(t')\le\eps^{-C}\|h(t')\|^2$. This proves the lemma.
+\end{proof}
+It is essential here that no power $t^{C\mathsf K}$ occurs, although $\int|v|^2dt\sim \mathsf K\log t$.
+
+\begin{lemma}\label{f:l:noret}
+Let $t'\ge t_s$, and let $F$ solve \eqref{f:far} for $t\ge t'$ with an initial value and a source $S$ which are supported in $y\ge \sV(\frac18t'+\frac15(t-t'))$ and whose parts with wave numbers of group velocity below $\frac15\sV$ (in the variable $y$) are negligible. Then the part of $F(t)$ with group velocity below $0.19\sV$ is negligible for all $t\ge t'$, and the part of $F(t)$ in
+\[ y\le \sV\bigl(\tfrac1{16}t'+\tfrac16(t-t')\bigr) \]
+is negligible with respect to $\|F(t')\|+\int\|S\|dt$ for $t'\le t\le t'^2$.
+\end{lemma}
+For $t\ge4t'$ the bound for $y$ is larger than $\frac18\sV t$. So the second statement can be applied again with $t$ in place of $t'$, and holds for all later times. The first statement is needed only once: the proof of the second one uses only the first one, not the hypothesis with $\frac15\sV$.
+\begin{proof}
+\emph{Wave numbers.} By part (i) of the previous proof, applied $n$ times with nested projections, the wave numbers with group velocity below $0.19\sV$ remain negligible, for all times, since the bounds $t^{-n}$ can be summed. In fact $v$ lives on $0\le\xi\le C\eps^2$, up to a negligible part, and this set has a distance $c/\eps$ from the slow wave numbers. In one step $\xi$ is changed by $O(\eps^2)$ or, in the term with $\bar F$, reflected at a point of this set; the reflection is not resonant for $|\xi|\ge\frac14$, and each normal form gains $C\mathsf K/t$.
+
+\emph{Position.} For $0\le j<n$ let $\varphi_j$ be smooth, $\varphi_j=1$ on $(-\infty,-1-\frac jn]$, $\varphi_j=0$ on $[\frac{j+1}n,\infty)$ and $\varphi_j'<0$ in between; let $\varphi_n=1$, and
+\[ m_j(t)=\Bigl\langle\varphi_{j}\Bigl(\frac{y-\sV(\frac1{16}t'+\frac16(t-t'))}{\frac1{32}\sV t'}\Bigr)F,F\Bigr\rangle . \]
+The initial value and the source lie outside the support, since $\frac1{16}+\frac1{32}<\frac18$. The commutator with the linear part, together with the time derivative of $\varphi_j$, has the principal part $\frac{32}{\sV t'}\langle\varphi_j'(v_g-\frac \sV6)F,F\rangle\le0$, because $v_g\ge0.19\sV$. After symmetrisation the next terms contain at least three derivatives of $\varphi_j$, hence the factor $\eps^{-C}t'^{-3}$, and the symbol $L'''$ or a constant. $L'''$ is not bounded, but where $v_g\ge0.19\sV$ it is at most $\eps^{-C}(v_g-\frac \sV6)$. On the support of $\varphi_j'$ the function $|\varphi_{j+1}'|$ is bounded below. So these terms are at most
+\[ \eps^{-C}t'^{-2}\,\mathsf f_{j+1}(t),\qquad \mathsf f_j(t):=\frac1{t'}\bigl\langle|\varphi_{j}'|(v_g-\tfrac \sV6)F,F\bigr\rangle, \]
+where $\mathsf f_{j+1}$ is again controlled by the identity for $m_{j+1}$. $2|v|^2$ does not contribute. On the support of $\varphi_j$ the labels are at least $t-\frac3{32}t'-\frac16(t-t')\ge\frac12t$. So by (P4) the term with $v^2\bar F$ is at most $Ca(\omega(t))^2m_{j}$, and $\int_{t'}^\infty a(\omega(t))^2dt\le C\eps^{-C}\int\sigma t^{-2}dt\le C(\delta)$ by \eqref{f:a2t} (the mass emitted after $t'$ is bounded). So
+for $j\le n-2$
+\[ \sup m_j+\int\mathsf f_j\,dt\le\eps^{-C}t'^{-2}\int\mathsf f_{j+1}\,dt+(\text{negl.}),\qquad \int\mathsf f_{n-1}\,dt\le \eps^{-C}\sup\|F\|^2 . \]
+(For $j=n-1$ the terms with three derivatives are estimated by $\eps^{-C}t'^{-3}\|F\|\,\||\varphi'_{n-1}|^{1/2}DF\|$ and absorbed, with $t-t'\le t'^2$.) With $\|F\|^2\le\eps^{-C}t^2(\|F(t')\|+\int\|S\|)^2$ we obtain any power.
+\end{proof}
+
+\subsubsection{One window}
+A window is $[t_a,t_b]$ with $t_b=t_a+\kappa_0a(\omega(t_a))^{-2}$, with the small constant $\kappa_0$ of Theorem~\ref{t:law}. By \eqref{f:a2t}, $t_b\ge\eps^{C}t_a^2/\sigma$, and for $\omega-\omega_*\le c\eps$ also $t_b\ge c\,\kappa_0\eps^{-1}(\omega-\omega_*)^{-1}t_a\ge c\,\kappa_0\,\eps^{-2}t_a$. If $\omega-\omega_*\ge c\eps$, one window leads to $\omega-\omega_*\le c\eps$, by parts (b) and (c) of the proof of Theorem~\ref{T:B} (for $\omega^*-\omega_0\ge\delta\eps$; the constants depend on $\delta$). Also $t_b\le\eps^{-C}t_a^2/\sigma\le t_a^2$.
+
+Let $\chi_{\rm b}$ be a smooth function, $0$ on rays with labels $s\ge\frac34t_a$ and $1$ for $s\le\frac12t_a$, and split the terms with two factors $v$: $|v|^2=(1-\chi_{\rm b})|v|^2+\chi_{\rm b}|v|^2$, $v^2=(1-\chi_{\rm b})v^2+\chi_{\rm b} v^2$.
+\begin{lemma}\label{f:l:win}
+Let $\mathcal N$ solve on $[t_a,t_b]$ the linearised equation in which the terms with two factors $R$ are multiplied by $1-\chi_{\rm b}$, with a source $F_1+F_2$. Then $\mathcal N=\delta\Psi[\delta\omega,\delta\theta]+e$, where $\delta\Psi[\cdot]$ is the variation of $\Psi$ with respect to the history of $\omega$ and $\theta$ on $[t_a,t]$, continued to labels below $t_a$ by a smooth cut-off, which is $1$ for labels above $\frac78t_a$ and $0$ below $\frac34t_a$, and with
+\[ \mathsf D:=\|e(t_a)\|+\Bigl(\frac{t_a}\sigma\Bigr)^{1/2}\Bigl(|\delta\omega(t_a)|+\frac{|\delta\theta(t_a)|}{t_a}\Bigr)+\Bigl(\int\|F_1\|_+^2dt\Bigr)^{1/2}+\int\|F_2\|dt \]
+we have, on $[t_a,t_b]$,
+\[ \|e\|+|\delta\omega|\le\eps^{-C}\mathsf D,\qquad|\delta\theta|\le|\delta\theta(t_a)|+\eps^{-C}t_b\mathsf D . \]
+\end{lemma}
+\begin{proof}
+This is the linear version of Sections~\ref{s:near}--\ref{s:pf}. We write $\delta\omega'=-\mathcal G'(\omega)\delta\omega+m$, $\delta\theta'=\delta\omega+m'$, and determine $m,m'$ by the two conditions of orthogonality for $e$. The variation of the emitted wave is taken along the coarse averages $(\delta\omega_c,\delta\theta_c)$ of Section~\ref{c:s:av} and is completed by the factor $i\,\delta r$ for the difference of the averages. Its remainder is the variation of \eqref{c:rem}.
+
+\emph{Terms with $m$, $m'$.} They are those of Section~\ref{s:pf}, and are at most $(C\kappa_0+\eps^{2N'-C}+o(1))(\sup\|e\|+(\int\loc e^2)^{1/2})$, where $\eps^{-N'}$ determines the widths of the averages.
+
+\emph{Terms with $\delta\omega$, $\delta\theta$ without a derivative.} Away from the cut-off they are variations of the remainder of $\Psi$. A constant $\delta\theta$ gives only this remainder itself, by the invariance $\psi\mapsto e^{i\tau}\psi$. So these terms are negligible. The cut-off at the labels $[\frac34t_a,\frac78t_a]$ gives a remainder with two derivatives in $s$; its contribution is at most
+\[ \eps^{-C}(t_b-t_a)\,a\,t_a^{-2}\,t_a^{1/2}\bigl(|\delta\theta(t_a)|+t_a|\delta\omega(t_a)|\bigr)\le\eps^{-C}a^{-1}t_a^{-3/2}\bigl(|\delta\theta(t_a)|+t_a|\delta\omega(t_a)|\bigr), \]
+where $a=a(\omega(t_a))\ge\eps^C\sigma^{1/2}/t_a$ by \eqref{f:a2t}. This is at most $\eps^{-C}\mathsf D$.
+
+\emph{Conclusion.} The terms with $(1-\chi_{\rm b})|v|^2$ are small by (P4) and the choice of the window. By Lemma~\ref{c:l:slow}, $\sup\|e\|+(\int\loc e^2)^{1/2}\le\eps^{-C}\mathsf D$. From $|m|\le\eps^{-C}a\loc e+\dots$ we get
+\[ \int|m|\,dt\le\eps^{-C}a\,(t_b-t_a)^{1/2}\Bigl(\int\loc e^2dt\Bigr)^{1/2}\le\eps^{-C}\mathsf D . \]
+Near $\omega_*$ we have $\mathcal G'\ge0$, and in the first window $\int|\mathcal G'|dt\le\eps^{-C}$ with $e^{\int|\mathcal G'|}\le C(\delta)$, because $\mathcal G'/\mathcal G$ is integrable in $\omega$ away from $\omega_*,\omega^*$. The bounds for $\delta\omega$, $\delta\theta$ follow by integration.
+\end{proof}
+
+\subsubsection{Proof of Proposition~\ref{f:p:G}}
+Let $\|\sd(t')\|=1$ and let $t'=T_0<T_1<\dots$ be the ends of the windows. We split $\sd(t')=\mathcal N(t')+F_0(t')$, where $F_0(t')$ is cut off smoothly to $y\ge\frac18\sV t'$ and $\mathcal N(t')$ lies in $y\le\frac3{16}\sV t'$.
+
+\emph{The part $F_0$} may contain waves that move inwards. It evolves by $\mathcal U$ and is at most $\eps^{-C}t$ by Lemma~\ref{f:l:far}. Near the pulse it produces a localised source for $\mathcal N$, with a norm in $L^2_t\|\cdot\|_+$ of at most $\eps^{-C}t^{3/2}$. This happens once, and gives a factor $\eps^{-C}t^{C}$ in the end.
+
+\emph{The other parts.} On $[T_j,T_{j+1}]$ let $\mathcal N$ solve the equation of Lemma~\ref{f:l:win}. The terms left out there,
+\[ S=\chi_{\rm b}\bigl(2|v|^2\mathcal N+v^2\bar{\mathcal N}\bigr)\quad\text{(in the variables of \eqref{f:far})}, \]
+are the source of a function $F$ that solves \eqref{f:far}, and the localised terms with $F$ are a source for $\mathcal N$. At $T_{j+1}$ the older part of the variation, with labels below $\frac78T_{j+1}$, is cut off smoothly and given to $F$. The parameters $\delta\omega$, $\delta\theta$ are continued.
+
+\emph{Direction.} We claim that, up to a negligible part, the waves of $\mathcal N$ in the support of $\chi_{\rm b}$ have a group velocity of at least $\frac15\sV$. This support lies in $y\ge \sV(t-\frac34T_j)$, which for $t\ge T_j$ is contained in $y\ge\frac14\sV T_j+\sV(t-T_j)$. At the time $t'$ all of $\mathcal N$ is in $y\le\frac3{16}\sV t'$; later waves are emitted near the pulse. Let $\Pi_{\rm s}$ be a smooth projection which is $1$ on the wave numbers with group velocity below $\frac15\sV$ (including those that move inwards) and has its support in $v_g<0.205\sV$; let nested versions have their supports there, too. We use increasing functions $\tilde\varphi_j$, supported in $[0,\infty)$, of
+\[ \frac{y-\sV(\frac3{16}t'+0.21(t-t'))}{\frac1{100}\sV t} . \]
+The quadratic forms of $\Pi_{\rm s}\mathcal N$ with $\tilde\varphi_j$ vanish at $t'$. Their time derivative has the principal part $\frac{100}{\sV t}\langle\tilde\varphi_j'(v_g-0.21\sV)\Pi_{\rm s}\mathcal N,\Pi_{\rm s}\mathcal N\rangle\le0$, and the growing denominator gives a term of the same sign. The region where the pulse acts is outside the support up to exponentially small terms, and the terms with $v$ in $\mathcal N$ have labels at least $\frac12T_j$ and are bounded as in Lemma~\ref{f:l:noret}, where the projection commutes with them up to negligible terms. The further terms have the factor $\eps^{-C}t^{-3}$ and the symbol $L'''$, which on this support is at most $\eps^{-C}(0.21\sV-v_g)$; they are treated as in Lemma~\ref{f:l:noret} and, repeated $n$ times, give a negligible quantity. So $\Pi_{\rm s}\mathcal N$ is negligible for $y\ge \sV(\frac3{16}t'+0.21(t-t')+0.01t)$. For $t\ge T_j$ this line is below the support of $\chi_{\rm b}$: at $t=T_j$ its value is at most $0.22\,\sV T_j+\max(0,\,(\frac3{16}-0.21)\sV t')<\frac14\sV T_j$, and its slope is less than $\sV$. This proves the claim. (At the times $T_j$ parts of $\mathcal N$ are given to $F$ by cutting off. These parts consist of $\delta\Psi$ with labels at most $\frac78T_j$, that is of outgoing waves with group velocity near $\sV$ in $y\ge\frac18\sV T_j$.) Hence Lemma~\ref{f:l:noret} applies to $F$ with $t'=T_j$, and the source for $\mathcal N$ produced by $F$ is negligible.
+
+\emph{Sum.} Put $\mathsf e_j=\|e(T_j)\|+|\delta\omega(T_j)|$ and $\mathsf t_j=|\delta\theta(T_j)|/T_j$. As $T_j\ge c\,\sigma$, Lemma~\ref{f:l:win} gives, up to negligible terms with $F$,
+\[ \mathsf e_{j+1}+\mathsf t_{j+1}\le\eps^{-C}\Bigl(\frac{T_j}\sigma\Bigr)^{1/2}(\mathsf e_j+\mathsf t_j) . \]
+So $\mathsf e+\mathsf t$ grows in the $j$-th window at most by the factor $\eps^{-C}(T_j/\sigma)^{1/2}$. Since $T_{j+1}/\sigma\ge\eps^{C}(T_j/\sigma)^2$ and $T_{j+1}\ge c\,\kappa_0\eps^{-2}T_j$ after the first window, the number of windows up to the time $t$ is at most $C\log\frac1\eps+C\log\log t$, and
+\[ \prod_j\Bigl(\frac{T_j}\sigma\Bigr)^{1/2}\le \eps^{-C\log\frac1\eps}\,\frac t\sigma,\qquad\prod_j\eps^{-C}\le e^{C\log^2\frac1\eps}(\log t)^{C\log\frac1\eps}\le t . \]
+In the last step $t\ge\sigma\ge e^{c/\eps}$ was used. So $\|e\|+|\delta\omega|\le t^{C}$, $|\delta\theta|\le t^{C}$, and by Lemma~\ref{f:l:far} and Duhamel's formula $\|F\|\le\eps^{-C}t\int\|S\|dt+\dots\le t^{C}$. The negligible terms with $F$ in the estimate of $\mathcal N$ are at most $C_n\eps^{-C_n}T_j^{-n}\|F\|$ with $n$ larger than these exponents, so they do not change the result. This proves the proposition.\qed
+
+\smallskip
+The order of the argument matters. $F$ has the largest loss, but as it does not return this loss is not multiplied from window to window.
+
+\subsection{Proof of Theorem~\ref{T:D}}
+\subsubsection{Order of the constants}
+$C_G$ is fixed by Proposition~\ref{f:p:G}. Let $\mathsf p=8C_G+20$ be the required power. We choose in this order: $M$ and $n_*$ in Section~\ref{f:s:ref}, depending on $C_G$, $\mathsf p$ only; $C_1$, depending on $M,n_*$; $N$, depending on $C_1$; and finally $\eps$ small. The constants $C_M$, $C_{n_*}$ may be large, but they are exponents of $\sigma$ and are compensated by $t_1=\sigma^{C_1}$.
+
+\subsubsection{The nonlinear terms}
+The equation $i\psi_t=L\psi-f(\psi)$ has the conserved quantities $\|\psi\|^2$ and $\langle L\psi,\psi\rangle-2\int\mathcal F(|\psi|^2)$, $\mathcal F'(\tau)=\frac12(\tau-g\tau^2)$. The term $-\eps^2\|\psi_{xx}\|^2$ dominates the others, since $\|\psi_x\|^2\le\|\psi\|\|\psi_{xx}\|$ and $\|\psi\|_6^6\le C\|\psi\|^4\|\psi_x\|^2$. So the Cauchy problem is globally solvable in $H^2$, and $\sup_t\|\psi(t)\|_{H^2}\le\eps^{-C}$ if $\|\psi\|_{H^2}\le\eps^{-C}$ at one time. This is the case for the solutions below, which are equal to $\Psi$ at one time $T_n\geq t_1$: $\|\Psi(t)\|_{H^2}\le\eps^{-C}$ uniformly in $t\ge t_s$, because by (P1) $\int n\,dY\le C\mathsf K$ over the length $Ct$, derivatives of $v_0$ in $Y$ are bounded, and $v_1$ is small by (P3). For $\sd=\psi-\Psi$ the terms of higher order in $\sd$ satisfy
+\begin{equation}\label{f:Q}\|\mathcal Q(\sd)\|_{L^2}\le C\|\sd\|_\infty\|\sd\|_{L^2}(1+\|\sd\|_\infty^3)\le\eps^{-C}\|\sd\|_{L^2}^{7/4},\end{equation}
+by $\|\sd\|_\infty\le C\|\sd\|_{L^2}^{3/4}\|\sd\|_{H^2}^{1/4}$. So estimates of derivatives of $\mathcal P$ are not needed.
+
+\subsubsection{Times $t\ge t_1$}
+Let $\psi_n$ be the solution with $\psi_n(T_n)=\Psi(T_n)$, $T_n\to\infty$. With $\mathcal E=i\Psi_t-L\Psi+f(\Psi)$, $\|\mathcal E\|\le\sigma^{C_M}t^{-M}$ for $t\geq t_1$,
+\[ \|\sd(t)\|\le\int_t^{T_n}\sigma^{C_G}s^{C_G}\bigl(\eps^{-C}\|\sd(s)\|^{7/4}+\sigma^{C_M}s^{-M}\bigr)ds . \]
+Let $\mathsf p'=2(\mathsf p+2C_G)$. As long as $\|\sd(s)\|\le s^{-\mathsf p'}$, the first part is at most $\eps^{-C}\sigma^{C_G}t^{C_G+1-7\mathsf p'/4}\le\frac14t^{-\mathsf p'}$, because $\frac34\mathsf p'>2C_G+2$. The second one is at most $\sigma^{C_G+C_M}t^{C_G+1-M}\le\frac14t^{-\mathsf p'}$ if $M>\mathsf p'+C_G+2$ and $C_1>C_M+C_G+1$. By continuity the bound holds on $[t_1,T_n]$. The differences $\psi_n-\psi_{n'}$ satisfy the linear equation with a bilinear remainder; the same estimate gives convergence in $C([t_1,T];L^2)$, and by interpolation in $H^{2-}$. The limit $\psi$ solves $i\psi_t=L\psi-f(\psi)$, is in $C([t_1,\infty);H^2)$ by the well-posedness, and $\|\psi-\Psi\|\le t^{-\mathsf p'}$. As $\mathsf p'$ depends on $C_G$ only, there is no circle, and $t_1^{-\mathsf p'}\le(\sigma t_1)^{-\mathsf p-2C_G}$ for $C_1\ge1$.
+
+\subsubsection{Times $t_s\le t\le t_1$}
+At $t_1$ the reference solution changes from $\Psi^\infty$ to $\Psi^{\rm go}$. By Lemma~\ref{f:l:join}(b) with $m_1=\mathsf p+2C_G$, $n_*\ge\max\{C',C''(\mathsf p+2C_G)\}$, and then $C_1$ and $N$ as required there, $\|\psi(t_1)-\Psi^{\rm go}(t_1)\|\le(\sigma t_1)^{-\mathsf p-2C_G}$. By Lemma~\ref{f:l:wkb}, Proposition~\ref{f:p:G} and \eqref{f:Q}, as long as $\|\sd\|\le\sigma^{-\mathsf p/2}t_1^{-\mathsf p/2}$,
+\[ \|\sd(t)\|\le(\sigma t_1)^{C_G}\Bigl((\sigma t_1)^{-\mathsf p-2C_G}+\eps^{-C}t_1(\sigma t_1)^{-7\mathsf p/8}+A_0^N\sigma^{C}\eps^{-C_N}\Bigr)\le\tfrac12(\sigma t_1)^{-\mathsf p/2}, \]
+since $\frac38\mathsf p>C_G+2$ and $N$ is large. So this holds down to $t=t_s$, and $\|\psi(t_s)-\Psi^{\rm go}(t_s)\|\le A_0^{\mathsf p/2}$.
+
+\subsubsection{Conclusion}
+By Section~\ref{f:s:ref}, $\Psi^{\rm go}(t_s)=e^{i\theta}(u_{\omega_0}+O(A_0\eps^{-C}))+(\text{emitted wave})$ with the $L^2$ norm in Lemma~\ref{f:l:wkb}. We translate time by $t_s$ and multiply by a constant phase. $\omega(t)$ is the solution of $\dot\omega=-\mathcal G(\omega)$ of Section~\ref{f:s:ref}, so $\omega(0)=\omega_0$ exactly. (At $t_1$ the functions $\mathcal G$ of the two approximations differ by a high power of $\sigma^{-1}$; we use that of the first one before and that of the second one after $t_1$ and join them smoothly.) The last estimate of the theorem follows from $|\rho_\omega|\le\eps^{-C}A_0(\omega-\omega_*)$ in $|x|\le X$ and from the bounds for $\sd$, which are smaller, together with $\|\sd\|_\infty\le\eps^{-C}\|\sd\|^{3/4}$. As $a(\omega(t))\ne0$, the solution radiates at all times.\qed
+
+\subsection{What is not claimed}\label{f:s:not}
+Theorem~\ref{T:D} gives one solution for each $\omega_0$. It does not say that other solutions near $u_{\omega_0}$ do the same, and it is not a stability result; since the approach to $\omega_*$ is stable from one side only, one cannot expect the statement for all of them. The initial value contains, besides $u_{\omega_0}$, a small amount of radiation. The largest admissible $\eps$ is not computed.
+
+\appendix
+\section{Moving pulses}\label{s:move}
+The method of Section~\ref{s:asy} also applies to pulses that move. We give the result for even dispersion, where the limit problem is the same. Let $f(u)=\sum_{l=2}^pc_lu^l=\mathcal F(u^2)u$ be an odd real polynomial such that $u''=u-f(u)$ has an even decaying solution $u_0$ in case (2) or (4), and consider
+\begin{equation}\label{mNLS} i\psi_t+\psi_{xx}+\eps^2\psi_{xxxx}+\mathcal F(|\psi|^2)\psi=0,\qquad \psi=e^{i\Omega t+icx}U(x-vt), \end{equation}
+where $|U|$ decays like $e^{-|x|}$; this fixes the width. For $\eps=0$ there are such solutions for every speed $v$, with $U=u_0$, $c=\frac v2$.
+\begin{theorem}\label{t:move}
+\textup{(i)} In case \textup{(4)}, for every integer $n_1$ and all sufficiently large $n$ there are $\eps_n>0$, $v_n$ with $\eps_n=\frac\alpha{n\pi}(1+o(1))$ and $v_n\to\frac{n_1\pi}{2\alpha}$ such that \eqref{mNLS} has a solution without ripples, and $U\to u_0$.
+
+\textup{(ii)} Conversely, let $\eps_n\to0$, let $v_n$ be bounded and let \eqref{mNLS} have solutions without ripples with $U_n$ near $u_0$, up to translations and phases, and $U_n\to u_0$. Then in case \textup{(4)} the distance of $2\alpha v_n/\pi$ to $\Z$ tends to $0$. In case \textup{(2)} there are no such sequences.
+\end{theorem}
+So weak fourth-order dispersion of this sign selects from the continuum of speeds an almost equally spaced sequence. That moving clean pulses are isolated was found numerically and explained by Champneys and Malomed \cite{CM}; for lattices see \cite{OB}. We did not find the law for the speeds or a proof elsewhere. The case of third-order dispersion and other details are in \cite{Mov}.
+\begin{proof}
+\emph{Parameters.} The transform of \eqref{mNLS} is $[\Omega-vk+(c+k)^2-\eps^2(c+k)^4]\hat U=[\mathcal F(|U|^2)U]^\wedge$. By the choice of $c$ and of the width we may assume that the two non-real roots of the bracket are $\pm i$; for small $\eps$ the other two are real, $K_+>0$ and $-K_-<0$. So the bracket is
+\[ \mathsf M(1+k^2)\Bigl(1-\frac k{K_+}\Bigr)\Bigl(1+\frac k{K_-}\Bigr), \]
+and comparison of coefficients gives, with $\Delta=K_+-K_-$,
+\[ c=-\tfrac\Delta4,\qquad\mathsf M=\eps^2K_+K_-=1+\eps^2(1-6c^2),\qquad v=2c(1+2\eps^2-2\eps^2c^2). \]
+From $\mathsf M>0$ we get $\eps^2c^2<\frac16(1+\eps^2)$, hence $|v|\ge2|c|(1-2\eps^2c^2)\ge|c|$. So if $v_n$ is bounded, so is $\Delta$.
+
+\emph{The modified equation.} Now $\hat U$ is taken real, that is $U(-\xi)=\bar U(\xi)$. In \eqref{mod} the terms with $\pm k_0$ are replaced by $N_U(K_+)\chi_+$ and $N_U(-K_-)\chi_-$, and $f$ by $f/\mathsf M$. The linearisation at $u_0$ acts on $v_1+iv_2$ by $L_+=1-\partial^2-f'(u_0)$ and $L_-=1-\partial^2-\mathcal F(u_0^2)$, with the kernels $\R u_0'$ and $\R u_0$. If the transform is real, $v_1$ is even and $v_2$ is odd, so the kernel is trivial, and there is exactly one solution $U_*$ near $u_0$ with a real transform, continuous in $(K_+,K_-)$. Put $\lambda_+=N_{U_*}(K_+)$, $\lambda_-=N_{U_*}(-K_-)$, two real numbers. As in Lemma~\ref{l:mod}(b), with two additional unknowns for the kernels $u_0'$, $iu_0$ and the two conditions $(\re U-u_0,u_0')=(\im U,u_0)=0$, one sees that every solution without ripples near $u_0$ is $U_*$ up to a translation and a phase, and that such a solution exists exactly if $\lambda_+=\lambda_-=0$.
+
+\emph{Asymptotics.} We claim, uniformly for $|\Delta|\le C$, with $\bar\eps=(K_+K_-)^{-1/2}$ and $\Lambda_j$ as in Lemma~\ref{l:W} for $D=z^2(1-z^2)$,
+\begin{equation}\label{lampm}\lambda_\pm=\bar\eps^{-1-\nu}e^{-\beta K_\pm}\Bigl(\sum_j\Lambda_je^{-i\alpha_jK_\pm}+o(1)\Bigr). \end{equation}
+The proof of Theorem~\ref{t:lam} carries over to the pair $\hat U_*(k)$, $\hat U_*(-k)$, $k>0$. The term $k\,(K_+-K_-)/(K_+K_-)$ in the symbol is $O(\bar\eps^2k)$, relatively $O(\bar\eps)$ for $k\le C/\bar\eps$, and the replacement of $f$ by $f/\mathsf M$ moves the singularities by $O(\eps^2)$ and $\alpha k$ by $O(\eps)$. The linearised operator couples $\hat v(k)$ and $\hat v(-k)$ with kernels that for large $k$ have the same sign and the sum $[f'(u_0)]^\wedge$; so the rates \eqref{rate} and \eqref{rate2} are the same. The poles are at a distance $O(\bar\eps)$ from $\pm1$ in the variable $\bar\eps k$. A product that contains a value near $K_+$ and one near $-K_-$ contributes to wave numbers near $K_+$ or $-K_-$ only with a factor $e^{-c/\bar\eps}$. In the limit problem $\hat U_*(\pm k)$ have the same limit $W_j$. By Lemma~\ref{l:sign}, $\Lambda_j\ne0$.
+
+\emph{Conclusion.} (i) Fix $n_1$ and a small $\theta>0$. Let $\alpha K_-^0=\arg\Lambda_1+\frac\pi2+n\pi$ and $K_+^0=K_-^0-\frac{n_1\pi}\alpha$. On the square $|K_\pm-K_\pm^0|\le\theta$, for large $n$, $\lambda_+$ has opposite signs on the two sides $K_+=K_+^0\pm\theta$, and $\lambda_-$ on the sides $K_-=K_-^0\pm\theta$. By the Poincar\'e--Miranda theorem there is a common zero. As $\theta$ is arbitrary, $\Delta\to-\frac{n_1\pi}\alpha$ and $v\to2c=-\frac\Delta2\to\frac{n_1\pi}{2\alpha}$, and $\eps=(K_+K_-)^{-1/2}(1+O(\eps^2))$. (ii) $\lambda_+=\lambda_-=0$. In case (4) both cosines tend to zero, so the distance of $\alpha\Delta/\pi=-2\alpha v_n/\pi+o(1)$ to $\Z$ tends to zero. In case (2) $\lambda_\pm\ne0$.
+\end{proof}
+
+\section{Numerical illustration}\label{s:num}
+The computations of this appendix are not part of the proofs. The programs are in \cite{Series}.
+
+\emph{Clean frequencies.} For $P=(\eps^2+z^2)(1-z^2)$ and $f=u^3-0.18u^5$ (outside the range of Theorem~\ref{T:A}, inside that of Theorem~\ref{T:S}), Newton's method for \eqref{mod} gives zeros of $\lambda$ at $\eps=0.201224$, $0.131794$, $0.097316$, $0.076967$, where $(\alpha k_0-\frac{3\pi}4)/\pi=1.063$, $2.018$, $2.999$, $3.990$. The size of $\lambda$ relative to \eqref{lamC}, with $\Lambda\approx2.453$, grows from $0.820$ at $\eps=0.086$ to $0.900$ at $\eps=0.044$. A second, independent program reproduced the zeros to six digits.
+
+\emph{Descent.} We solved \eqref{NLS} from $\psi(0)=u_0$ with $g=0.18$, which has a stronger radiation than the values in the theorems; the initial value is not the prepared one either. We used a split-step method with an absorbing layer. The frequency was read from the mass in $|x|<10$ by comparison with $M(\omega)$. The rows ``law'' give the solution of $M'\dot\omega=-\Gamma$, with $\Gamma$ computed from $\lambda(\omega)$ without fitting.
+\begin{center}\begin{tabular}{llllllll}
+$\eps$&&$t=50$&$100$&$150$&$300$&$600$&$1200$\\\hline\rule{0pt}{13pt}
+$0.28$, $\ \omega_*=0.8786$&simulation&$0.9483$&$0.9243$&$0.9127$&$0.8981$&$0.8893$&$0.8842$\\
+&law&$0.9545$&$0.9317$&$0.9195$&$0.9032$&$0.8926$&$0.8862$\\
+$0.25$, $\ \omega_*=0.7998$&simulation&$0.9827$&$0.9540$&$0.9286$&$0.8850$&$0.8526$&$0.8313$\\
+&law&$0.9864$&$0.9631$&$0.9410$&$0.8980$&$0.8629$&$0.8386$
+\end{tabular}\end{center}
+The pulse stays above the clean frequency and slows down as expected. To see the difference between the two sides we started, for $\eps=0.28$, from the clean wave multiplied by a constant factor:
+\begin{center}\begin{tabular}{llllll}
+factor&$t=0$&$200$&$400$&$600$&$800$\\\hline\rule{0pt}{13pt}
+$1.01$&$0.8860$&$0.8848$&$0.8839$&$0.8832$&$0.8827$\\
+$1.00$&$0.8786$&$0.8786$&$0.8786$&$0.8786$&$0.8786$\\
+$0.99$&$0.8708$&$0.8689$&$0.8657$&$0.8596$&$0.8440$
+\end{tabular}\end{center}
+
+\emph{Water.} Extrapolated values of $\Lambda$ for \eqref{bern}, not divided by $\frac13-B$, are $0.227$ for $B=0.3$ and $6.09\cdot10^3$ for $B=0.2$; two programs agree within $1\%$.
+
+\emph{Moving pulses.} For $f=u^3-0.18u^5$, where $\pi/(2\alpha)=1.370$, common zeros of $\lambda_\pm$ were found at $(K_+,K_-)=(8.1984,5.1466)$ with $|v|=1.554$ and $(10.7430,7.6974)$ with $|v|=1.538$. The convergence is slow at these moderate values.
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. Separate sessions of the same AI checked the earlier papers on which this one is based and this manuscript. These checks are not a substitute for a human expert: twice they missed a gap that was found later. In the proof of the law of mass balance a second derivative had been overlooked, and an earlier proof of Theorem~\ref{T:C} had to be replaced. Both proofs are given here in the corrected form. The proof of Theorem~\ref{T:D} is the newest and longest chain of estimates, and has not appeared before. The reader should take this as a warning. One lemma (Lemma~\ref{l:S}) uses two inequalities in one variable that were verified by interval arithmetic; the rest of the proofs does not use a computer. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{CA} D. C. Calvo and T. R. Akylas, On the formation of bound states by interacting nonlocal solitary waves, \emph{Physica D} (1997). [Abstract only.]
+\bibitem{AMP} G. L. Alfimov, E. V. Medvedeva and D. E. Pelinovsky, Wave systems with an infinite number of localized traveling waves, \emph{Phys. Rev. Lett.} \textbf{112} (2014), 054103; arXiv:1309.0183.
+\bibitem{BGP} I. Baldom\'a, M. Guardia and D. E. Pelinovsky, On a countable sequence of homoclinic orbits arising near a saddle--center point, arXiv:2412.01563. [Read in part.]
+\bibitem{OB} O. F. Oxtoby and I. V. Barashenkov, Moving solitons in the discrete nonlinear Schr\"odinger equation, \emph{Phys. Rev. E} \textbf{76} (2007), 036603; arXiv:nlin/0610059. [First pages only.]
+\bibitem{BGLP} R. Barrio, V. Gelfreich, J. T. L\'azaro and J. R. Pacha, Singularly embedded solitons and Stokes phenomenon in the fifth order KdV equation, arXiv:2611.18102. [Read in part.]
+\bibitem{CMYK} A. R. Champneys, B. A. Malomed, J. Yang and D. J. Kaup, Embedded solitons: solitary waves in resonance with the linear spectrum, \emph{Physica D} \textbf{152--153} (2001), 340--354. [Read in part.]
+\bibitem{CGNT} S.-M. Chang, S. Gustafson, K. Nakanishi and T.-P. Tsai, Spectra of linearized operators for NLS solitary waves, \emph{SIAM J. Math. Anal.} \textbf{39} (2007/08), 1070--1111. [Not read; quoted from \cite{Mar}.]
+\bibitem{CMM} R. C\^ote, Y. Martel and F. Merle, Construction of multi-soliton solutions for the $L^2$-supercritical gKdV and NLS equations, \emph{Rev. Mat. Iberoam.} \textbf{27} (2011), 273--302. [Not read for this paper; cited for the method.]
+\bibitem{Fav} T. E. Faver, Phase-shifted nanopteron solutions to a singularly perturbed Korteweg--de Vries equation, arXiv:2608.19097. [Introduction read.]
+\bibitem{JBL} T. J\'ez\'equel, P. Bernard and E. Lombardi, Homoclinic orbits with many loops near a $0^2i\omega$ resonant fixed point of Hamiltonian systems, arXiv:1401.1509. [Introduction read.]
+\bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
+\bibitem{Lom} E. Lombardi, \emph{Oscillatory Integrals and Phenomena Beyond all Algebraic Orders}, Lecture Notes in Math. 1741, Springer, 2000. [Table of contents only.]
+\bibitem{CM} A. R. Champneys and B. A. Malomed, Moving embedded solitons, arXiv:physics/9911043. [Read in part.]
+\bibitem{Mar} Y. Martel, Asymptotic stability of solitary waves for the 1D cubic-quintic Schr\"odinger equation with no internal mode, \emph{Probab. Math. Phys.} \textbf{3} (2022), 839--867; arXiv:2110.01492. [Read in part.]
+\bibitem{MarK} Y. Martel, Asymptotic $N$-soliton-like solutions of the subcritical and critical generalized Korteweg--de Vries equations, \emph{Amer. J. Math.} \textbf{127} (2005), 1103--1140. [Not read for this paper; cited for the method.]
+\bibitem{AM} C. J. Amick and J. B. McLeod, A singular perturbation problem in water waves, \emph{Stability Appl. Anal. Contin. Media} \textbf{1} (1991), 127--148. [Not read.]
+\bibitem{Mer} F. Merle, Construction of solutions with exactly $k$ blow-up points for the Schr\"odinger equation with critical nonlinearity, \emph{Comm. Math. Phys.} \textbf{129} (1990), 223--240. [Not read for this paper; cited for the method.]
+\bibitem{TP} A. Tovbis and D. Pelinovsky, Exact conditions for existence of homoclinic orbits in the fifth-order KdV model, \emph{Nonlinearity} \textbf{19} (2006), 2277--2312. [Read through an automatic summary.]
+\bibitem{Series} KAWABE Reona, \emph{Long-wave series of solitary water waves}, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Mov} KAWABE Reona, Speeds at which a light pulse moves without ripples, and how singularities decide whether such pulses exist, in: \cite{Series}. [Not refereed.]
+\bibitem{Crit} KAWABE Reona, When is a small solitary wave the Borel sum of its divergent long-wave series?, in: \cite{Series}. [Not refereed.]
+\bibitem{Ria} G. Rialland, Asymptotic stability of solitary waves for the 1D near-cubic non-linear Schr\"odinger equation in the absence of internal modes, arXiv:2310.01019. [Read in part.]
+\bibitem{Sun99} S. M. Sun, Non-existence of truly solitary waves in water with small surface tension, \emph{Proc. R. Soc. Lond. A} \textbf{455} (1999), 2191--2228. [Summary only.]
+\bibitem{SunOWR} S. M. Sun, extended abstract in: Oberwolfach Report 32/2019, Mathematisches Forschungsinstitut Oberwolfach, 2019. [Read in part.]
+\bibitem{TYP} Y. Tan, J. Yang and D. E. Pelinovsky, Semi-stability of embedded solitons in the general fifth-order KdV equation, \emph{Wave Motion} \textbf{36} (2002), 241; arXiv:nlin/0209022. [Main part read.]
+\bibitem{SW} A. Soffer and M. I. Weinstein, Selection of the ground state for nonlinear Schr\"odinger equations, arXiv:nlin/0308020. [Abstract only.]
+\bibitem{Wri} J. D. Wright, A simple model of radiating solitary waves, arXiv:2202.06339. [First page only.]
+\bibitem{PY} D. E. Pelinovsky and J. Yang, A normal form for nonlinear resonance of embedded solitons, \emph{Proc. R. Soc. Lond. A} \textbf{458} (2002), 1469. [Main statements and derivation read.]
+\bibitem{Yan} J. Yang, Stable embedded solitons, \emph{Phys. Rev. Lett.} \textbf{91} (2003), 143903; arXiv:nlin/0309014. [Main part read.]
+\bibitem{Yan01} J. Yang, Dynamics of embedded solitons in the extended Korteweg--de Vries equations, \emph{Stud. Appl. Math.} \textbf{106} (2001), 337--365. [Read through an automatic summary.]
+\end{thebibliography}
+\end{document}
