@@ -1,0 +1,30 @@
+
+ode gamma=-0.1 z1=1.000000 Lambda=14.223234 all coefficients positive:True
+eps=0.2573 k0=3.8872 ak0/pi=2.250 scaled=-1.3316 2L sin=+20.1147
+eps=0.2315 k0=4.3191 ak0/pi=2.500 scaled=+19.6232 2L sin=+28.4465
+eps=0.2105 k0=4.7510 ak0/pi=2.750 scaled=+26.9534 2L sin=+20.1147
+eps=0.1929 k0=5.1829 ak0/pi=3.000 scaled=+15.9271 2L sin=+0.0000
+eps=0.1781 k0=5.6148 ak0/pi=3.250 scaled=-5.7672 2L sin=-20.1147
+eps=0.1654 k0=6.0467 ak0/pi=3.500 scaled=-23.7804 2L sin=-28.4465
+eps=0.1544 k0=6.4786 ak0/pi=3.750 scaled=-26.5489 2L sin=-20.1147
+eps=0.1447 k0=6.9105 ak0/pi=4.000 scaled=-12.4510 2L sin=-0.0000
+eps=0.1362 k0=7.3424 ak0/pi=4.250 scaled=+9.5093 2L sin=+20.1147
+eps=0.1286 k0=7.7743 ak0/pi=4.500 scaled=+25.5711 2L sin=+28.4465
+eps=0.1219 k0=8.2062 ak0/pi=4.750 scaled=+25.8066 2L sin=+20.1147
+
+ode gamma=-0.105 z1=1.000000 Lambda=13.880455 all coefficients positive:True
+eps=0.3012 k0=3.3197 ak0/pi=2.250 scaled=-4.0467 2L sin=+19.6299
+eps=0.2711 k0=3.6885 ak0/pi=2.500 scaled=+16.5100 2L sin=+27.7609
+eps=0.2465 k0=4.0574 ak0/pi=2.750 scaled=+25.5815 2L sin=+19.6299
+eps=0.2259 k0=4.4262 ak0/pi=3.000 scaled=+16.8653 2L sin=+0.0000
+eps=0.2085 k0=4.7951 ak0/pi=3.250 scaled=-3.4660 2L sin=-19.6299
+eps=0.1937 k0=5.1639 ak0/pi=3.500 scaled=-21.7161 2L sin=-27.7609
+eps=0.1807 k0=5.5328 ak0/pi=3.750 scaled=-25.9341 2L sin=-19.6299
+eps=0.1694 k0=5.9016 ak0/pi=4.000 scaled=-13.4801 2L sin=-0.0000
+eps=0.1595 k0=6.2705 ak0/pi=4.250 scaled=+7.6220 2L sin=+19.6299
+eps=0.1506 k0=6.6393 ak0/pi=4.500 scaled=+24.0159 2L sin=+27.7609
+eps=0.1427 k0=7.0082 ak0/pi=4.750 scaled=+25.4562 2L sin=+19.6299
+eps=0.1356 k0=7.3770 ak0/pi=5.000 scaled=+11.0926 2L sin=+0.0000
+eps=0.1291 k0=7.7459 ak0/pi=5.250 scaled=-10.1597 2L sin=-19.6299
+eps=0.1232 k0=8.1147 ak0/pi=5.500 scaled=-25.2209 2L sin=-27.7609
+eps=0.1179 k0=8.4836 ak0/pi=5.750 scaled=-24.8851 2L sin=-19.6299

@@ -1,0 +1,357 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Infinitely many solitary waves without ripples for general dispersion relations},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\cS}{\mathcal S}
+\begin{document}
+\title[Solitary waves without ripples]{Infinitely many solitary waves without ripples\\ for general dispersion relations}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{Preprint, December 24, 2026. Not yet checked by a human expert.}
+\begin{abstract}
+When a short linear wave is in resonance with a solitary wave, the solitary wave usually carries exponentially small ripples. Alfimov, Medvedeva and Pelinovsky conjectured in 2013 that the ripples vanish for infinitely many values of the small parameter if the singularities of the limiting wave nearest to the real axis form a quadruplet $\pm\alpha\pm i\beta$ with $\alpha>0$. Baldom\'a, Guardia and Pelinovsky proved this for one fourth-order differential equation. We prove it for two nonlinearities, quadratic--cubic and cubic--quintic, and for all even dispersion relations that are analytic near the real axis, grow regularly and have exactly one resonance, including nonlocal ones. The second nonlinearity occurs for standing light pulses in media with fourth-order dispersion. The leading constant is shown to be nonzero by a sign argument, so no numerical hypothesis is needed. As a first step towards the lifetime of the other waves we prove, for the cubic--quintic equation, that a wave started from the localised profile loses mass at a rate that is proportional to the square of the ripple amplitude. For fourth-order dispersion and a quintic coefficient up to $\frac1{10}$ this holds up to the times $e^{c/\eps}$, $c<\frac\pi8$, so the wave survives at least that long. The lifetime itself is not determined.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and what was known}\label{s:known}
+Statement of the problem and results are in Section~\ref{s:res}; we first say what is not ours.
+
+\emph{The conjecture.} For equations $L_\eps u=F(u)$ with a Fourier multiplier $L_\eps$, Alfimov, Medvedeva and Pelinovsky \cite{AMP} stated the asymptotic law $k(\eps_n)\sim(n\pi+\varphi_0)/\alpha$ for quadruplets, with a heuristic argument and three numerical examples; they say that no rigorous proof was known. Baldom\'a, Guardia and Pelinovsky \cite{BGP} proved it for $\eps^2u''''+(1-\eps^2)u''-u+u^2+2\gamma u^3=0$, $-\frac19<\gamma<0$. This is case (Q) with $P=(\eps^2+z^2)(1-z^2)$, $g=-2\gamma$, so for that equation Theorem~\ref{t:inf} is not new. They expect the same for the cubic--quintic equation and say that infinite-dimensional problems are open. New here, as far as we know, are the general dispersion relation, the cubic--quintic case, and the positivity of $\Lambda$ for the whole class. The conjecture for general $F$ remains open.
+
+\emph{What we could not read.} We could not obtain \cite{Gri,Kar} and the book of Lombardi \cite{Lom} and know them from summaries or tables of contents. The search covered arXiv, the web, Zenodo, GitHub and, in part, zbMATH Open, but not MathSciNet.
+
+\emph{Other mechanisms.} For fifth-order KdV equations with a second parameter, solitary waves appear at simple zeros of a Stokes constant \cite{TP}, and infinitely many zeros are found in \cite{BGLP}, after the numerical study \cite{CG} and formal work \cite{Berg}. Infinite families in second-harmonic generation were found formally in \cite{MWCP}. A survey of such ``embedded solitons'' is \cite{CMYK}.
+
+\emph{Ripples.} Formal computations of the amplitude go back to the 1980s; see \cite{FFM} and its references. Grimshaw \cite{Gri} computed it for a nonlinear Schr\"odinger equation with third-order dispersion by Borel summation. For small breathers of Klein--Gordon equations the leading term is proved in \cite{GGSZ}.
+
+\emph{Leaking.} The formal balance of energy for the decay of a radiating solitary wave is due to Karpman \cite{Kar} and to Benilov, Grimshaw and Kuznetsova \cite{BGK}. For a linear model Wright \cite{Wri} has proved the decay law. That a radiating wave may be captured at the exceptional values, where the rate vanishes to second order, was described formally and numerically for fifth-order KdV equations by Tan, Yang and Pelinovsky \cite{TYP}, and for lattices by Oxtoby and Barashenkov \cite{OB}. We found no proof of a leaking rate for a nonlinear equation of the present kind. Asymptotic stability for the limit equation, without radiation of this type, is due to Martel \cite{Mar} and Rialland \cite{Ria}, whose tools we use. The argument in Section~\ref{s:leak} is close to a proof of Fermi's golden rule for short times.
+
+\section{Results}\label{s:res}
+\subsection*{The equation}
+We look for real even functions $u(\xi)$, with $u(\xi)=\int\hat u(k)e^{ik\xi}dk$, that satisfy
+\begin{equation}\label{E} \eps^{-2}P(\eps^2,\eps k)\,\hat u=[f(u)]^\wedge ,\qquad \eps>0 . \end{equation}
+Put $D(z)=P(0,z)$. We assume, for some $\delta_0>0$ and $s\ge0$:
+\begin{itemize}
+\item[(A1)] $P$ is real for real arguments, even in $z$, and analytic for $|\im z|<\delta_0$ and small $\eps^2$. There $|P(\eps^2,z)-D(z)|\le C\eps^2(1+|z|)^s$, and $|D(z)|\ge c(1+|z|)^s$ for large $|\re z|$.
+\item[(A2)] Near $0$, $P=(\eps^2+z^2)H(\eps^2,z^2)$ with $H(0,0)=1$.
+\item[(A3)] The only real zeros of $D$ except $0$ are $\pm z_1$, $z_1>0$, and they are simple.
+\end{itemize}
+$P$ need not be a polynomial. By (A2) and (A3), $D>0$ on $(0,z_1)$ and $D'(z_1)<0$. For small $\eps$ the function $P(\eps^2,\cdot)$ has one positive zero $z_0(\eps)=z_1+O(\eps^2)$. Put $k_0=z_0/\eps$. The simplest example is $P=(\eps^2+z^2)(1-z^2)$, for which \eqref{E} is $\eps^2u''''+(1-\eps^2)u''-u+f(u)=0$.
+
+For $\eps\to0$ the equation becomes $u''=u-f(u)$. We consider two nonlinearities.
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{lcc}
+&(Q) quadratic--cubic&(C) cubic--quintic\\\hline
+$f(u)$&$u^2-gu^3$, $\ 0<g<\frac29$&$u^3-gu^5$, $\ 0<g<\frac3{16}$\\
+limit wave&$u_0=\dfrac{3}{1+b\cosh\xi}$, $\ b=\sqrt{1-\frac92g}$&$u_0^2=\dfrac4{1+b\cosh2\xi}$, $\ b=\sqrt{1-\frac{16}3g}$\\[6pt]
+nearest singularities&$\pm\alpha\pm i\pi$, $\ \alpha=\arcosh\frac1b$&$\pm\alpha\pm\frac{i\pi}2$, $\ \alpha=\frac12\arcosh\frac1b$\\
+$\beta$&$\pi$&$\pi/2$\\
+order $a$: $u_0\sim|\xi-\xi_*|^{-a}$&$1$&$\frac12$\\
+degree $p$&$3$&$5$
+\end{tabular}\end{center}
+Other coefficients are reduced to these by scaling: for $qu^2-gu^3$, $q\ne0$, the condition is $0<g<\frac29q^2$.
+
+\subsection*{Waves without ripples}
+A \emph{true solitary wave near $u_0$} is an even solution $u$ whose transform is analytic in a strip $|\im k|<\delta$ with
+\begin{equation}\label{near}\sup_{|\im k|<\delta}|\hat u-\hat u_0|\,e^{b_0|\re k|}(1+|k|)^4(1+|\eps k|)^s\le\varrho ,\end{equation}
+where $\delta,b_0,\varrho>0$ are fixed small numbers. It decays exponentially.
+
+\begin{theorem}\label{t:inf}
+Let $f$ be \textup{(Q)} or \textup{(C)} and assume \textup{(A1)--(A3)}. There is $n_0$ such that for every integer $n\ge n_0$ there is $\eps_n$ with
+\[ \frac{z_0(\eps_n)}{\eps_n}=\frac1\alpha\Bigl(n\pi+\frac{(1+a)\pi}2+o(1)\Bigr)\qquad(n\to\infty) \]
+for which \eqref{E} has a true solitary wave near $u_0$. In particular $\eps_n\sim\alpha z_1/(n\pi)$. Conversely, along any sequence $\eps\to0$ for which such waves exist, $\cos(\alpha k_0-\frac{a\pi}2)\to0$.
+\end{theorem}
+The theorem rests on an asymptotic formula. In Section~\ref{s:mod} we define, for every small $\eps$, a localised function $u_*$ that solves \eqref{E} up to one real number $\lambda(\eps)$:
+\begin{equation}\label{modx} \eps^{-2}P\,\hat u_*=[f(u_*)]^\wedge-\lambda(\eps)\chi ,\qquad \chi(k)=\frac{e^{-(k-k_0)^2}+e^{-(k+k_0)^2}}{1+e^{-4k_0^2}} . \end{equation}
+A true solitary wave exists if and only if $\lambda(\eps)=0$.
+\begin{theorem}\label{t:lam}
+There is a number $\Lambda>0$, depending on $f$ and $D$, such that
+\begin{equation}\label{lam}\lambda(\eps)=\eps^{-1-a}e^{-\beta k_0}\Bigl(2\Lambda\cos\bigl(\alpha k_0-\tfrac{a\pi}2\bigr)+o(1)\Bigr)\qquad(\eps\to0).\end{equation}
+\end{theorem}
+\subsection*{Ripples}
+\begin{theorem}\label{t:rip}
+Let $A(\eps)=-4\pi\eps\lambda(\eps)/\partial_zP(\eps^2,z_0)$. For small $\eps$ there is a bounded real function $w$ with $w\to0$ exponentially as $\xi\to-\infty$ and
+\[ w=A(1+O(\eps))\sin(k_0\xi+O(\eps))+\text{(exponentially decaying)}\qquad(\xi\to+\infty), \]
+such that $u_*+w$ satisfies \eqref{E} up to an error whose supremum norm is at most $C|A|e^{-c/\eps}$.
+\end{theorem}
+We do not claim an exact solution with a ripple on one side only.
+\subsection*{Steps towards the lifetime}
+In case (C), \eqref{E} is the equation for standing waves $\psi=e^{it}u(x)$ of
+\begin{equation}\label{NLS} i\psi_t=\eps^{-2}P(\eps^2,\eps\partial_x)\psi-\psi-f(\psi),\qquad f(\psi)=|\psi|^2\psi-g|\psi|^4\psi , \end{equation}
+where $P(\eps^2,\eps\partial_x)$ denotes the multiplier $P(\eps^2,\eps k)$. For $P=(\eps^2+z^2)(1-z^2)$ this is
+\[ i\psi_t+(1-\eps^2)\psi_{xx}+\eps^2\psi_{xxxx}+|\psi|^2\psi-g|\psi|^4\psi=0 , \]
+a model for light in a medium with cubic--quintic response and fourth-order dispersion.
+\begin{theorem}\label{t:leak}
+Let $\psi(0)=u_*$ and
+\[ \Gamma=\frac{8\pi^2\eps\,\lambda(\eps)^2}{|\partial_zP(\eps^2,z_0)|}=\frac{|\partial_zP(\eps^2,z_0)|}{2\eps}A(\eps)^2 . \]
+There is $c>0$ such that, as $\eps\to0$ with $\lambda(\eps)\ne0$,
+\[ \|\psi(t)-e^{it}u_*\|_{L^2}^2=\Gamma t\,(1+o(1))\qquad\text{uniformly for }\ \eps\log\tfrac1\eps\le t\le c\log\tfrac1\eps . \]
+Let $|u_*|\le Ce^{-\delta|x|}$ with $\delta$ independent of $\eps$, and let $K$ be fixed with $e^{-\delta K/\eps}\le\eps^2|\lambda(\eps)|$; if $K>\pi z_1/(2\delta)$, this holds except when $\eps$ is exponentially close to a zero of $\lambda$. Then the mass $\int_{|x|<K/\eps}|\psi|^2dx$ has decreased at time $t$ by $\Gamma t(1+o(1))$ when $t\to\infty$ with $t\le c\log\frac1\eps$.
+\end{theorem}
+With Theorem~\ref{t:lam}, $\Gamma=32\pi^2|D'(z_1)|^{-1}\eps^{-2}e^{-\pi z_0/\eps}\bigl(\Lambda^2\cos^2(\alpha z_0/\eps-\frac\pi4)+o(1)\bigr)$. At the values of Theorem~\ref{t:inf} nothing leaks.
+
+For the model equation with fourth-order dispersion the law holds for exponentially long times.
+\begin{theorem}\label{t:long}
+Let $P=(\eps^2+z^2)(1-z^2)$, $0<g\le\frac1{10}$, $0<c<\frac\pi8$ and $\psi(0)=u_*$. Then, as $\eps\to0$ with $\lambda(\eps)\ne0$,
+\[ \|\psi(t)-e^{it}u_*\|_{L^2}^2=\Gamma t\,(1+o(1))\qquad\text{uniformly for }\ \eps\log\tfrac1\eps\le t\le e^{c/\eps}. \]
+\end{theorem}
+In particular the wave survives at least up to the time $e^{c/\eps}$, with an exponentially small loss.
+
+\subsection*{What is not claimed}
+No number is given for $n_0$, and no rate for $o(1)$. We do not show that there is only one $\eps_n$ for each $n$. Nothing is said about stability, about waves far from $u_0$, or about moving light pulses and odd (third-order) dispersion. Theorems~\ref{t:leak} and \ref{t:long} concern the initial value $u_*$ only and an interval in which an exponentially small part of the mass is lost. \emph{They do not give the lifetime of the wave}, only a lower bound. If the rate persisted, the lifetime would be of the order $\eps^2e^{\pi z_1/\eps}$, but this is only a formal estimate. A proof would have to follow the slow change of the frequency and to control the nonlinear interaction of the emitted waves, whose effect on the pulse may be as large as the rate itself. The numbers $\frac1{10}$ and $\frac\pi8$ come from the method and are not sharp.
+
+\section{The modified equation}\label{s:mod}
+Write $N_u=[f(u)]^\wedge$, $x=|\re k|$ and $\cS=\{|\im k|<\delta\}$. Constants $C,c$ do not depend on $\eps$. The modified equation is
+\begin{equation}\label{mod}\hat u=\eps^2\,\frac{N_u-N_u(k_0)\chi}{P(\eps^2,\eps k)} ,\end{equation}
+which has no poles at $\pm k_0$. It is \eqref{modx} with $\lambda=N_{u_*}(k_0)$.
+\begin{lemma}\label{l:mod}
+For small $\delta$, $b_0$ and $\eps$, \eqref{mod} has exactly one even solution $\hat u_*$ in the set \eqref{near}. It is real on $\R$, and $\lambda(\eps)$ is real and continuous. There is a true solitary wave near $u_0$ if and only if $\lambda(\eps)=0$; it is then $u_*$.
+\end{lemma}
+\begin{proof}
+This is proved in \cite[Lemmas 9 and 10]{Crit}; the proof is simpler here because $f$ contains no multipliers. The space is closed under convolution, with real integration variable. For $|\eps k|\ge c_0$ the map $h\mapsto\eps^2(h-h(k_0)\chi)/P$ has norm $O(\eps)$: outside discs of radius $\delta/2$ about $\pm k_0$ we have $|P|\ge c\eps(1+|\eps k|)^s$, and inside one uses the maximum principle. For $|\eps k|<c_0$, $\eps^2/P=(1+k^2)^{-1}H^{-1}$. So the right side of \eqref{mod} is an $O(\eps)$ perturbation of $\hat u\mapsto N_u/(1+k^2)$, if $c_0$ is chosen small and the error $O(\eps^2+|\eps k|^2)$ of $H$ is absorbed by the decay of $\hat u_0$. The linearisation $v\mapsto[f'(u_0)v]^\wedge/(1+k^2)$ is compact. An even fixed vector gives a decaying even solution of $v''=v-f'(u_0)v$. The decaying solutions are the multiples of $u_0'$, which is odd, so $v=0$. The contraction principle gives $u_*$, its continuity in $\eps$ and its uniqueness. Only the strip of (A1) is used, since $|\im\eps k|<\eps\delta$. If $\lambda=0$, $u_*$ solves \eqref{E}. Conversely a true solitary wave satisfies $N_u(k_0)=\eps^{-2}P\hat u|_{k_0}=0$, hence \eqref{mod}, and equals $u_*$.
+\end{proof}
+
+\section{The limit problem and the sign of \texorpdfstring{$\Lambda$}{Lambda}}\label{s:lim}
+\begin{lemma}\label{l:u0}
+There is $\rho>0$ with
+\begin{equation}\label{u0h}\hat u_0(k)=e^{-\beta k}k^{a-1}\Bigl(2\rho\cos\bigl(\alpha k-\tfrac{a\pi}2\bigr)+O(1/k)\Bigr)\qquad(k\to+\infty),\end{equation}
+where $\rho=\sqrt{2/g}$ in case \textup{(Q)} and $\rho=\pi^{-1/2}(3/(4g))^{1/4}$ in case \textup{(C)}. Moreover, with $G=pa(a+1)$, that is $G=6$ or $G=\frac{15}4$,
+\begin{equation}\label{M}M(k):=[f'(u_0)]^\wedge(k)=e^{-\beta k}\bigl(2Gk\cos(\alpha k)+O(1)\bigr)\qquad(k\to+\infty).\end{equation}
+\end{lemma}
+\begin{proof}
+(Q) $u_0$ has simple poles at $\pm\alpha-i\pi$. The residues are $\pm\sqrt{2/g}$, because $u''\approx gu^3$ there, and they have opposite signs, because $\sinh$ does. In fact $\hat u_0=\rho\sin(\alpha k)/\sinh(\pi k)$. (C) On the segment from the real axis to $\mp\alpha-\frac{i\pi}2$, at height $\tau$ above the end point and with $y=\frac\pi2-\tau$, $1+b\cosh2\xi=1+\cos2y\pm ib\sinh(2\alpha)\sin2y$ has nonnegative real part. So the square root is the principal one, and $u_0=C_0e^{\mp i\pi/4}\tau^{-1/2}(1+O(\tau))$ with $C_0^4=3/(4g)$. Since $\int_0^\infty k^{-1/2}e^{-k\tau}dk=\sqrt{\pi/\tau}$, \eqref{u0h} follows. In both cases $f'(u_0)$ is meromorphic with double poles at the four points, and $f'(u_0)=-G(\xi-\xi_*)^{-2}+O(|\xi-\xi_*|^{-1})$, which gives \eqref{M}.
+\end{proof}
+For functions on $(0,z_1)$ let $(V*W)(z)=\int_0^zV(z')W(z-z')dz'$, and let $W^{*p}$ be the $p$-fold product.
+\begin{lemma}\label{l:W}
+The equation
+\begin{equation}\label{W}D\,W=g\,W^{*p}\end{equation}
+has exactly one solution on $(0,z_1)$ with $W=z^{a-1}(\rho+O(z^2))$. It is positive, and
+\[ \Lambda:=g\,W^{*p}(z_1) \]
+is finite and positive.
+\end{lemma}
+\begin{proof}
+The leading coefficients agree by the choice of $\rho$. Write $W=z^{a-1}(\rho+y)$ and measure $y$ by $\sup_{(0,c']}z^{-2}|y|$. After division by $D$ the part of $gW^{*p}$ that is linear in $y$ acts on this space with norm $G/((2+a)(3+a))+O(c'^2)$, where the first term is $\frac12$ in case (Q) and $\frac37$ in case (C); the terms of higher order carry a factor $c'^2$, and the inhomogeneous term is bounded because $D=z^2+O(z^4)$. So for small $c'$ the contraction principle gives exactly one $W$ on $(0,c']$. For $z\in[c',2c']$ the unknown part of $W$ enters $W^{*p}$ linearly, and $D>0$ on $(0,z_1)$; so \eqref{W} is a linear Volterra equation there, and $W$ extends to $(0,z_1)$. If $z_*$ were its first zero, then $0=D(z_*)W(z_*)=gW^{*p}(z_*)>0$. Hence $W>0$. At $z_1$, $W$ has at most a simple pole. In $W^{*p}(z_1)=\int W(z')W^{*(p-1)}(z_1-z')dz'$ the pole is compensated by $W^{*(p-1)}(y)=O(y)$, and the singularity of $W^{*(p-1)}$ at $z_1$ is weaker than a pole and integrable against $W$ near $z'=0$. So $\Lambda$ is finite, and it is positive as an integral of a positive function.
+\end{proof}
+The sign in \eqref{W} is the point where the quadruplet helps. A term with $p$ equal phases carries the factor $e^{\mp ipa\pi/2}=-e^{\mp ia\pi/2}$, since $(p-1)a=2$. This compensates the negative sign of $-gu^p$.
+
+\section{Proof of Theorem~\ref{t:lam}}\label{s:pf}
+\subsection{Weights}
+Fix $0<\kappa<\frac14$, let $\gamma=\kappa/4$, and for $K>0$, with $j=(x-K)_+$,
+\[ \omega_K(k)=e^{-\beta x+\kappa j}(1+\gamma j)^{-2},\qquad (1+\gamma j)^2\le4e^{\kappa j/2}. \]
+For $k=k'+k''$ with $\re k',\re k''\ge0$ we shall use, up to constants:
+if both are at most $K$, then $e^{-\beta x}/\omega_K(k)\le e^{-\kappa j/2}$; if only $k'$ exceeds $K$, then $\omega_K(k')e^{-\beta x''}/\omega_K(k)\le e^{-\kappa x''/2}$; if both exceed $K$, the integral over $k'$ is at most $e^{-\kappa K/2}\omega_K(k)$; and if one of them is negative, $k''=-v$, there is a factor $e^{-(2\beta-\kappa)v}$. Products of more factors are treated by iteration.
+
+\subsection{Small wave numbers}
+\begin{lemma}\label{l:A}
+If $c_1>0$ is a small constant and $K_1=c_1/\eps$, then for small $\eps$, on $\cS$,
+\[ |\hat u_*-\hat u_0|\le C\,p(x)\,\omega_{K_1}(k)(1+|\eps k|)^{-s},\qquad p(x)=\eps^2(1+\min(x,K_1))^{1+a}. \]
+\end{lemma}
+\begin{proof}
+We solve \eqref{mod} for $v=\hat u-\hat u_0$ by contraction in this norm.
+
+\emph{Residual.} For $|\eps k|\le c_0$ the residual of $\hat u_0$ is $\hat u_0(H^{-1}-1)=O((\eps^2+|\eps k|^2)|\hat u_0|)$, which is bounded by $Cp\,\omega_{K_1}$ because $\hat u_0=O((1+x)^{a-1}e^{-\beta x})$; for $x>K_1$ the factor $e^{-\kappa j/2}$ is used. For larger $|k|$ it is exponentially smaller.
+
+\emph{Linear part.} Let $K_0v=M*v/(1+k^2)$. By \eqref{M}, if $|v|\le(1+x)^{1+a}e^{-\beta x}$, the main part of $e^{\beta k}|K_0v|$ is at most
+\begin{equation}\label{rate}\frac1{k^2}\int_0^k2G\,s\,|\cos\alpha s|\,(k-s)^{1+a}ds=\frac2\pi\cdot\frac{2G}{(2+a)(3+a)}\,k^{1+a}+O(k^a). \end{equation}
+Here $\frac2\pi$ is the mean of $|\cos|$; the function $|\cos\alpha s|-\frac2\pi$ has a bounded primitive, and one integrates by parts. The factor is $\frac2\pi=0.637$ in case (Q) and $\frac{12}{7\pi}=0.546$ in case (C). (Without the mean it would be $1$ in case (Q), and the argument would fail.) For complex $k$ the cosine grows by at most $\sinh\alpha\delta$, and we take $\delta$ small. For $x=K_1+j$ the part with $k'\le K_1$ is at most \eqref{rate} times $(1+(3+a)j/K_1)e^{-\kappa j/2}\le1$ if $K_1\ge2(3+a)/\kappa$, and the part with $k'>K_1$ is $O(K_1^{-2})$. So $K_0$ contracts with a factor at most $0.7$ on the part $|k|>R$ of the output, with $R$ independent of $\eps$. If $I-K_0$ were not invertible on even functions uniformly in $\eps$, there would be $v_n$ of norm one with $v_n-K_0v_n\to0$. By the contraction for $|k|>R$, $\eps_n^{-2}v_n$ does not tend to zero on $|k|\le R$. A limit $v\ne0$ satisfies $v=K_0v$ and $|v|\le C(1+x)^{1+a}e^{-\beta x}$, so its inverse transform is an even decaying solution of $v''=v-f'(u_0)v$, which is $0$.
+
+\emph{Other terms.} For $x\le K_1$ a term with $j\ge2$ factors $v$ is, after division by $1+k^2$, at most $C(\eps k)^{2(j-1)}p\,e^{-\beta x}\le Cc_1^2p\,e^{-\beta x}$; terms of $f$ of lower degree are smaller by powers of $k^{-1}$. For $x>K_1$ the weights give the same bound. The errors of $H$ are $O(c_1^2+\eps^2)$, and for $|\eps k|\ge c_0$ the division in the proof of Lemma~\ref{l:mod} gives a factor $O(\eps)$. For small $c_1$ the map is a contraction. Since $\omega_{K_1}\le Ce^{-(\beta-\kappa)x}$, its fixed point lies in \eqref{near} and equals $\hat u_*$.
+\end{proof}
+
+\subsection{Up to the resonance}
+Let $\mathcal G(k)=1+\dfrac1{\eps(1+|x-k_0|)}$ and
+\[ Q_\eps(K)=\sup_{k\in\cS,\,x\ge K_1}\frac{|\hat u_*(k)|(1+|\eps k|)^s}{\eps^{1-a}\,\mathcal G(k)\,\omega_K(k)} . \]
+\begin{lemma}\label{l:B}
+There is $C_1$ with $Q_\eps(K)\le C_1$ for $K_1\le K\le k_0$ and small $\eps$.
+\end{lemma}
+\begin{proof}
+$Q_\eps$ is finite, continuous in $K$, and bounded at $K=K_1$ by Lemma~\ref{l:A}. If the claim fails for some $C_1$, there are $\eps_n\to0$ and $K_n$ with $Q_{\eps_n}(K_n)=C_1$, and we may assume $\eps_nK_n\to z_\infty\in[c_1,z_1]$. We drop $n$. Put
+\[ h(k)=\eps^{a-1}e^{\beta k}\hat u_*(k),\qquad h_a(k)=2W(\eps k)\cos\bigl(\alpha k-\tfrac{a\pi}2\bigr),\qquad d=h-h_a . \]
+
+\emph{(i) $d\to0$ uniformly for $\re z\in[\eta,z_\infty-\delta']$, $z=\eps k$, for all $\eta,\delta'>0$.} First insert $h_a$ into the equation. In the $p$-fold product, the terms with $p$ equal phases give $\eps^{-1-a}e^{-\beta k}\cos(\alpha k-\frac{a\pi}2)\cdot2gW^{*p}(z)$, by the remark on signs. In a term with different phases the integrand oscillates like $e^{2i\alpha k'}$ in the difference of two of the variables. The known function $W$ is smooth on $(0,z_\infty-\delta']$ with the integrable singularity $z^{a-1}$ at $0$, so integration by parts gains a factor $O(\eps^a)$. The terms of $f$ of lower degree are smaller by $O(\eps)$, and the parts with a negative variable by $O(\eps^a)$. By \eqref{W}, $h_a$ satisfies the scaled equation up to $O(\eps^a)$. Only the known function $h_a$ has to be split into phases, not $d$.
+
+\emph{Start.} By Lemma~\ref{l:A} and \eqref{u0h}, $|d|\le Cz^{a-1}(\eps/z+z^2+\eps^2)$ for $K_0'\eps\le z\le c$, while $|h|\le C\eps^{a-1}(1+k)^{a-1}$ for smaller $z$. Let $\eta_\eps=\eps^{1/3}$ and
+\[ E=\limsup_{\eps\to0}\ \sup_{\eta_\eps\le z\le c}|d|\,z^{-a-1/2}. \]
+For $z\le\eta$ the quotient is at most $C\eta^{1/2}+o(1)$. For $\eta\le z\le c$ we use the equation for $d$. The contribution of $[0,\eta_\eps]$ and of the $O(\eps^a)$ residual tends to zero for fixed $\eta$. The linear part has the kernel $2Gk\cos(\alpha k)$ up to relative errors $O(c^2)+o(1)$, and as in \eqref{rate} its factor on the power $z^{a+1/2}$ is
+\[ \frac2\pi\cdot\frac{2G}{(a+\frac32)(a+\frac52)}=0.873\ \text{(Q)},\qquad0.796\ \text{(C)}. \]
+Terms with several $d$ are $O(c^2)$ relative to this. Hence $E\le\max(C\eta^{1/2},(0.88+Cc^2)E)$ for every $\eta$, and $E=0$ if $c$ is small.
+
+\emph{Continuation.} If $d\to0$ on $[\eta,c']$, consider $z\le\min(2c',z_\infty-\delta')$. In a term with at least two factors $d$, one argument is at most $z/2$, so the term is $o(1)$ times a linear one. As $D$ is bounded below, $d$ satisfies a linear Volterra inequality with small right side, and Gronwall's lemma gives $d\to0$. Finitely many steps suffice.
+
+\emph{(ii) Uniformly for $\re z\in[\eta,\eps K_n]$, up to the end also if $z_\infty=z_1$,}
+\begin{equation}\label{Nlim}\eps^{1+a}e^{\beta k}N_{u_*}(k)=2gW^{*p}(z)\cos\bigl(\alpha k-\tfrac{a\pi}2\bigr)+o(1). \end{equation}
+By (i) it remains to consider the part where one argument $z'$ lies in $[z_\infty-\delta',z_\infty]$. There $|h(k')|\le CC_1(1+(|z'-z_1|+\eps)^{-1})$, and the product of the other $p-1$ factors, scaled, is at most $C(\eps+|z-z'|)$, where $|z-z'|\le2|z_1-z'|$. So the contribution is at most $CC_1(\delta'+\eps\log\frac1\eps)$. The same holds for $W$, and terms of lower degree contribute $O(\eps\log\frac1\eps)$. Let $\delta'\to0$.
+
+\emph{(iii) and (iv).} Let $x>K_n$. The part of $N_{u_*}$ in which all variables are at most $K_n$ is bounded by $\eps^{-1-a}\omega_{K_n}(C_N+o(1))$, where $C_N$ depends only on $W$, by the same argument with absolute values. If some variable exceeds $K_n$, the weights give at most $\eps^{-1-a}\omega_{K_n}\cdot CC_1\eps\log\frac1\eps$. The term $\lambda\chi$ has the same form. Dividing by $P$ as in Lemma~\ref{l:mod} we get $|\hat u_*|(1+|\eps k|)^s\le C_V\eps^{1-a}\mathcal G\,\omega_{K_n}$ for $x\ge K_1$ with $C_V$ independent of $C_1$. If $C_1$ was chosen larger than $C_V$, this contradicts $Q_{\eps_n}(K_n)=C_1$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:lam}] With Lemma~\ref{l:B} at $K=k_0$, the arguments (i) and (ii) apply with $z_\infty=z_1$. Take $k=k_0$ in \eqref{Nlim}.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:inf}]
+$k_0(\eps)=z_0(\eps)/\eps$ is continuous and increases to infinity as $\eps\downarrow0$. Fix a small $\theta>0$. When $\alpha k_0-\frac{a\pi}2$ passes from $n\pi+\frac\pi2-\theta$ to $n\pi+\frac\pi2+\theta$, the main term in \eqref{lam} changes sign and is at least $2\Lambda\sin\theta$ in modulus at both ends. For large $n$ so does the real continuous function $\lambda$, which therefore has a zero in between. As $\theta$ is arbitrary, the zeros satisfy the asserted law, and Lemma~\ref{l:mod} gives the waves. Conversely, a wave has $\lambda=0$, and \eqref{lam} gives $\cos(\alpha k_0-\frac{a\pi}2)=o(1)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:rip}}\label{s:rip}
+\emph{Reduction.} If $\eps^{-2}P\hat w=[f'(u_*)w]^\wedge+\lambda\chi$, the error of $u_*+w$ is $f(u_*+w)-f(u_*)-f'(u_*)w$, which is $O(A^2)$ in the supremum norm when $w=O(A)$, and $|A|\le Ce^{-c/\eps}$. So a linear problem has to be solved.
+
+\emph{An inverse of $\eps^{-2}P$.} Replace $\delta$ by $\delta/2$ and assume $\hat u_*$ analytic for $|\im k|<2\delta$. For $h$ analytic in $|\im k|<\delta$ let $Rh$ be the mean of the integrals $\int\eps^2hP^{-1}e^{ik\xi}dk$ over $\im k=\frac\delta2$ and $\im k=-\frac\delta2$. Then $\eps^{-2}P(Rh)^\wedge=h$, and by residues, as $|\xi|\to\infty$ and up to $O(e^{-\delta|\xi|/2})$,
+\[ Rh\approx-\frac{2\pi\eps h(k_0)}{\partial_zP}\sin k_0|\xi|\ \ (h\text{ even}),\qquad Rh\approx-i\,\frac{2\pi\eps h(k_0)}{\partial_zP}\operatorname{sgn}\xi\,\cos k_0\xi\ \ (h\text{ odd}). \]
+Let $Th=[f'(u_*)Rh]^\wedge$, that is the mean over the two lines of $\int M_*(k-k')\eps^2h(k')P^{-1}dk'$ with $M_*=[f'(u_*)]^\wedge$, $|M_*(k)|\le C(1+|k|)e^{-b_0|\re k|}$.
+
+\emph{Invertibility.} Use the norm $\|h\|=\sup|h|e^{\gamma(m-k_0)}$ with $m=||\re k|-k_0|$ and a small $\gamma<b_0/2$. The logarithm of the weight has slope at most $\gamma$, so conjugation with it changes $M_*$ by $O(\gamma)$, uniformly in $k_0$. On the lines $|\eps^2/P|\le C\eps$ for $|\eps k'|\ge c_0$, so this part of $T$ has norm $O(\eps)$. The rest is close to $K'h=\int M(k-k')h(k')(1+k'^2)^{-1}dk'$, which is compact on bounded functions. If $h=K'h$, then $h/(1+k^2)$ is the transform of a decaying solution of $v''=v-f'(u_0)v$, a multiple of $\zeta:=[u_0']^\wedge$. So $I-T$ is invertible on even functions with a uniformly bounded inverse. On odd functions the kernel of $I-K'$ is spanned by $(1+k^2)\zeta$ and the range is the orthogonal complement of $\zeta$. The bordered system
+\[ (I-T)h+c_*\zeta=h_0,\qquad\int h\,\bar\zeta\,dk=0 \]
+is uniquely solvable for $K'$ in place of $T$ without weight, hence also for $T$ with the weight, by perturbation, and
+\begin{equation}\label{bord}|c_*|+\|h\|\le C\|h_0\|. \end{equation}
+
+\emph{Three functions.}
+(1) $w_e=Rh_e$ with $h_e=\lambda\chi+Th_e$. Since $\|\chi\|\le Ce^{-\gamma k_0}$, we get $|h_e|\le C|\lambda|$ near $\pm k_0$, and $Th_e(k_0)=O(\eps\lambda)$. So $h_e(k_0)=\lambda(1+O(\eps))$, and the tails of $w_e$ are $\frac A2(1+O(\eps))\sin k_0|\xi|$.
+(2) $w_c=\cos k_0\xi+Rh_c$ with $h_c=[f'(u_*)\cos k_0\xi]^\wedge+Th_c$. The source consists of $\frac12M_*(k\mp k_0)$ and has norm at most $Ce^{-\gamma k_0}$. The tails are $\cos k_0\xi+O(\eps)\sin k_0|\xi|$.
+(3) $w_s=\sin k_0\xi+Rh_s$, with $h_s$ from the bordered system. The tails are $\sin k_0\xi+O(\eps)\operatorname{sgn}\xi\cos k_0\xi$. The homogeneous linear equation holds up to $c_*u_0'$, and $|c_*|\le Ce^{-\gamma k_0}$ by \eqref{bord}.
+
+Put $w=w_e+c_sw_s+c_cw_c$. The tail at $-\infty$ vanishes under two linear conditions with the solution $c_s=\frac A2(1+O(\eps))$, $c_c=O(\eps A)$. The tail at $+\infty$ is then as asserted, and the error in the linear equation is at most $C|c_sc_*|\le C|A|e^{-\gamma k_0}$.\qed
+
+\section{Proof of Theorem~\ref{t:leak}}\label{s:leak}
+Write $\psi=e^{it}(u_*+r)$ and $\Omega(k)=\eps^{-2}P(\eps^2,\eps k)$. By \eqref{modx},
+\[ ir_t=\Omega r-\lambda\check\chi-(m_1r+m_2\bar r)-Q(r),\qquad r(0)=0, \]
+where $\check\chi=\int\chi e^{ikx}dk$ is a Gaussian of width one times $\cos k_0x$, up to a constant, $m_1,m_2$ are smooth functions of $u_*$ with $\langle x\rangle^2m_i$ bounded independently of $\eps$, and $Q$ collects the terms of order at least two.
+
+\emph{The main part.} Let $ir_{0,t}=\Omega r_0-\lambda\check\chi$, $r_0(0)=0$. Then $\hat r_0=\lambda\chi(1-e^{-i\Omega t})/\Omega$ and
+\[ \|r_0\|^2=2\pi\lambda^2\int\chi^2\,\frac{4\sin^2(\Omega t/2)}{\Omega^2}\,dk . \]
+Near $\pm k_0$, $\Omega$ is linear with slope of modulus $|\partial_zP|/\eps$ up to a quadratic term with bounded coefficient. The kernel has width $\eps/t$, and each of the two points contributes $2\pi t\eps/|\partial_zP|$ with relative error $O(\frac\eps t\log\frac t\eps+\eps)$. So $\|r_0\|^2=\Gamma t(1+o(1))$ for $t/\eps\to\infty$.
+
+\emph{It leaves quickly.} The group velocity on the main part of the support of $\chi$ is of order $1/\eps$ and $\Omega''$ is bounded there. Two integrations by parts give $\|\langle x\rangle^{-2}e^{-i\Omega\tau}\check\chi\|\le C(1+\tau/\eps)^{-2}$ for $\tau\le c\log\frac1\eps$. Wave numbers with $\partial_zP=0$ are at a distance of order $1/\eps$ from $\pm k_0$, where $\chi\le e^{-c/\eps^2}$. Integrating in $\tau$, $\|\langle x\rangle^{-2}r_0(t)\|\le C|\lambda|\eps$.
+
+\emph{Feedback.} Let $r_1=r-r_0$. Since $e^{-i\Omega t}$ is unitary,
+\[ \|r_1(t)\|\le\int_0^te^{C(t-\tau)}\bigl(\|m_1r_0+m_2\bar r_0\|+\|Q(r)\|\bigr)d\tau\le Cte^{Ct}|\lambda|\eps+\int_0^te^{C(t-\tau)}\|Q(r)\|d\tau . \]
+The first term divided by $\|r_0\|$ is at most $C(\eps t)^{1/2}e^{Ct}$, which tends to $0$ for $t\le c\log\frac1\eps$ if $c<1/(4C)$. The flow is also unitary in $H^1$, so the same estimate there gives $\|r\|_{H^1}\le C\eps^{-2}|\lambda|e^{Ct}$, which bounds $\|r\|_\infty$. As $\lambda$ is exponentially small, $\|Q(r)\|\le C\|r\|_\infty\|r\|$ is negligible, and a continuity argument also gives the existence of $r$ on the interval. This proves the first statement.
+
+\emph{The mass that remains.} By the choice of $K$, both $u_*^2$ and the cross term $2\re u_*\bar r$ contribute only $o(\Gamma t)$ in $|x|>K/\eps$. Of $r_0(t)$ only the part emitted in the last $O(K)$ units of time lies in $|x|<K/\eps$, a fraction $O(K/t)$ of its mass. So the mass outside is $\Gamma t(1+o(1))$ as $t\to\infty$, and the total mass is conserved.\qed
+
+\section{Proof of Theorem~\ref{t:long}}\label{s:long}
+Now $P=(\eps^2+z^2)(1-z^2)$, so $z_0=1$, $k_0=1/\eps$, $\Omega=(1+k^2)(1-\eps^2k^2)$ and $|\lambda|\le C\eps^{-3/2}e^{-\pi/(2\eps)}$. We write $\|f\|_{\pm}=\|\langle x\rangle^{\pm2}f\|_{L^2}$, $r=p+iq$ and $(\cdot,\cdot)$ for the real inner product, and $w=\partial_\omega u_*$ for the derivative in the frequency.
+
+\subsection{The spectrum of the limit problem}
+Let $L_+=-\partial^2+1-3u_0^2+5gu_0^4$ and $L_-=-\partial^2+1-u_0^2+gu_0^4$.
+\begin{lemma}\label{l:S}
+Let $0<g\le\frac1{10}$ and let $\mu\ne0$ be real. A bounded solution of $L_-q=\mu p$, $L_+p=\mu q$ vanishes if \textup{(a)} it decays exponentially, or \textup{(b)} $\mu=\pm1$ and its derivatives decay exponentially.
+\end{lemma}
+So there are no nonzero real eigenvalues, embedded or not, and no resonances at the thresholds. This is not a new fact. Martel \cite{Mar} states in the abstract that there is neither an internal mode nor a resonance, and works with $0<g\le\frac18$ in our notation, but we did not find a separate proof of the statement there. For small $g$, without a number, it is proved by Rialland \cite[Theorem 1, Corollary 2]{Ria}. The transformation is taken from \cite{CGNT,Mar}. We only add a short proof with an explicit range, in which the virial identity is applied directly to the stationary system.
+\begin{proof}
+Write $u=u_0$, $\rho=gu^4$ and $S=\partial-u'/u$. Then \cite[Lemma 2]{Mar}
+\[ S^2L_+L_-=M_+M_-S^2,\qquad M_-=-\partial^2+1+\rho,\quad M_+=-\partial^2+1-\tfrac13\rho . \]
+With $v_1=S^2q$ and $v_2=\mu^{-1}M_-v_1$ we have $M_-v_1=\mu v_2$, $M_+v_2=\mu v_1$. Multiply these equations by $2xv_1'+v_1$ and $2xv_2'+v_2$ and add. The right side becomes $2\mu(xv_1v_2)'$, and
+\[ \int2v_1'^2-x\rho'v_1^2+2v_2'^2+\tfrac13x\rho'v_2^2\;dx=0 . \]
+The boundary terms are the limits of $x(v_1^2+v_2^2-2\mu v_1v_2)$. In case (b) $v_i$ tends to constants $c_i$ with $c_1=\mu c_2$, and this is $x(c_1-\mu c_2)^2=0$ up to exponentially small terms. Next multiply by $\frac12\rho v_1$ and $\frac12\rho v_2$ and subtract:
+\[ \tfrac12\int\rho v_2'^2+\bigl(\rho-\tfrac13\rho^2-\tfrac12\rho''\bigr)v_2^2-\rho v_1'^2-\bigl(\rho+\rho^2-\tfrac12\rho''\bigr)v_1^2\;dx=0 . \]
+Add both identities and the integrals of $(s_1v_1^2)'$ and $(s_2v_2^2)'$ with $s_1=\rho(x-u'/u)$, $s_2=-\rho(\frac x3-u'/u)$. As $\rho'=4\rho u'/u$, this gives
+\[ \int(2-\tfrac\rho2)v_1'^2+2s_1v_1v_1'+\tfrac{\rho(1-\rho)}2v_1^2\,dx+\int(2+\tfrac\rho2)v_2'^2+2s_2v_2v_2'+\tfrac{\rho(1-\rho)}6v_2^2\,dx=0 . \]
+Let $l=|u'/u|$. Both integrands are positive definite if, for $x\ge0$,
+\begin{equation}\label{two} \frac{1-\rho}2>\frac{\rho\,(x+l)^2}{2-\rho/2},\qquad \frac{1-\rho}6>\frac{\rho\,(x/3+l)^2}{2+\rho/2}. \end{equation}
+The left sides decrease in $\rho$, and the right sides increase in $\rho$ and $l$. Here $\rho=16g(1+b\cosh2x)^{-2}$ increases with $g$, and $l=b\sinh2x/(1+b\cosh2x)\le\tanh x$. So it is enough to check \eqref{two} for $g=\frac1{10}$ and $l=\tanh x$. These are two inequalities in one variable. For $x\ge4$ they are obvious, since $\rho\le14e^{-4x}$; on $[0,4]$ they hold by interval arithmetic with $19$ intervals. The smallest differences of the two sides are about $0.114$ and $0.033$.
+
+Hence $v_1=v_2=0$, and $S^2q=0$, so $q$ is a combination of $u$ and $xu$. Since $L_-u=0$, $L_-(xu)=-2u'$ and $L_+u'=0$, we get $\mu^2q=L_+L_-q=0$.
+\end{proof}
+It is well known that $L_-\ge0$ has the kernel $\R u_0$, that $L_+$ has one negative eigenvalue and the kernel $\R u_0'$, and that $(u_0,w_0)>0$ for $w_0=\partial_\omega u_0$ \cite[Section 2.2]{Mar}. So there are no other eigenvalues off the real axis either, and on even functions the generalised kernel is spanned by $iu_0$ and $w_0$.
+
+\subsection{A uniform resolvent estimate}
+Let $V r=m_1r+m_2\bar r$ as in Section~\ref{s:leak}, with $m_1=2u_*^2-3gu_*^4$, $m_2=u_*^2-2gu_*^4$. We regard $r$ and $s=\bar r$ as independent; $-\Omega$ then acts on $s$.
+\begin{lemma}\label{l:res}
+There is $C$ such that for small $\eps$ and $0<\im\zeta\le1$ every even solution of $(\Omega-V-\zeta)r=F$ satisfies
+\[ \|r\|_-\le C\bigl(\|F\|_++|(p,u_*)|+|(q,w)|\bigr). \]
+\end{lemma}
+\begin{proof}
+Put $D=\sqrt{(1+\eps^2)^2-4\eps^2\zeta}$. Then
+\[ \frac1{\Omega-\zeta}=\frac1D\Bigl(\frac1{k^2-\kappa_1^2}-\frac1{k^2-\kappa_2^2}\Bigr),\qquad \kappa_1^2+\kappa_2^2=\eps^{-2}-1,\quad\kappa_2^2-\kappa_1^2=\frac D{\eps^2}, \]
+and the kernel is $\frac{i}{2D}\bigl(\kappa_1^{-1}e^{i\kappa_1|x|}+\kappa_2^{-1}e^{-i\kappa_2|x|}\bigr)$. By symmetry let $\re\zeta\ge0$. The maximum of $\Omega$ is $\Omega_m=(1+\eps^2)^2/(4\eps^2)$, attained at $k_m^2=(1-\eps^2)/(2\eps^2)$.
+
+\emph{(i) $|\zeta|\le M$.} Suppose there are $\eps_n\to0$, $\zeta_n\to\zeta$ and solutions with $\|r_n\|_-+\|s_n\|_-=1$ while the right sides tend to $0$. The parts with $\kappa_2$ are $O(\eps)$. If $\zeta\ne1$, the parts with $\kappa_1$ converge in norm from $\|\cdot\|_+$ to $\|\cdot\|_-$; as $V$ decays, a subsequence converges to an outgoing solution $\ne0$ of the limit problem. If $\zeta>1$, conservation of the flux shows that it decays exponentially. By Lemma~\ref{l:S} only $\zeta=0$ is possible, and there the solution is a multiple $c\,iu_0$ with $c(u_0,w_0)=0$, a contradiction. If $\zeta=1$, write the kernel for $r$ as $D^{-1}(\frac i{2\kappa_1}+N_{\kappa_1})$, where $N_\kappa$ converges in norm to the kernel $-\frac12|x-y|$. So $r_n=c_n+D^{-1}N_{\kappa_1}G_n+o(1)$ with $G_n=F_n+V r_n$ and $c_n=\frac{i}{2\kappa_1D}\int G_n$. All other terms are bounded, hence so is $c_n$, and $\int G_n\to0$. The limit of a subsequence is bounded, and its derivatives decay exponentially because $\int G=0$. It vanishes by Lemma~\ref{l:S}(b), a contradiction.
+
+\emph{(ii) $|\zeta|\ge M$ and $\eps^2|\zeta-\Omega_m|\ge\delta_1$.} The free kernels are at most $C_{\delta_1}(M^{-1/2}+\eps)$, and a Neumann series applies if $M$ is large.
+
+\emph{(iii) $\eps^2|\zeta-\Omega_m|\le\delta_1$.} These are waves whose group velocity is that of the pulse. The kernel for $s$ is $O(\eps)$, so $s$ can be eliminated. If $|D|\ge N\eps$, the kernel for $r$ is $O(1/N)$. Otherwise let $\tau=\Omega_m-\zeta$; then $D=2\eps\sqrt\tau$, $|\tau|\le N^2/4$ and $\kappa_{1,2}=k_m\mp\sqrt{\tau/2}+o(1)$. Writing $r=e^{ik_mx}a+e^{-ik_mx}\tilde a$ one finds in the limit
+\begin{equation}\label{env}(-2\partial^2+m_1-\tau)a=-h ,\end{equation}
+and the same for $\tilde a$; the terms with $e^{\pm2ik_mx}m_1$ tend weakly to zero. In the limit $m_1=u_0^2(2-3gu_0^2)\ge0$, because $3g\max u_0^2=\frac94(1-b)\le2$. Hence \eqref{env} has no eigenvalues, and no bounded solution for $\tau=0$, $h=0$, since $\int2|a'|^2+m_1|a|^2=0$. The argument of (i) gives a uniform bound.
+\end{proof}
+
+\subsection{Estimates in time}
+\begin{lemma}\label{l:time}
+Let $ir_t=\Omega r-Vr+F$ with $r(0)=0$, $\sigma_1=(p,u_*)$, $\sigma_2=(q,w)$. With $C$ independent of $T$ and $\eps$,
+\[ \int_0^T\|r\|_-^2dt+\sup_{t\le T}\|r(t)\|_{L^2}^2\le C\int_0^T\bigl(\|F\|_+^2+\sigma_1^2+\sigma_2^2\bigr)dt+C\sup_{t\le T}(\sigma_1^2+\sigma_2^2). \]
+\end{lemma}
+\begin{proof}
+For $t>T$ replace $F$ by a combination of two fixed localised functions, chosen such that $\dot\sigma_i=-\sigma_i$. This is possible because $(u_0,w_0)\ne0$, and the size is at most $C(|\sigma_1|+|\sigma_2|+|\lambda|\|r\|_-)$, where the last term can be absorbed. The Laplace transform of the extended $r$ is analytic for large $\im\zeta$. By Lemma~\ref{l:res} it continues to $\im\zeta>0$ without poles and with a uniform bound, and Plancherel's theorem gives the first estimate. Since $\Omega-m_1$ is self-adjoint, $\frac d{dt}\|r\|^2\le C\|r\|_-^2+C\|F\|_+\|r\|_-$, which gives the second.
+\end{proof}
+The sign of $P$ plays no role here: only the mass is used, not the energy.
+
+\begin{proof}[Proof of Theorem~\ref{t:long}]
+Let $T_\eps=e^{c/\eps}$ with $c<\pi/8$.
+
+\emph{Linear part.} Let $r_0$ be as in Section~\ref{s:leak}. There $\|r_0\|^2=\Gamma t(1+o(1))$ as $t/\eps\to\infty$, and $\|r_0\|_-\le C|\lambda|\eps$ holds for $t\le T_\eps$ as well, since the wave numbers away from $\pm k_0$ contribute at most $Cte^{-c'/\eps^2}|\lambda|$. Let $r_L$ solve the linear equation with the source $-\lambda\check\chi$. From \eqref{modx}, $L_-u_*=-\lambda\check\chi$ and $L_+w=-u_*-\lambda_\omega\check\chi$ for the operators belonging to $u_*$, so
+\[ \tfrac d{dt}(p,u_*)=-\lambda(q,\check\chi),\qquad \tfrac d{dt}(q,w)=(p,u_*)+\lambda_\omega(p,\check\chi)+\lambda(\check\chi,w). \]
+All terms on the right contain a product of two exponentially small factors $e^{-\pi/(2\eps)}$, up to powers of $\eps$ and $t$. For $t\le T_\eps$ both components of $r_L$ are therefore at most $|\lambda|\eps$, and those of $r_0$ are $O(\|r_0\|_-)=O(|\lambda|\eps)$. Lemma~\ref{l:time}, applied to $r_1=r_L-r_0$ with $F=-Vr_0$, gives $\|r_1\|^2\le C\lambda^2\eps^2(1+t)$. Compared with $\Gamma t\ge c\lambda^2\eps t$ this is $O(\eps+\eps/t)$.
+
+\emph{Nonlinear part.} In the same way, for $t\le T_\eps$ the linear flow without source is bounded in $L^2$ by $C(1+t)^{3/2}$ and in $H^1$ by $C\eps^{-C}(1+t)^{5/2}$: one compares it with the free flow, and the two components grow at most like $C(1+t)\|\varphi\|$. Moreover $\|r_L\|_{H^1}\le C|\lambda|\eps^{-C}(1+t)^{1/2}$. Let $r=r_L+r_N$. As long as $\|r\|_{H^1}\le1$, the nonlinear terms are at most $C\eps^{-C}\|r\|_{H^1}^2$ in $H^1$. By Duhamel's formula and a continuity argument,
+\[ \|r_N\|_{H^1}\le C\lambda^2\eps^{-C}(1+t)^{1+\frac52+1} . \]
+This is $o(|\lambda|(\eps t)^{1/2})$ if $|\lambda|t^4\eps^{-C}\to0$, which holds for $t\le T_\eps$ because $4c<\pi/2$.
+\end{proof}
+
+\section{Remarks}\label{s:rem}
+\emph{Lateral sums.} Suppose that $D$ satisfies the lower bound in (A1) also in a cone $|\arg(\pm z)|<\alpha_0$ and has no zeros there except $0,\pm z_1$. As in \cite{Crit}, \eqref{E} can be solved on lines slightly rotated up or down, which gives values $U_\pm$ of $u(0)$. We expect $U_+-U_-=iA(1+O(\eps))$, as in \cite[Proposition 11]{Crit}, but we have not written out a proof for quadruplets. The leaking rate would then be, to leading order, $|\partial_zP|\,|U_+-U_-|^2/(2\eps)$. For a single pair of singularities $U_\pm$ are the lateral Borel sums of the series in $\eps$. For a quadruplet the line can be rotated only by angles below $\arctan(\beta/\alpha)$, whereas the singularities of the Borel transform are expected at the angles $\pm\arctan(\alpha/\beta)$. So $U_\pm$ can be sums beyond these singularities only if $\alpha<\beta$ and $\alpha_0>\arctan(\alpha/\beta)$, and otherwise they need not be Borel sums. We expect the singularities of the Borel transform at $z_1(\beta\pm i\alpha)$, off the real axis.
+
+\emph{Capture.} $\Gamma$ vanishes to second order where $\lambda$ has a simple zero. If a slowly decaying wave passes through the family $u_*$, one may expect that it slows down as it approaches a wave of Theorem~\ref{t:inf}. This is the scenario of \cite{TYP,OB}; we have no proof.
+
+\section{Numerical checks}\label{s:num}
+These are not part of the proofs, except for the two one-variable inequalities \eqref{two}, which were checked with interval arithmetic by two independent programs. We took $P=(\eps^2+z^2)(1-z^2)$, solved \eqref{mod} by Newton's method and located zeros of $\lambda$.
+\begin{center}\begin{tabular}{llll}
+case&$g$&zeros $\eps$ of $\lambda$&$\bigl(\alpha k_0-\frac{(1+a)\pi}2\bigr)/\pi$, expected near integers\\\hline\rule{0pt}{13pt}
+(Q)&$0.2$&$0.255631,\ 0.181657,\ 0.139721$&$1.264,\ 2.186,\ 3.143$\\
+(C)&$0.18$&$0.201224,\ 0.131794,\ 0.097316,\ 0.076967$&$1.063,\ 2.018,\ 2.999,\ 3.990$\\
+(C)&$0.15$&$0.240253,\ 0.125797,\ 0.082572$&$0.206,\ 1.076,\ 2.033$
+\end{tabular}\end{center}
+Independent programs reproduced the zeros in the first two rows to six digits. In case (C) with $g=0.18$, $\Lambda\approx2.453$; the size of $\lambda$ relative to \eqref{lam} grows from $0.820$ at $\eps=0.086$ to $0.900$ at $\eps=0.044$. For the nonlocal symbol $z\coth z-1-Bz^2$, divided by $\frac13-B$ and shifted so that (A2) holds, with $B=0.3$ and $0.25$, $\lambda$ also changes sign repeatedly.
+
+For Theorem~\ref{t:leak} we solved \eqref{NLS} with $g=0.18$ from $u_*$. The table shows $\|r\|^2/(\Gamma t)$; $\Gamma$ was computed from $\lambda$ without fitting.
+\begin{center}\begin{tabular}{lllll}
+$\eps$&$t=1$&$t=2$&$t=3$&$t=4$\\\hline\rule{0pt}{13pt}
+$0.1739$&$0.933$&$1.011$&$1.039$&$1.052$\\
+$0.1538$&$0.932$&$1.000$&$1.024$&$1.035$\\
+$0.1143$&$0.940$&$0.988$&$1.005$&$1.013$
+\end{tabular}\end{center}
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes that contain the first four theorems and their proofs. It found no error in Theorems~\ref{t:inf}, \ref{t:lam} and \ref{t:leak}, asked for four explanations in the last of these, and found five gaps in a first version of the proof of Theorem~\ref{t:rip}, which were repaired and checked again. It then checked a draft of this manuscript, derived the common form of the two cases again, and asked for corrections of wording and for two additions to the arguments, which have been made. Theorem~\ref{t:long} was added afterwards; the same session checked a Japanese version of its proof twice and found three gaps in the first version, which have been filled. It also checked the English version. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked every step of the proofs, and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AMP} G. L. Alfimov, E. V. Medvedeva and D. E. Pelinovsky, Wave systems with an infinite number of localized traveling waves, \emph{Phys. Rev. Lett.} \textbf{112} (2014), 054103; arXiv:1309.0183.
+\bibitem{BGP} I. Baldom\'a, M. Guardia and D. E. Pelinovsky, On a countable sequence of homoclinic orbits arising near a saddle--center point, arXiv:2412.01563. [Read in part.]
+\bibitem{BGLP} R. Barrio, V. Gelfreich, J. T. L\'azaro and J. R. Pacha, Singularly embedded solitons and Stokes phenomenon in the fifth order KdV equation, arXiv:2611.18102. [Read in part.]
+\bibitem{BGK} E. S. Benilov, R. Grimshaw and E. P. Kuznetsova, The generation of radiating waves in a singularly-perturbed Korteweg--de Vries equation, \emph{Physica D} \textbf{69} (1993), 270--278. [Read through an automatic summary.]
+\bibitem{Berg} J. B. van den Berg and J. R. King, Vanishing beyond all orders: Stokes lines in a water-wave model equation, \emph{Nonlinearity} \textbf{23} (2010), 1--21. [Read in part.]
+\bibitem{CGNT} S.-M. Chang, S. Gustafson, K. Nakanishi and T.-P. Tsai, Spectra of linearized operators for NLS solitary waves, \emph{SIAM J. Math. Anal.} \textbf{39} (2007/08), 1070--1111. [Not read; quoted from \cite{Mar}.]
+\bibitem{CG} A. R. Champneys and M. D. Groves, A global investigation of solitary-wave solutions to a two-parameter model for water waves, \emph{J. Fluid Mech.} \textbf{342} (1997), 199--229. [Not read; quoted from \cite{BGLP}.]
+\bibitem{CMYK} A. R. Champneys, B. A. Malomed, J. Yang and D. J. Kaup, Embedded solitons: solitary waves in resonance with the linear spectrum, \emph{Physica D} \textbf{152--153} (2001), 340--354. [Read in part.]
+\bibitem{FFM} G. Fodor, P. Forg\'acs and M. Mushtaq, Higher order corrections to beyond-all-order effects in a fifth order Korteweg--de Vries equation, \emph{Phys. Rev. D} \textbf{107} (2023), 105002; arXiv:2303.01830. [Read in part.]
+\bibitem{GGSZ} O. M. L. Gomide, M. Guardia, T. M. Seara and C. Zeng, On small breathers of nonlinear Klein--Gordon equations via exponentially small homoclinic splitting, \emph{Invent. Math.} (2025); arXiv:2107.14566. [Read in part.]
+\bibitem{Gri} R. Grimshaw, Weakly nonlocal solitary waves in a singularly perturbed nonlinear Schr\"odinger equation, \emph{Stud. Appl. Math.} (1995). [Summary only.]
+\bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
+\bibitem{Crit} KAWABE Reona, When is a small solitary wave the Borel sum of its divergent long-wave series?, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Lom} E. Lombardi, \emph{Oscillatory Integrals and Phenomena Beyond all Algebraic Orders}, Lecture Notes in Math. 1741, Springer, 2000. [Table of contents only.]
+\bibitem{Mar} Y. Martel, Asymptotic stability of solitary waves for the 1D cubic-quintic Schr\"odinger equation with no internal mode, \emph{Probab. Math. Phys.} \textbf{3} (2022), 839--867; arXiv:2110.01492. [Read in part.]
+\bibitem{MWCP} B. A. Malomed, T. Wagenknecht, A. R. Champneys and M. J. Pearce, Accumulation of embedded solitons in systems with quadratic nonlinearity, doi:10.1063/1.1938433; arXiv:nlin/0505012. [Read in part.]
+\bibitem{OB} O. F. Oxtoby and I. V. Barashenkov, Moving solitons in the discrete nonlinear Schr\"odinger equation, \emph{Phys. Rev. E} \textbf{76} (2007), 036603; arXiv:nlin/0610059. [First pages only.]
+\bibitem{Ria} G. Rialland, Asymptotic stability of solitary waves for the 1D near-cubic non-linear Schr\"odinger equation in the absence of internal modes, arXiv:2310.01019. [Read in part.]
+\bibitem{TYP} Y. Tan, J. Yang and D. E. Pelinovsky, Semi-stability of embedded solitons in the general fifth-order KdV equation, arXiv:nlin/0209022. [Read through an automatic summary.]
+\bibitem{TP} A. Tovbis and D. Pelinovsky, Exact conditions for existence of homoclinic orbits in the fifth-order KdV model, \emph{Nonlinearity} \textbf{19} (2006), 2277--2312. [Read through an automatic summary.]
+\bibitem{Wri} J. D. Wright, A simple model of radiating solitary waves, arXiv:2202.06339. [First page only.]
+\end{thebibliography}
+\end{document}

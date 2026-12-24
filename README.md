@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Six preprints by KAWABE Reona (independent researcher), December 23, 2026, with the programs that belong to them.
+Seven preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -40,8 +40,15 @@ Paper 1 for periodic waves. The long-wave expansion starts with the cnoidal wave
 
 A common frame for the results on solitary waves above. For a class of equations that contains the Euler equations with or without surface tension, Whitham's equation and KdV-type equations of any order, the paper proves on paper, without computer assistance, that small solitary waves are the Borel sums of their series if no short wave travels at the speed of infinitely long waves. If exactly one short wave does, as for water with Bond number between 0 and 1/3, the two lateral Borel sums exist, and for each small ε a true solitary wave without ripples (near the KdV wave) exists if and only if they coincide. Whether this happens for water is not decided. No number is given for how small ε must be. Some closely related literature, in particular Lombardi's book of 2000, could not be read in full; the paper says which.
 
+## 7. Infinitely many solitary waves without ripples for general dispersion relations
+
+[PDF](embedded/embedded.pdf) · [TeX](embedded/embedded.tex) · [programs](embedded/code)
+
+When a short wave travels with a solitary wave, the solitary wave usually carries exponentially small ripples. Alfimov, Medvedeva and Pelinovsky conjectured in 2013 that for certain equations the ripples vanish at infinitely many parameter values, and Baldomá, Guardia and Pelinovsky proved this in 2024 for one equation. The paper proves it for quadratic–cubic and cubic–quintic nonlinearities and general even dispersion relations with one resonance; an example is a model for light pulses with fourth-order dispersion. For that model it also shows that the other waves lose mass at a rate given by the square of the ripple amplitude, for times up to e^(c/ε), c < π/8, if the quintic coefficient is at most 1/10. The lifetime of these waves is not determined, and no number is given for how small ε must be. The paper is not about the full water-wave equations. Some related literature could not be read; the paper says which.
+
 ## Versions
 
+- 1.8: paper 7 added. Papers 1 to 6 are unchanged.
 - 1.7: paper 6 added. Papers 1 to 5 are unchanged.
 - 1.6: paper 5 added. Papers 1, 2, 3 and 4 are unchanged.
 - 1.5: statements with "small", "near" and similar words now have explicit numbers where we have them. Paper 1: Theorem 1 holds for μ < 0.3 and α < 0.03 (new Section 6, computer-assisted). Paper 2: the range of the Borel sum is stated. Paper 3: new Theorem 13, μ < 1 and α < 0.4 (computer-assisted), and Theorem 11(a) is restated. Paper 4: |τ| ≤ 1/20 in Theorems 3 and 4. There is still no number for the two-layer theorem in paper 1 and for the index from which the signs of the coefficients alternate; the paper says so.
@@ -91,6 +98,10 @@ Paper 5, in `periodic/code` (part of the proof; about 12 minutes on four cores; 
     python summary_iv.py              # checks the records; see the README for the runs that produce them
 
 Paper 6, in `criterion/code` (checks only; the proofs do not depend on them; a few minutes):
+
+    sh run_all.sh
+
+Paper 7, in `embedded/code` (about a minute and a half; only the two inequalities in `inequalities.py` are part of a proof):
 
     sh run_all.sh
 

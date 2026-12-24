@@ -1,0 +1,38 @@
+
+g=0.18 Lambda=2.45259 (last coefficient 2.4303) all coefficients positive:True
+k0=3.50 eps=0.2857 scaled=-2.7697 predicted=-4.8876 newton=8e-14
+k0=4.25 eps=0.2353 scaled=-2.3645 predicted=-2.8755 newton=6e-14
+k0=5.00 eps=0.2000 scaled=+0.1205 predicted=+1.1340 newton=9e-16
+k0=5.75 eps=0.1739 scaled=+2.7494 predicted=+4.3558 newton=1e-15
+k0=6.50 eps=0.1538 scaled=+3.3772 predicted=+4.5520 newton=2e-15
+k0=7.25 eps=0.1379 scaled=+1.4069 predicted=+1.5863 newton=2e-15
+k0=8.00 eps=0.1250 scaled=-1.7334 predicted=-2.4812 newton=1e-15
+k0=8.75 eps=0.1143 scaled=-3.7130 predicted=-4.8252 newton=6e-16
+k0=9.50 eps=0.1053 scaled=-3.0308 predicted=-3.8176 newton=6e-14
+k0=10.25 eps=0.0976 scaled=-0.1178 predicted=-0.1582 newton=2e-14
+k0=11.00 eps=0.0909 scaled=+2.9631 predicted=+3.6111 newton=5e-15
+k0=11.75 eps=0.0851 scaled=+3.9932 predicted=+4.8721 newton=2e-15
+k0=12.50 eps=0.0800 scaled=+2.1932 predicted=+2.7489 newton=1e-15
+k0=13.25 eps=0.0755 scaled=-1.2037 predicted=-1.2837 newton=1e-15
+k0=14.00 eps=0.0714 scaled=-3.8086 predicted=-4.4246 newton=7e-16
+zero eps=0.201224  (αk0-3π/4)/π=1.0632
+zero eps=0.131794  (αk0-3π/4)/π=2.0183
+zero eps=0.097316  (αk0-3π/4)/π=2.9992
+zero eps=0.076967  (αk0-3π/4)/π=3.9904
+
+g=0.15 Lambda=2.56697 (last coefficient 2.5437) all coefficients positive:True
+k0=3.50 eps=0.2857 scaled=+1.8105 predicted=-0.8694 newton=6e-16
+k0=4.50 eps=0.2222 scaled=-1.0447 predicted=-3.9959 newton=1e-15
+k0=5.50 eps=0.1818 scaled=-3.3751 predicted=-5.1292 newton=6e-16
+k0=6.50 eps=0.1538 scaled=-3.4617 predicted=-3.7042 newton=6e-16
+k0=7.50 eps=0.1333 scaled=-1.3422 predicted=-0.4315 newton=9e-14
+k0=8.50 eps=0.1176 scaled=+1.6507 predicted=+3.0563 newton=1e-14
+k0=9.50 eps=0.1053 scaled=+3.7860 predicted=+5.0197 newton=2e-15
+k0=10.50 eps=0.0952 scaled=+3.8702 predicted=+4.4794 newton=5e-16
+k0=11.50 eps=0.0870 scaled=+1.8461 predicted=+1.7047 newton=6e-16
+k0=12.50 eps=0.0800 scaled=-1.2138 predicted=-1.9202 newton=6e-16
+k0=13.50 eps=0.0741 scaled=-3.6923 predicted=-4.5874 newton=8e-16
+k0=14.50 eps=0.0690 scaled=-4.2784 predicted=-4.9664 newton=5e-16
+zero eps=0.240253  (αk0-3π/4)/π=0.2063
+zero eps=0.125797  (αk0-3π/4)/π=1.0764
+zero eps=0.082572  (αk0-3π/4)/π=2.0326
