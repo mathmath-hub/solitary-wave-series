@@ -56,10 +56,11 @@ Answers, for the Euler equations, the question left open in paper 6. For every B
 
 [PDF](capture/capture.pdf) · [TeX](capture/capture.tex) · [programs](capture/code)
 
-A sequel to paper 7 for the light-pulse model with fourth-order dispersion. A pulse that is in resonance with a short wave loses mass by exponentially weak radiation. The paper proves on paper, without computer assistance, that its frequency follows the expected law of mass balance long enough to come close to the next lower frequency without radiation, where it becomes slow, instead of fading away in this time. The initial pulse is prepared: it contains the radiation emitted shortly before, and it must not itself be almost radiationless. Nothing is proved about later times, and no number is given for how small ε must be. The scenario was known from formal and numerical work of others on related equations; the paper cites it, and says which literature was read only in part.
+A sequel to paper 7 for the light-pulse model with fourth-order dispersion. A pulse that is in resonance with a short wave loses mass by exponentially weak radiation. The paper proves on paper, without computer assistance, that its frequency follows the expected law of mass balance long enough to come close to the next lower frequency without radiation, where it becomes slow, instead of fading away in this time. The initial pulse is prepared: it contains the radiation emitted shortly before, and it must not itself be almost radiationless. Version 2 of the paper also shows that near such a frequency the pulse behaves differently on the two sides: from above it approaches like 1/t without passing, from slightly below it leaves and moves to the next one (each for a long but finite time), and that the values ε_n of paper 7 are, for this model, unique for each large n. Nothing is proved for all times, and no number is given for how small ε must be. The scenario was known from formal and numerical work of others on related equations; the paper cites it, and says which literature was read only in part.
 
 ## Versions
 
+- 1.11: paper 9 replaced by version 2, with two new theorems (behaviour above and below a wave without radiation; uniqueness of these waves). The theorem and corollary of version 1 are unchanged. Papers 1 to 8 are unchanged.
 - 1.10: paper 9 added. Papers 1 to 8 are unchanged; paper 9 takes up the question of the slow decay left open in paper 7.
 - 1.9: paper 8 added. Papers 1 to 7 are unchanged; the last sentences of paper 6 on water with weak surface tension are superseded by paper 8.
 - 1.8: paper 7 added. Papers 1 to 6 are unchanged.
@@ -125,7 +126,7 @@ Paper 8, in `weak-tension/code` (checks only; the proofs do not depend on them; 
 
     sh run_all.sh
 
-Paper 9, in `capture/code` (an illustration; the proof does not depend on it; about two minutes):
+Paper 9, in `capture/code` (an illustration; the proof does not depend on it; about four minutes):
 
     sh run_all.sh
 

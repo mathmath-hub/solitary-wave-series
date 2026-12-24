@@ -17,9 +17,9 @@
 \title[A leaking solitary wave]{A leaking solitary wave is slowed down\\ by the next wave without ripples}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 24, 2026. Not yet checked by a human expert.}
+\date{Version 2, December 24, 2026. Not yet checked by a human expert.}
 \begin{abstract}
-We consider standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$. Such a pulse is in resonance with a short linear wave and usually loses mass by exponentially weak radiation. For infinitely many values of the frequency the radiation vanishes. We follow a leaking pulse for a time of the order $A_0^{-2}$, where $A_0$ is the exponentially small amplitude of the radiation; this is longer, by the factor $\eps^{-2}$, than the time in which the frequency changes by an amount comparable with the distance between two radiationless pulses. We prove that the frequency obeys the expected law of mass balance up to an exponentially small error. As a consequence, if the initial pulse is not itself almost radiationless, it does not fade away in this time: its frequency comes within $o(\eps)$ of the next lower radiationless frequency and does not pass it by more than an exponentially small amount. The initial value is exponentially close to a localised pulse in $L^2$, but it is prepared: it contains the radiation that was emitted shortly before. The scenario itself is known from formal and numerical work on related equations; new, as far as we know, is a proof.
+We consider standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$. Such a pulse is in resonance with a short linear wave and usually loses mass by exponentially weak radiation. For infinitely many values of the frequency the radiation vanishes. We follow a leaking pulse for a time of the order $A_0^{-2}$, where $A_0$ is the exponentially small amplitude of the radiation; this is longer, by the factor $\eps^{-2}$, than the time in which the frequency changes by an amount comparable with the distance between two radiationless pulses. We prove that the frequency obeys the expected law of mass balance up to an exponentially small error. As a consequence, if the initial pulse is not itself almost radiationless, it does not fade away in this time: its frequency comes within $o(\eps)$ of the next lower radiationless frequency and does not pass it by more than an exponentially small amount. We also show that the radiationless frequencies are simple zeros of the radiation amplitude, and that in this time a pulse above such a frequency approaches it like $1/t$ without passing it, whereas a pulse slightly below leaves it and moves to the next one. The initial values are exponentially close to localised pulses in $L^2$, but they are prepared: they contain the radiation that was emitted shortly before. The scenario itself, including this one-sided stability, is known from formal and numerical work on related equations; new, as far as we know, is a proof.
 \end{abstract}
 \maketitle
 
@@ -60,15 +60,33 @@ Let $\omega_*$ be the largest zero of $\lambda$ in $[1-K\eps,1]$, which exists. 
 \end{corollary}
 So the pulse does not fade away in this time. It descends by an amount of order $\eps$ to the next clean wave $u_{\omega_*}$ and becomes slow there, because $\Gamma$ has a zero of order at least two at $\omega_*$. Condition \eqref{away} says that the initial pulse is not itself almost clean; otherwise its radiation is so weak that it may stay where it is up to the time $T$. As $\lambda$ behaves like $\cos(\alpha(g)/\eps-\frac\pi4)$, \eqref{away} excludes, for small $\eta$, only a small proportion of the values of $1/\eps$.
 
+\subsection*{Above and below a clean wave}
+\begin{theorem}\label{t:simple}
+\textup{(a)} For small $\eps$ and every zero $\omega_c$ of $\cos\bigl(\frac{\alpha(g\omega)}{\eps\sqrt\omega}-\frac\pi4\bigr)$ in $I$, not within $o(\eps)$ of the ends, $\lambda$ has exactly one zero $\omega_*$ with $\omega_*-\omega_c=o(\eps)$, and no others. It is simple, with $|\lambda'(\omega_*)|\ge c\,\eps^{-5/2}e^{-\pi/(2\eps)}$.
+
+\textup{(b)} For fixed $g$ and $\omega=1$, the zeros $\eps$ of $\lambda$ near $0$ are simple, and for every large integer $n$ there is exactly one, $\eps_n$, with $\frac{\alpha(g)}{\eps_n}=n\pi+\frac{3\pi}4+o(1)$.
+\end{theorem}
+Part (b) sharpens \cite[Theorem 1]{E} for this equation, where uniqueness for each $n$ was left open. For a zero $\omega_*$ in (a) put
+\[ C_*=\frac{\Gamma''(\omega_*)}{2M'(\omega_*)},\qquad cA_0^2\eps^{-3}\le C_*\le CA_0^2\eps^{-3} . \]
+\begin{theorem}\label{t:sides}
+There is $c_1>0$ such that the following holds for small $\eps$ and $\kappa\le\kappa_0$. Let $\omega_*$ be as in \textup{(a)} and let the solution be prepared as in Theorem~\ref{t:main}, but with $\omega(0)=\omega_*+x_0$. Put $x(t)=\omega(t)-\omega_*$.
+
+\textup{(i) From above.} If $A_0^{1/16}\le x_0\le c_1\eps$ and $a_0=A_0x_0/\eps$, then for $0\le t\le\kappa a_0^{-2}$
+\[ x(t)=\frac{x_0}{1+\vartheta_0(t)+C_*x_0t\,(1+\vartheta(t))},\qquad|\vartheta_0|\le A_0^{1/2},\quad|\vartheta|\le C\tfrac{x_0}\eps+o(1). \]
+In particular $x(t)>0$: the pulse does not pass the clean wave.
+
+\textup{(ii) From below.} If $-c_1\eps\le x_0\le-C(\kappa)\eps^3$, and if $I$ contains the next zero $\omega_{**}<\omega_*$ of $\lambda$ in its interior, then $\omega(T)\le\omega_{**}+o(\eps)$ and $\omega(T)\ge\omega_{**}-A_0\eps^{-C}$ with $T=\kappa A_0^{-2}$: the pulse leaves the clean wave and comes to the next one.
+\end{theorem}
+For the solution of Corollary~\ref{c:cap} the same argument gives $\omega(t)-\omega_*=(1+o(1))/(C_*t)$ for $\eps^2A_0^{-2}\ll t\le T$, so that $\omega(T)-\omega_*$ is of the order $\eps^3/\kappa$ and positive.
+
 \subsection*{What was known}
-Formal arguments of this kind go back to Karpman \cite{Kar}. Tan, Yang and Pelinovsky \cite{TYP} derived a dynamical equation for the velocity of a perturbed embedded soliton of fifth-order KdV equations. It shows one-sided stability: from one side the perturbed wave approaches the embedded soliton, from the other side it decays. They confirmed this by simulation. Oxtoby and Barashenkov \cite{OB} describe, for a lattice equation, how a moving soliton is slowed down by radiation and locks onto a velocity without radiation. For a linear model Wright \cite{Wri} proved the decay law. Radiation damping in nonlinear Schr\"odinger equations was treated rigorously by Soffer and Weinstein \cite{SW} and in many later papers; there the emission is algebraically and not exponentially weak, and an excited state goes over into the ground state. The method below, modulation together with dispersive estimates for a slowly varying linear operator, belongs to this line and is not new. The absence of internal modes and of resonances, on which it rests, is due to Martel \cite{Mar} and Rialland \cite{Ria}; an explicit range for $g$ is given in \cite{E}. New, as far as we know, is the proof for a pulse whose radiation is exponentially weak and vanishes at some frequencies. We searched arXiv, the web, Zenodo and GitHub, but not MathSciNet, and may have missed work.
+Formal arguments of this kind go back to Karpman \cite{Kar}. Tan, Yang and Pelinovsky \cite{TYP} derived a dynamical equation for the velocity of a perturbed embedded soliton of fifth-order KdV equations. It shows one-sided stability: from one side the perturbed wave approaches the embedded soliton, from the other side it decays. They confirmed this by simulation. For second-harmonic generation this one-sided stability was found earlier by Pelinovsky and Yang \cite{PY}, whose paper we could not read, and Yang \cite{Yan} explains by the conservation laws why isolated embedded solitons are at most stable from one side. So the statement of Theorem~\ref{t:sides} is not a new phenomenon. Oxtoby and Barashenkov \cite{OB} describe, for a lattice equation, how a moving soliton is slowed down by radiation and locks onto a velocity without radiation. For a linear model Wright \cite{Wri} proved the decay law. Radiation damping in nonlinear Schr\"odinger equations was treated rigorously by Soffer and Weinstein \cite{SW} and in many later papers; there the emission is algebraically and not exponentially weak, and an excited state goes over into the ground state. The method below, modulation together with dispersive estimates for a slowly varying linear operator, belongs to this line and is not new. The absence of internal modes and of resonances, on which it rests, is due to Martel \cite{Mar} and Rialland \cite{Ria}; an explicit range for $g$ is given in \cite{E}. New, as far as we know, are the proofs, for a pulse whose radiation is exponentially weak and vanishes at some frequencies. We searched arXiv, the web, Zenodo and GitHub, but not MathSciNet, and may have missed work.
 
 \subsection{What is not claimed}\label{s:not}
 \begin{itemize}
-\item The initial value $u_1$ itself is not covered. If the emission starts abruptly at $t=0$, waves with vanishing group velocity remain near the pulse and decay only like $t^{-1/2}$, and our estimate of the nonlinear terms does not close.
-\item Nothing is said about $t>T$, so we do not prove that the pulse stays near $u_{\omega_*}$ for ever, nor that $u_{\omega_*}$ is stable or semi-stable.
+\item The initial value $u_1$ (or $u_{\omega(0)}$) itself is not covered. If the emission starts abruptly at $t=0$, waves with vanishing group velocity remain near the pulse and decay only like $t^{-1/2}$, and our estimate of the nonlinear terms does not close.
+\item Nothing is said about times beyond those stated, so we do not prove that a pulse stays near $u_{\omega_*}$ for ever. Two things are missing: control of the interaction with the radiation far away, whose integrated effect grows like $\log t$, and of the cubic self-interaction of the remainder $e$ in one dimension. Since $x(t)$ tends to zero like $1/t$, an arbitrarily small perturbation may eventually push the pulse below $\omega_*$. So convergence for all time can be expected only for a suitable set of initial values.
 \item No numbers are given for $\kappa_0$ and for the size of $\eps$.
-\item We do not give the rate of the approach. The expected law $\omega-\omega_*\sim c/t$ needs $\lambda'(\omega_*)\ne0$ with a lower bound, which we have not proved.
 \end{itemize}
 
 \section{The corollary}\label{s:cor}
@@ -96,11 +114,31 @@ Let $\omega_c$ be the largest zero of $\cos\Phi$ below $1$. By \eqref{away} and 
 
 \emph{Upper bound.} In $[\omega_*+\delta\eps,1+\eps^2]$ we have $\Gamma\ge c(\delta,\eta)A_0^2/\eps$. As long as $\omega(t)$ stays there, \eqref{law} gives $\omega(t)\le1-c(\delta,\eta)\,tA_0^2/\eps+A_0\eps^{-C}$. So $\omega$ reaches $\omega_*+\delta\eps$ before the time $C(\delta,\eta)\eps^2A_0^{-2}$, which is less than $T=\kappa A_0^{-2}$. After that $\omega$ can increase by at most $C\int|m|\,dt\le A_0\eps^{-C}$, since $\Gamma\ge0$. As $\delta$ is arbitrary, the upper bound follows.
 
-\emph{Lower bound.} $\lambda$ is analytic in $\omega$ in discs of radius $c\eps$ around the points of $I$ and is bounded there by $C\eps^{-3/2}e^{-\pi/(2\eps)}$: the contraction that defines $u_\omega$ depends analytically on the parameters, and the exponential factors change only by bounded factors in such a disc. So $|\partial_\omega\lambda|\le\eps^{-C}A_0$ and $\Gamma(\omega)\le A_0^2\eps^{-C}(\omega-\omega_*)^2$ in $I$. Suppose $\omega(t)<\omega_*$ for some $t$ and let $t_1$ be the last time before $t$ with $\omega(t_1)=\omega_*$. Put $d(t)=\omega_*-\omega(t)$. As long as $d\le A_0^{1/2}$,
+\emph{Lower bound.} $\lambda$ is analytic in $\omega$ in discs of radius $c\eps$ around the points of $I$ and is bounded there by $C\eps^{-3/2}e^{-\pi/(2\eps)}$: see Lemma~\ref{l:cplx}. So $|\partial_\omega\lambda|\le\eps^{-C}A_0$ and $\Gamma(\omega)\le A_0^2\eps^{-C}(\omega-\omega_*)^2$ in $I$. Suppose $\omega(t)<\omega_*$ for some $t$ and let $t_1$ be the last time before $t$ with $\omega(t_1)=\omega_*$. Put $d(t)=\omega_*-\omega(t)$. As long as $d\le A_0^{1/2}$,
 \[ d(t)\le T A_0^2\eps^{-C}\sup d^2+A_0\eps^{-C}\le\eps^{-C}\sup d^2+A_0\eps^{-C}, \]
 hence $d\le2A_0\eps^{-C}$ by continuity. In particular $\omega$ does not leave $I$.
 \end{proof}
 The choice of $K$ guarantees that $\omega_*$ is not near the lower end of $I$.
+
+\section{Simple zeros}\label{s:simple}
+\begin{lemma}\label{l:cplx}
+There is $c_0>0$, depending on $g$ only, such that the asymptotic formulas for $\lambda$ hold uniformly for complex parameters, in the following sense.
+
+\textup{(1)} Let $g$ be fixed, $\eps^{-1}=k_0=\kappa_0+s$, $\kappa_0\to\infty$ real, $s\in\mathbb C$, $|s|\le c_0$. Then \eqref{mod} with $\omega=1$ has a solution analytic in $s$, and
+\[ \lambda=k_0^{3/2}e^{-\pi k_0/2}\bigl(2\Lambda\cos(\alpha k_0-\tfrac\pi4)+o(1)\bigr). \]
+
+\textup{(2)} Let $\omega=\omega_0+\eps s$, $\omega_0\in I$, $|s|\le c_0$. Then \eqref{lamom} holds, with $\ell$ and $\Phi$ continued analytically.
+\end{lemma}
+\begin{proof}
+We go through the proof of \cite[Theorem 2]{E}; Lemmas 6, 9, 10 and the numbers $0.546$, $0.796$ are those of \cite{E}. Let $\delta$ be the width of the strip used there and $c_0\le\delta/8$.
+
+(1) The operator is $(1+k^2)(k_0^2-k^2)/k_0^2$. So $\eps$ enters only through $k_0$, and the limit wave $u_0$ and its singularities do not change. In Lemma 6 the discs about $\pm k_0$ remain in the strip; outside them the lower bounds for the symbol are the same, and inside one uses the maximum principle. The Gaussian is centred at the complex points $\pm k_0$ and changes by bounded factors. The contraction gives a solution analytic in $s$, which is no longer real for complex $s$. The linear operator in Lemma 9 contains only $u_0$, and its rate is unchanged. In Lemma 10 put $z=k/\re k_0$; the symbol $D(z)$ changes by $O(1/\kappa_0)$. This gives the limit of the scaled function $N_{u_*}$ for real $k$. The difference of the two sides of that formula is analytic and bounded in the strip and $o(1)$ on the real axis near $\kappa_0$, hence $o(1)$ for $|\im k|\le\delta/2$, $\re k\le\kappa_0$, and in $|k-\kappa_0|\le c_0$ by the two-constants theorem. It does not matter that the real interval ends at $\kappa_0$: the harmonic measure of a real segment that ends there is bounded below in this disc. So we may insert $k=k_0$.
+
+(2) By \eqref{scale}, $1/\eps'$ is as in (1), and in addition $\im g'=O(c_0\eps)$. The singularities of the limit wave are at $\pm\alpha'\pm\frac{i\pi}2$ with $\alpha'=\alpha(g')$, $\im\alpha'=O(c_0\eps)$. So $|e^{\pm i\alpha'k}|\le e^{Cc_0\eps|\re k|}$. For $|\re k|\le2/\eps$ this is at most $e^{2Cc_0}$; for larger $|\re k|$ it is absorbed by the difference between the decay $e^{-\pi|\re k|/2}$ of $\hat u_0$ and the slower decay of the weights. The two rates of contraction become at most $0.546+Cc_0$ and $0.796+Cc_0$, which is below one for small $c_0$. In the limit problem the phases $e^{\pm i\alpha'k}$ are kept with the complex $\alpha'$: products of equal phases combine exactly, and unequal ones oscillate with the frequency $2\re\alpha'$ and bounded amplitude. The limit function depends continuously on $g'$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:simple}]
+Divide $\lambda$ by the exponential and algebraic factors, which have no zeros. As functions of $s$ the quotients converge uniformly for $|s|\le c_0$ to $2\Lambda\cos(\alpha(\kappa_0+s)-\frac\pi4)$ in case (b) and differ by $o(1)$ from $\ell\cos\Phi(\omega_0+\eps s)$ in case (a). By Cauchy's estimate the derivatives are close for $|s|\le c_0/2$. At the zeros of the cosine they are bounded below, since $\eps\Phi'\ge c$. Rouch\'e's theorem gives exactly one zero nearby, which is simple, and real because $\lambda$ is real for real parameters. Elsewhere the cosine is bounded below.
+\end{proof}
 
 \section{An approximate solution}\label{s:near}
 \subsection{Near the pulse}
@@ -231,6 +269,19 @@ For $E\le A_0^{9/8}$ we have $TA_0E\le A_0^{1/8}$ and $TE^2\le A_0^{1/4}$. With 
 \[ \int_0^T|m|\,dt\le\eps^{-C}\bigl(A_0T^{1/2}E+E^2+A_0^3T\bigr)\le A_0\eps^{-C}. \]
 Together with $\dot\omega=-G+m$ and \eqref{G} this is \eqref{law}, after $m$ has been multiplied by $M'(\omega)$.\qed
 
+\section{Proof of Theorem~\ref{t:sides}}\label{s:sides}
+By Theorem~\ref{t:simple}, Cauchy's estimate and \eqref{Gam}, $\Gamma/M'=C_*x^2(1+O(x/\eps)+O(\eps))$ for $|x|\le c_1\eps$.
+
+(i) The pulse radiates less than in Theorem~\ref{t:main}: as long as $0\le x\le2x_0$, $|a(\omega)|\le Ca_0$. We repeat the proof with $a_0$ in place of $A_0$, with the cut-off length $\ell=a_0^{-3/2}$ and the time $\kappa a_0^{-2}$. However, the derivatives $\partial_\omega a$, $\partial_\omega\lambda$, $\partial_\omega\rho$ are still of the order $A_0\eps^{-C}$. For this reason we take averages over the longer time $\tau=A_0^{-1/4}$. The part of \eqref{rem} with $\ddot{\hat\omega}$ is then at most $\kappa\,(\eps/x_0)\,\eps^{-C}\tau^{-1}E\le A_0^{1/8}E$. The remainder from the matching is at most $A_0^{3/4}a_0^2\eps^{-C}$, in $L^2_t$ at most $A_0^{3/4}a_0\eps^{-C}\ll a_0^{5/4}$. The estimates close as before and give $E\le a_0^{5/4}\eps^{-C}$ and
+\[ \int|m|\,dt\le A_0^{3/4}\eps^{-C}. \]
+The value of $x_0/(1+C_*x_0t)$ at $t=\kappa a_0^{-2}$ is at least $c\,\eps x_0^2/\kappa\ge c\,\eps A_0^{1/8}/\kappa$, which is much larger. Integrating
+\[ \frac{d}{dt}\frac1x=C_*\bigl(1+O(\tfrac x\eps)+O(\eps)\bigr)-\frac{m}{M'x^2} \]
+we obtain the formula: the last term contributes at most $x_0^{-1}\cdot A_0^{3/4}\eps^{-C}x_0^{-3}\le x_0^{-1}A_0^{1/2}$ to $1/x$, which gives $\vartheta_0$.
+
+(ii) Here Theorem~\ref{t:main} is used without change, with $\omega(0)=\omega_*+x_0$; its proof needs only $|a|\le A_0$ on $I$. While $-c_1\eps\le x\le x_0/2$, $|x|$ increases, up to $\int|m|\le A_0\eps^{-C}\ll|x_0|$, at least like the solution of $\dot y=\frac12C_*y^2$. Indeed $\frac{d}{dt}|x|\ge\frac34C_*x^2-|m|/M'$; as long as $|x|\ge\frac12|x_0|$, the integral of $|m|$ changes $1/|x|$ by at most $4x_0^{-2}A_0\eps^{-C}\ll|x_0|^{-1}$. So $x=-c_1\eps$ is reached within the time $2/(C_*|x_0|)\le C\eps^3A_0^{-2}|x_0|^{-1}\le T/2$ if $C(\kappa)$ is large. From there on the proof of Corollary~\ref{c:cap} applies with $\omega_{**}$ in place of $\omega_*$.
+
+For the solution of Corollary~\ref{c:cap} the time until $x\le c_1\eps$ is $O(\eps^2A_0^{-2})$, and then the equation for $1/x$ is integrated as in (i).\qed
+
 \section{Numerical illustration}\label{s:num}
 This is not a part of the proof. We solved \eqref{NLS} from $\psi(0)=u_0$ with $g=0.18$, which is outside the range of the theorem but has a stronger radiation. The initial value is also not the prepared one of the theorem. We used a split-step method with an absorbing layer. The frequency was read from the mass in $|x|<10$ by comparison with $M(\omega)$ for the solutions $u_\omega$ of \eqref{mod}, which were computed by Newton's method. The rows ``law'' give the solution of $M'\dot\omega=-\Gamma$, with $\Gamma$ computed from $\lambda(\omega)$ without fitting.
 \begin{center}\begin{tabular}{llllllll}
@@ -243,17 +294,27 @@ $0.25$, $\ \omega_*=0.7998$&simulation&$0.9827$&$0.9540$&$0.9286$&$0.8850$&$0.85
 The pulse stays above the clean frequency and slows down as expected. If the frequency is read from the limit waves $\sqrt\omega\,u_0(\sqrt\omega x;g\omega)$ instead, there is a shift of order $\eps^2$, which for $\eps=0.28$ is larger than the distance to $\omega_*$.
 Halving the time step or enlarging the domain from $50$ to $80$ changed $\omega$ by at most $0.0001$ up to $t=150$ for $\eps=0.28$; for $\eps=0.25$ enlarging the domain did the same up to $t=300$.
 
+To illustrate Theorem~\ref{t:sides} we started, for $\eps=0.28$, from the clean wave, $\omega_*=0.8786$, multiplied by a constant factor.
+\begin{center}\begin{tabular}{llllll}
+factor&$t=0$&$200$&$400$&$600$&$800$\\\hline\rule{0pt}{13pt}
+$1.01$&$0.8860$&$0.8848$&$0.8839$&$0.8832$&$0.8827$\\
+$1.00$&$0.8786$&$0.8786$&$0.8786$&$0.8786$&$0.8786$\\
+$0.99$&$0.8708$&$0.8689$&$0.8657$&$0.8596$&$0.8440$
+\end{tabular}\end{center}
+
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorem and its proof. In the first version it found one serious gap (the constant in Lemma~\ref{l:slow}) and five smaller ones; in the second version it found no error that breaks the proof. While this manuscript was written, two further gaps were found and closed (condition \eqref{away} and the averages in Section~\ref{s:near}); the session then checked the manuscript, found no error that breaks the proof, asked for three small additions, which have been made, and reproduced one value of the simulation with its own program. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorem and its proof. In the first version it found one serious gap (the constant in Lemma~\ref{l:slow}) and five smaller ones; in the second version it found no error that breaks the proof. While this manuscript was written, two further gaps were found and closed (condition \eqref{away} and the averages in Section~\ref{s:near}); the session then checked the manuscript, found no error that breaks the proof, asked for three small additions, which have been made, and reproduced one value of the simulation with its own program. Theorems~\ref{t:simple} and \ref{t:sides} were added in version 2. The session checked notes with their proofs twice; it found no error that breaks them, and the gaps it found have been filled. It also checked the new parts of this version and asked for corrections of a few details, which have been made. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{9}
 \bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
 \bibitem{E} KAWABE Reona, Infinitely many solitary waves without ripples for general dispersion relations, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{Mar} Y. Martel, Asymptotic stability of solitary waves for the 1D cubic-quintic Schr\"odinger equation with no internal mode, \emph{Probab. Math. Phys.} \textbf{3} (2022), 839--867; arXiv:2110.01492. [Read in part.]
 \bibitem{OB} O. F. Oxtoby and I. V. Barashenkov, Moving solitons in the discrete nonlinear Schr\"odinger equation, \emph{Phys. Rev. E} \textbf{76} (2007), 036603; arXiv:nlin/0610059. [First pages only.]
+\bibitem{PY} D. E. Pelinovsky and J. Yang, A normal form for nonlinear resonance of embedded solitons, \emph{Proc. R. Soc. Lond. A} \textbf{458} (2002), 1469. [Not read; quoted from \cite{TYP}.]
 \bibitem{Ria} G. Rialland, Asymptotic stability of solitary waves for the 1D near-cubic non-linear Schr\"odinger equation in the absence of internal modes, arXiv:2310.01019. [Read in part.]
 \bibitem{SW} A. Soffer and M. I. Weinstein, Selection of the ground state for nonlinear Schr\"odinger equations, arXiv:nlin/0308020. [Abstract only.]
 \bibitem{TYP} Y. Tan, J. Yang and D. E. Pelinovsky, Semi-stability of embedded solitons in the general fifth-order KdV equation, \emph{Wave Motion} \textbf{36} (2002), 241; arXiv:nlin/0209022. [Read through an automatic summary.]
 \bibitem{Wri} J. D. Wright, A simple model of radiating solitary waves, arXiv:2202.06339. [First page only.]
+\bibitem{Yan} J. Yang, Stable embedded solitons, \emph{Phys. Rev. Lett.} \textbf{91} (2003), 143903; arXiv:nlin/0309014. [Read through an automatic summary.]
 \end{thebibliography}
 \end{document}
