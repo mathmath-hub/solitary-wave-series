@@ -1,14 +1,34 @@
 # Long-wave series of solitary water waves
 
-Twelve preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
+Fourteen preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
+
+**Where to start.** Papers 12, 13 and 14 are the three main papers. They unify and replace, as a presentation, the shorter papers 1 to 11, which remain here as a record, for the programs and for some details.
+
+| Main paper | Subject | Replaces |
+|---|---|---|
+| [13](divergent-series/series.pdf) | the divergent series determines the wave | 1, 3, 5, first part of 6, the part of 8 on series |
+| [12](leaking-waves/leaking.pdf) | what becomes of a wave that leaks ripples | 7 to 11, the part of 6 on ripples |
+| [14](primes/primes.pdf) | primes in the denominators of the series | 2, 4 |
 
 ## Main paper on leaking waves (paper 12): What becomes of a solitary wave that leaks ripples
 
 [PDF](leaking-waves/leaking.pdf) · [TeX](leaking-waves/leaking.tex)
 
 **Read this one instead of papers 7 to 11.** It replaces and unifies them, together with the part of paper 6 on ripples, for wider ranges and with one new theorem. For a light-pulse model with weak fourth-order dispersion it proves: (A) the frequencies without radiation form a sequence with gaps of order ε; (B) a radiating pulse descends to the next lower such frequency and slows down there; (C) near each such frequency there is a pulse that radiates at all times and stays for ever; (D, new) from every frequency in a gap, not too close to its ends, starts at least one pulse that descends through the gap and then stays for ever. A static part (E) treats a general class of equations, including water waves with weak surface tension: for each Bond number between 0 and 1/3 there is no solitary wave without ripples near the KdV wave below some height, for which no number is given. The paper does not prove stability, does not say that all pulses stay, and gives no number for how small ε must be. One lemma uses two inequalities in one variable that were verified by interval arithmetic (`embedded/code/inequalities.py`); the rest is on paper. The scenario was known from formal and numerical work of others, which the paper cites. Papers 7 to 11 remain here as a record and for some details, such as dispersion without left–right symmetry (paper 10).
+
+## Main paper on the divergent series (paper 13): Divergent long-wave series that determine water waves exactly
+
+[PDF](divergent-series/series.pdf) · [TeX](divergent-series/series.tex)
+
+**Read this one instead of papers 1, 3 and 5, the first part of paper 6 and the part of paper 8 on series.** It proves: (A, partly computer-assisted) one Borel integral with rational coefficients gives the squared Froude number of solitary gravity waves for all 0 < z < 0.995, a range that contains the fastest wave; (B) for a general class of equations, small solitary waves are the Borel sums of their series if no short wave travels at the speed of infinitely long waves, and if exactly one does, a wave without ripples exists if and only if two lateral sums agree, which for water with Bond number between 0 and 1/3 they do not; (C, computer-assisted) the same as (A) for periodic waves in an explicit range; (D) the growth of the coefficients, with a constant that is the same for the solitary wave and all periodic waves (that it is not zero is computer-assisted); (E) for all but countably many solitary waves the profile satisfies no algebraic differential equation. New compared with the earlier papers is mainly one common proof of summability in place of three. No number is given in (B) for how small the waves must be. That there is one wave for each value of z, and the location of the maximal Froude number, were shown earlier by others; the paper says so. The programs are those of papers 1, 3, 5, 6 and 8.
+
+## Main paper on the primes (paper 14): Primes in the denominators of solitary-wave series
+
+[PDF](primes/primes.pdf) · [TeX](primes/primes.tex) · [program](primes/code)
+
+**Read this one instead of papers 2 and 4.** It treats equations with leading wave Γ′² = Γ² − Γ^(q+1) for all integers q ≥ 2 in one frame (q = 2 is the KdV case, q = 3 the modified KdV case). It proves (A) one bound for the power of p in the denominators and a closed system for the leading residues modulo p, and (B, new) decides for which q and p the curve of the leading wave survives unchanged modulo p when the dispersion term of order p − 1 is the only critical one: for q = 2 for all primes p ≥ 5, for q = 3, 4, 5 for none, and for q ≥ 6 depending on p modulo q − 1; primes that divide q² − 1 are excluded. This is not a test of integrability. (C) and (D) are the results of papers 2 and 4 on water waves and on two sequences of rational numbers. A last result, on algebraic differential equations, is conditional. We found no earlier version of (B), but the search was limited; the paper says what was searched.
 
 ## 1. Small solitary water waves are the Borel sums of their divergent long-wave series
 
@@ -78,6 +98,7 @@ A sequel to paper 9 for the same light-pulse model. For each frequency without r
 
 ## Versions
 
+- 1.16: papers 13 (divergent-series) and 14 (primes) added. Together with paper 12 they unify and replace, as a presentation, papers 1 to 11. Paper 14 contains one new theorem (Theorem B) and a common treatment of all powers q. The files of papers 1 to 12 are unchanged.
 - 1.15: paper 12 (leaking-waves) added, which replaces and unifies papers 7 to 11 and part of paper 6 and contains one new theorem (Theorem D). In the descriptions of papers 9 and 11 above, the words "without computer assistance" are corrected: both use a lemma of paper 7 that rests on two inequalities verified by interval arithmetic. The files of papers 1 to 11 are unchanged.
 - 1.14: paper 9 (capture) replaced by version 3. The proofs of its Theorems 1 and 4 in version 2 had a gap (a term in the estimate of the emitted wave had been omitted), which is closed by a changed construction. The statements are unchanged. The other papers are unchanged; paper 11 uses only parts of paper 9 that are not affected.
 - 1.13: paper 11 added. Also small-waves, criterion (paper 6) and capture (paper 9): remarks on earlier work corrected or added, and the notes on how far the cited papers were read updated. No theorem or proof has changed. The other papers are unchanged.
@@ -159,6 +180,10 @@ Paper 10, in `moving/code` (an illustration; the proofs do not depend on it; und
 Paper 11, in `eternal/code` (checks of formulas and an illustration; the proof does not depend on them; under a minute):
 
     sh run_all.sh
+
+Paper 14, in `primes/code` (a check for general q; the proofs do not depend on it; a few seconds). The checks for q = 2 and q = 3 are those of papers 2 and 4:
+
+    python general_power.py
 
 ## Licenses
 
