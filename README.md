@@ -1,28 +1,31 @@
 # Long-wave series of solitary water waves
 
-Fourteen preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
+Eleven preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
-**Where to start.** Papers 12, 13 and 14 are the three main papers. They unify and replace, as a presentation, the shorter papers 1 to 11, which remain here as a record, for the programs and for some details.
+## Withdrawn on December 24, 2026: papers 3, 5 and 13
 
-| Main paper | Subject | Replaces |
-|---|---|---|
-| [13](divergent-series/series.pdf) | the divergent series determines the wave | 1, 3, 5, first part of 6, the part of 8 on series |
-| [12](leaking-waves/leaking.pdf) | what becomes of a wave that leaks ripples | 7 to 11, the part of 6 on ripples |
-| [14](primes/primes.pdf) | primes in the denominators of the series | 2, 4 |
+These three papers have been taken down while the scope of their claims is reviewed. No replacement is available yet.
+
+- **Papers 3 and 13:** the main claim, one Borel integral for a range of solitary waves that contains the fastest one, depends on the choice of the variable. In a usual variable such as the height of the wave divided by the depth, the method gives a much smaller range, which does not contain the fastest wave. The titles and abstracts did not make this clear.
+- **Papers 5 and 13:** the claim that the constant in the growth law of the coefficients is the same for the solitary wave and for all periodic waves depends on the way the waves are labelled. By a leading-order calculation (not a proof) it fails if the Ursell number is held fixed. The title of paper 5 also suggested more than was proved.
+
+This review was done with the same AI system, not by a human expert. The numbers of the other papers are unchanged. Please do not cite the withdrawn papers from the earlier versions in the history of this repository.
+
+**What this means for the remaining papers.** Their texts have not been changed, and some still refer to the withdrawn papers:
+
+- Paper 1 describes results of paper 3 in the introduction, including the range up to the fastest wave. Its own theorems do not use them.
+- Paper 2 (introduction and last section) and paper 14 (last result, on algebraic differential equations) cite paper 3; paper 2 also repeats the range up to the fastest wave. The conditional theorem on algebraic differential equations takes from paper 3 that there is one wave for each value of σ and that F² is analytic in σ; the review found no problem with these two facts, and the first was also shown earlier by others. The other theorems of papers 2 and 14 do not use paper 3.
+- Paper 6 describes papers 3 and 5 in its section on earlier work. Its theorems do not use them.
+
+**Where to start.** Paper 12 unifies and replaces, as a presentation, papers 7 to 11 and the part of paper 6 on ripples. Paper 14 does the same for papers 2 and 4. The shorter papers remain here as a record, for the programs and for some details.
 
 ## Main paper on leaking waves (paper 12): What becomes of a solitary wave that leaks ripples
 
 [PDF](leaking-waves/leaking.pdf) · [TeX](leaking-waves/leaking.tex)
 
 **Read this one instead of papers 7 to 11.** It replaces and unifies them, together with the part of paper 6 on ripples, for wider ranges and with one new theorem. For a light-pulse model with weak fourth-order dispersion it proves: (A) the frequencies without radiation form a sequence with gaps of order ε; (B) a radiating pulse descends to the next lower such frequency and slows down there; (C) near each such frequency there is a pulse that radiates at all times and stays for ever; (D, new) from every frequency in a gap, not too close to its ends, starts at least one pulse that descends through the gap and then stays for ever. A static part (E) treats a general class of equations, including water waves with weak surface tension: for each Bond number between 0 and 1/3 there is no solitary wave without ripples near the KdV wave below some height, for which no number is given. The paper does not prove stability, does not say that all pulses stay, and gives no number for how small ε must be. One lemma uses two inequalities in one variable that were verified by interval arithmetic (`embedded/code/inequalities.py`); the rest is on paper. The scenario was known from formal and numerical work of others, which the paper cites. Papers 7 to 11 remain here as a record and for some details, such as dispersion without left–right symmetry (paper 10).
-
-## Main paper on the divergent series (paper 13): Divergent long-wave series that determine water waves exactly
-
-[PDF](divergent-series/series.pdf) · [TeX](divergent-series/series.tex)
-
-**Read this one instead of papers 1, 3 and 5, the first part of paper 6 and the part of paper 8 on series.** It proves: (A, partly computer-assisted) one Borel integral with rational coefficients gives the squared Froude number of solitary gravity waves for all 0 < z < 0.995, a range that contains the fastest wave; (B) for a general class of equations, small solitary waves are the Borel sums of their series if no short wave travels at the speed of infinitely long waves, and if exactly one does, a wave without ripples exists if and only if two lateral sums agree, which for water with Bond number between 0 and 1/3 they do not; (C, computer-assisted) the same as (A) for periodic waves in an explicit range; (D) the growth of the coefficients, with a constant that is the same for the solitary wave and all periodic waves (that it is not zero is computer-assisted); (E) for all but countably many solitary waves the profile satisfies no algebraic differential equation. New compared with the earlier papers is mainly one common proof of summability in place of three. No number is given in (B) for how small the waves must be. That there is one wave for each value of z, and the location of the maximal Froude number, were shown earlier by others; the paper says so. The programs are those of papers 1, 3, 5, 6 and 8.
 
 ## Main paper on the primes (paper 14): Primes in the denominators of solitary-wave series
 
@@ -42,23 +45,11 @@ The classical long-wave series for the solitary wave, F² = 1 + α − α²/20 �
 
 Which primes divide the denominators of the rational coefficients in such series, and how often? The paper gives bounds for a general class of equations with a KdV leading balance. For the water-wave series F² = 1 + t/2 + 27t²/160 + … it finds the exact power of 2, shows that 3 never occurs, and shows that leading residues modulo p are given by Fuss–Catalan numbers. A last section, on algebraic differential equations, is conditional; its hypotheses are stated there.
 
-## 3. One Borel integral for all solitary water waves up to and beyond the fastest one
-
-[PDF](all-waves/allwaves.pdf) · [TeX](all-waves/allwaves.tex) · [programs and records](all-waves/code)
-
-Let F be the Froude number, q the speed at the crest divided by the speed at infinity, and z² = 1 − F²q³. The paper gives a computer-assisted proof that the Borel integral of the divergent series F² = 1 + z²/2 + 27z⁴/160 + … equals F² for every wave with 0 < z < 0.995, a range that contains the fastest wave. The same is proved with the height α as the variable for 0 < α < 0.4, and with the decay rate μ (F² = tan μ/μ) as the variable for 0 < μ < 1. The same methods give 1.294210977800974787 < F_max < 1.294210977800974811. The proof uses the results of paper 1. Earlier work by others on the maximal Froude number and on uniqueness is cited in the paper.
-
 ## 4. Primes in solitary-wave series with a cubic nonlinearity: a Hasse invariant and an oscillator pulled to its mean
 
 [PDF](cubic/cubic.pdf) · [TeX](cubic/cubic.tex) · [programs](cubic/code)
 
 A sequel to paper 2 for waves with leading term sech, as for the modified KdV equation. The bound for the denominators is the same, but the leading residues modulo p no longer all vanish. They are given by a closed system that contains the Hasse invariant of the phase curve. The first p of them are reductions of one of two sequences of rational numbers that do not depend on p, 1, −1, −5/2, −43/8, … and 1, 1, −1/2, 37/8, …, and these belong to an oscillator equation without primes. The example is the β-Fermi–Pasta–Ulam lattice.
-
-## 5. Periodic water waves are the Borel sums of their divergent long-wave series
-
-[PDF](periodic/periodic.pdf) · [TeX](periodic/periodic.tex) · [programs and records](periodic/code)
-
-Paper 1 for periodic waves. The long-wave expansion starts with the cnoidal wave, and its shape is labelled by T > 0 (e^(−T) is the elliptic nome; T → 0 is the solitary wave). With ε = 2π × (conformal depth)/(wavelength), the paper gives a computer-assisted proof that for all T ≥ 1 and 0 < ε < min(T/4, 1) the wave exists and its speed parameter, Fourier coefficients and crest height are exactly the Borel sums of their series. At the ends of the range the wave height is up to 0.24 of the depth. It also shows that, for every T > 0 and with a slightly different labelling, the series of the crest height diverges, with a growth constant that is the same as for the solitary wave. Waves with T < 1 and the highest waves are not covered by the first result. Some of the older literature on the existence of such waves could not be consulted; the paper says which.
 
 ## 6. When is a small solitary wave the Borel sum of its divergent long-wave series?
 
@@ -98,6 +89,7 @@ A sequel to paper 9 for the same light-pulse model. For each frequency without r
 
 ## Versions
 
+- 1.17: papers 3 (all-waves), 5 (periodic) and 13 (divergent-series) withdrawn while the scope of their claims is reviewed; see above. The files of the other papers are unchanged. The entries below describe the earlier versions as they were.
 - 1.16: papers 13 (divergent-series) and 14 (primes) added. Together with paper 12 they unify and replace, as a presentation, papers 1 to 11. Paper 14 contains one new theorem (Theorem B) and a common treatment of all powers q. The files of papers 1 to 12 are unchanged.
 - 1.15: paper 12 (leaking-waves) added, which replaces and unifies papers 7 to 11 and part of paper 6 and contains one new theorem (Theorem D). In the descriptions of papers 9 and 11 above, the words "without computer assistance" are corrected: both use a lemma of paper 7 that rests on two inequalities verified by interval arithmetic. The files of papers 1 to 11 are unchanged.
 - 1.14: paper 9 (capture) replaced by version 3. The proofs of its Theorems 1 and 4 in version 2 had a gap (a term in the estimate of the emitted wave had been omitted), which is closed by a changed construction. The statements are unchanged. The other papers are unchanged; paper 11 uses only parts of paper 9 that are not affected.
@@ -143,18 +135,6 @@ Paper 4, in `cubic/code` (checks only; the proofs do not depend on them):
 
     sh run_all.sh                     # about a minute
 
-Paper 3, in `all-waves/code` (part of the proof; needs Python 3.13, about 2.5 hours on four cores; see the README there):
-
-    ./all.sh
-    ./gap.sh
-
-For Theorem 13 see `all-waves/code/README_mualpha.md` (about 20 minutes more; the last step alone takes about a minute).
-
-Paper 5, in `periodic/code` (part of the proof; about 12 minutes on four cores; see the README there):
-
-    python lemma.py
-    python summary_iv.py              # checks the records; see the README for the runs that produce them
-
 Paper 6, in `criterion/code` (checks only; the proofs do not depend on them; a few minutes):
 
     sh run_all.sh
@@ -162,8 +142,6 @@ Paper 6, in `criterion/code` (checks only; the proofs do not depend on them; a f
 Paper 7, in `embedded/code` (about a minute and a half; only the two inequalities in `inequalities.py` are part of a proof):
 
     sh run_all.sh
-
-The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
 
 Paper 8, in `weak-tension/code` (checks only; the proofs do not depend on them; a few minutes):
 
