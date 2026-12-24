@@ -1,0 +1,258 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Small solitary waves of KdV type do not exist on water with weak surface tension},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sS}{\mathcal S}
+\begin{document}
+\title[Weak surface tension]{Small solitary waves of KdV type do not exist\\ on water with weak surface tension}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{December 24, 2026. Not refereed, and not yet checked by a human expert.}
+\begin{abstract}
+For steady waves on water of finite depth with Bond number $B$ between $0$ and $1/3$, the long-wave limit is a Korteweg--de Vries soliton, but a short capillary wave travels at the same speed and is expected to appear as ripples in the tail. We prove for the Euler equations that the ripples are unavoidable for small waves: for every $B\in(0,\frac13)$, without exceptions, there is no solitary wave near the soliton that decays without ripples, if the amplitude is below a bound that depends on $B$. Symmetry of the wave is not assumed. No number is given for this bound. Waves with several humps are not covered. The proof has two parts. The obstruction to a wave without ripples is an exponentially small number, and we determine its leading term, $\eps^{-3}e^{-\pi z_0/\eps}\Lambda$, for a class of equations with one resonance. For water we then show $\Lambda(B)>0$ for all $B$. This follows from a change of variables that turns the limit equation at the complex singularity of the soliton into one with positive kernels. No computer assistance is used. For $B$ close to $\frac13$ non-existence was proved by Sun (1999).
+\end{abstract}
+\maketitle
+
+\section{Result}
+\subsection*{Water waves}
+Consider steady irrotational waves on water of depth $1$ over a flat bottom, with Froude number $F$ and Bond number $B=\sigma/(\rho gh^2)$ ($\sigma$ surface tension, $h$ depth before scaling). We parametrise the speed by the decay rate $\eps>0$ of the tail,
+\[ F^2=(1-B\eps^2)\frac{\tan\eps}{\eps}. \]
+In conformal variables the elevation is $y=\eps^2u(\eps X)$, and as $\eps\to0$ the formal limit of $u$ is the soliton $u_0(\xi)=(\tfrac13-B)\sech^2(\xi/2)$. For $0<B<\frac13$ the function
+\[ D(z)=z\coth z-1-Bz^2 \]
+has exactly one positive zero $z_1=z_1(B)$. It is simple, $D>0$ on $(0,z_1)$, and $D'(z_1)<0$ \cite[Cor.~7]{Crit}. The waves of wave number $z_1$ travel at the speed of infinitely long waves.
+
+A \emph{true solitary wave near $u_0$} is a solution $y=\eps^2u(\eps X)$ for which, after a suitable translation in $X$, $\hat u$ is analytic in $|\operatorname{Im}k|<\frac12$ and
+\[ \sup_{|\operatorname{Im}k|<1/2}|\hat u-\hat u_0|\,e^{b|\operatorname{Re}k|}(1+|k|)^4(1+|\eps k|)^2\le\varrho \]
+with fixed small $b,\varrho>0$. So $u$ is close to the soliton and decays exponentially on both sides, without ripples. In \cite{Crit} it was also required that $\hat u$ be even. We drop this condition; Section~\ref{s:sym} shows that such waves are automatically symmetric.
+
+\begin{theorem}\label{t:water}
+For every $B\in(0,\frac13)$ there is $r(B)>0$ such that for $0<\eps<r(B)$ the Euler equations have no true solitary wave near $u_0$.
+\end{theorem}
+In \cite{Crit} we showed that the formal series of $u(0)$ has two lateral Borel sums $U_\pm(\eps)$, and that an even true wave exists if and only if $U_+(\eps)=U_-(\eps)$. The present proof gives the size of the difference.
+
+\begin{theorem}\label{t:diff}
+Let $0<B<\frac13$, and let $z_0(\eps)=z_1+O(\eps^2)$ be the resonant wave number for the speed given by $\eps$. As $\eps\to0$,
+\[ U_+(\eps)-U_-(\eps)=\frac{4\pi i}{|D'(z_1)|}\,\eps^{-2}e^{-\pi z_0(\eps)/\eps}\bigl(\Lambda(B)+o(1)\bigr),\qquad \Lambda(B)>0. \]
+Consequently the long-wave series diverges for every $B\in(0,\frac13)$ and is not Borel summable in the direction of positive $\eps$.
+\end{theorem}
+The number $\Lambda$ is defined by a limit equation in Section~\ref{s:lim}. The same results hold for Whitham's equation with surface tension, $0<B<\frac13$ (Section~\ref{s:other}). For $B=0$ and $B>\frac13$ there is no resonance, small solitary waves exist, and they are Borel sums of their series \cite{Crit}.
+
+\subsection*{What is not claimed}
+No number is given for $r(B)$, and it may tend to $0$ as $B\to0$ or $B\to\frac13$. We consider only waves near $u_0$, with one hump. \emph{This restriction is probably not only technical.} Two or more humps at suitable distances can trap the short waves between them. For a fifth-order KdV model of gravity--capillary waves such multi-hump bound states were constructed by formal asymptotics by Calvo and Akylas \cite{CA}. So one should not expect that all small solitary waves are excluded, whatever their shape. Solitary waves with $F<1$ whose tails oscillate while they decay are known to exist for $0<B<\frac13$, near another curve in the parameter plane \cite{IP}; they are not near $u_0$ and do not contradict the theorem. Bond number $\frac13$ corresponds to a depth of about $5\,$mm for water, so the theorem concerns practically all depths, but viscosity is ignored.
+
+\subsection*{Earlier work}
+\emph{Sun's theorem.} The first theorem of this kind for the Euler equations is due to S.~M.~Sun \cite{Sun99}. \textbf{We could not obtain the text of \cite{Sun99}} and rely on later statements about its range. In an extended abstract of 2019 Sun writes, citing \cite{Sun99}, that it was shown that ``if surface tension is small and near its critical value, there is no solitary-wave solution of elevation which decays to zero at infinity'' \cite{SunOWR}. This agrees with J\'ez\'equel, Bernard and Lombardi \cite{JBL}, who write that the result concerns $B<\frac13$ close to $\frac13$ and $F$ close to $1$, and add: ``However for $b$ not close to $1/3$ the problem remains fully open.'' The summary in zbMATH Open also speaks of intervals of the surface tension. Faver \cite{Fav} mentions the theorem without a restriction. We therefore believe that Theorem~\ref{t:water} is new for $B$ not close to $\frac13$. For $B$ close to $\frac13$ it is, up to the class of waves, a new proof of Sun's result, which we do not use.
+
+\emph{Other work.} Generalised solitary waves, with ripples, were constructed by Beale and by Sun \cite{Sun91}, with exponentially small ripples by Lombardi \cite{Lom97} and by Sun and Shen; see the introduction of \cite{Fav}. Champneys, Vanden-Broeck and Lord \cite{CVL} found numerically no true solitary waves of elevation for $0.18<B<\frac13$. Clamond, Dutykh and Dur\'an \cite{CDD} computed generalised waves, also with several humps, and describe the existence of classical ones as unresolved. For Whitham's equation with $0<B<\frac13$ generalised solitary waves were constructed by Johnson and Wright \cite{JW} and by Johnson, Truong and Wheeler \cite{JTW}; we found no statement there that the ripples cannot vanish. For the fifth-order KdV equation non-existence is due to Amick and McLeod \cite{AM}. The strategy of studying the equation near the complex singularity of the limit wave (the ``inner equation''), of taking its Borel transform, which gives a convolution equation like \eqref{V}, and of finding a nonzero Stokes constant is standard for such problems \cite{TP,KdV5,Lom}. For the fifth-order KdV equation Tovbis and Pelinovsky \cite{TP} obtain a nonzero constant from the signs of the coefficients of a series; there the signs can be read off directly. What we have not seen elsewhere is the change of variables of Section~\ref{s:pos}, which makes this positivity visible for the Euler equations. The book \cite{Lom} treats closely related questions; we know only its table of contents. We searched the web, arXiv, Zenodo and GitHub. MathSciNet was not searched.
+
+\section{The limit equation}\label{s:lim}
+We use the class of equations of \cite{Crit},
+\begin{equation}\label{E} P(\eps^2,z)\hat y=\bigl[F(\eps^2;A_1y,\dots,A_my)\bigr]^\wedge, \end{equation}
+under its hypotheses (H1), (H2) and (R): analyticity in a cone with nonlinear terms of order at most the order $s$ of $P$; $P=(\eps^2+z^2)H(\eps^2,z^2)$ near $0$ with $a=H(0,0)\neq0$ and quadratic coefficient $\nu\ne0$; and exactly one pair of real nonzero zeros $\pm z_1$ of $D=P(0,\cdot)$, both simple. For water $a=\frac13-B$, $\nu=\frac32$, $s=2$. We take $a>0$. The limit is $u_0=\frac{3a}{2\nu}\sech^2(\xi/2)$, and $\hat u_0(k)=\frac{3a}{\nu}\,k/\sinh\pi k$, so that
+\[ \hat u_0(k)=v_0k\,e^{-\pi k}\bigl(1+O(e^{-2\pi k})\bigr)\quad(k\to+\infty),\qquad v_0=\frac{6a}\nu . \]
+Put $\eps=0$ in \eqref{E} and look for $y=\int_0^\infty V(z)e^{izX}dz$, where $X$ is now measured from the complex singularity of the soliton, in the direction $\operatorname{Im}X>0$. This gives
+\begin{equation}\label{V} D(z)V(z)=N_V(z),\qquad V(z)=v_0z+O(z^3), \end{equation}
+where $N_V$ is the transform of $F(0;A_1y,\dots)$; products become convolutions $\int_0^zf(z')g(z-z')dz'$, so $N_V(z)$ depends only on $V$ on $(0,z)$.
+
+\begin{lemma}\label{l:V}
+Equation \eqref{V} has exactly one solution on $(0,z_1)$, among all functions with $V=v_0z+O(z^{m})$ for some $m>2$. It is analytic. The limit $\Lambda:=\lim_{z\to z_1}N_V(z)$ exists, and $V-\Lambda/(D'(z_1)(z-z_1))$ is $O(|\log|z-z_1||)$ at $z_1$.
+\end{lemma}
+\begin{proof}
+Near $z=0$ the linearisation at $v_0z$ maps $z^m$ to $\frac{2\nu v_0}{a}z^{-2}\int_0^z(z-z')z'^mdz'=\frac{12}{(m+1)(m+2)}z^m$. The factor is less than $1$ exactly for $m>2$. So there is a unique solution near $0$ by contraction, and the coefficients of its odd power series are determined, since the factor is $1$ only for $m=2$. For larger $z$ the equation is of Volterra type with $D\neq0$. As $z\to z_1$, the factor $V(z')\sim\mathrm{const}/(z'-z_1)$ in the convolutions is multiplied by terms that are $O(z-z')$, so $N_V$ stays bounded and has a limit.
+\end{proof}
+
+\section{Positivity for water}\label{s:pos}
+\begin{theorem}\label{t:pos}
+For water, $\Lambda(B)>0$ for every $B\in(0,\frac13)$.
+\end{theorem}
+\begin{proof}
+\emph{The equation.} At $\eps=0$ the Bernoulli condition is $\frac12(S^{-1}-1)+y-B(y''(1+a)-y'a')S^{-3/2}=0$ with $a=(z\coth z)y$ and $S=(1+a)^2+y'^2$ (in this proof $a$ is this function, not the number). Put $t=iX$, so that $y=\int V(z)e^{zt}dz$, and $\partial=\partial_t$, with symbol $z$. Let
+\[ P=1+(z\coth z+z)y,\qquad Q=1+(z\coth z-z)y . \]
+Then $S=PQ$, $y_t=\frac12(P-Q)$, and, since $z\coth z-z=e^{-2z}(z\coth z+z)$,
+\[ Q(t)=P(t-2) . \]
+With $\rho=\frac12\ln(PQ)$ and $w=\frac12\ln(P/Q)$ the Bernoulli condition becomes
+\begin{equation}\label{uw} \sinh\rho-Bw_t-y\,e^\rho=0 . \end{equation}
+
+\emph{The change of variables.} Define $s$ and $r$ by
+\begin{equation}\label{s} P=\Bigl(\frac{1+s}{1-s}\Bigr)^2,\qquad r(t)=s(t-2),\quad\text{so that}\quad Q=\Bigl(\frac{1+r}{1-r}\Bigr)^2 . \end{equation}
+Multiplying \eqref{uw} by $\frac12(1-s^2)(1-r^2)$ gives the identity
+\begin{equation}\label{star}
+(s+r)-B(s-r)_t-\frac y2=\frac y2\bigl[(1+s)^2(1+r)^2-1\bigr]-sr(s+r)-B(s_tr^2-r_ts^2).
+\end{equation}
+
+\emph{Transforms.} Let $\hat s(z)$ be the transform of $s$ on $z>0$, and $e(z)=e^{-2z}$, $\alpha(z)=(1-e^{-2z})/z$. Then $\hat r=e\hat s$. As $P-1=4\sum_{n\ge1}ns^n$ and $y_t=\frac12(P-Q)$,
+\begin{equation}\label{y} \hat y=2\alpha\sum_{n\ge1}n\,(s^n)^\wedge . \end{equation}
+We move the terms with $n\geq2$ in \eqref{y} to the right side of \eqref{star}. The left side becomes
+\[ \Bigl[(1+e)-Bz(1-e)-\frac{1-e}z\Bigr]\hat s=\alpha(z)D(z)\,\hat s , \]
+and $\alpha D>0$ on $(0,z_1)$. The right side, called $M(z)$, is a sum of iterated convolutions of $\hat s$ with at least two factors.
+
+\emph{Signs.} In $M$ all quadratic terms and all terms of order at least four have nonnegative kernels, because $\hat y$ has positive coefficients in \eqref{y}. Negative contributions occur only at third order. We write kernels as symmetric functions of $\zeta_1,\zeta_2,\zeta_3>0$ with sum $z\le z_1$, and $e_i=e(\zeta_i)$, $\alpha_i=\alpha(\zeta_i)$. The negative ones are
+\[ -\tfrac13\Bigl[\sum_ie_i+\sum_{i<j}e_ie_j\Bigr]\ \text{ from }-sr(s+r),\qquad -\tfrac B3\sum_i\zeta_ie_je_k\ \text{ from }-Bs_tr^2, \]
+where $\{i,j,k\}=\{1,2,3\}$. The term $+Br_ts^2$ is positive. Among the positive third-order terms is the product of the linear part of $\frac y2$, with symbol $\alpha$, and $s^2+r^2+4sr$. Its kernel is $\frac13\sum_i\alpha_i[1+e_je_k+2(e_j+e_k)]$. Since $e^{2\zeta}-1\ge2\zeta$ we have $\alpha_i\ge2e_i$, and this kernel is at least
+\[ \tfrac13\Bigl[2\sum_ie_i+8\sum_{i<j}e_ie_j\Bigr] . \]
+Finally $D(z)\ge0$ for $z\le z_1$ gives $Bz^2\le z\coth z-1\le z$, hence $B\zeta_i\le Bz\le1$. So the negative kernels add up to at most $\frac13[\sum e_i+2\sum e_ie_j]$ in absolute value, which is less than the positive one.
+
+\emph{Conclusion.} If $\hat s>0$ on $(0,z)$, $z\le z_1$, then $M(z)>0$. By \eqref{y} and $V\sim4(\frac13-B)z$ we have $\hat s\sim(\frac13-B)z>0$ near $0$. If $z_*<z_1$ were the first zero of $\hat s$, then $0=\alpha D\hat s=M(z_*)>0$, a contradiction. So $\hat s>0$ on $(0,z_1)$ and $M(z_1)>0$. Near $z_1$ the poles of $V$ and $2\alpha\hat s$ agree by \eqref{y}, the difference being at most logarithmic. Comparing their coefficients gives $\Lambda=2M(z_1)>0$.
+\end{proof}
+The substitution \eqref{s} was suggested by the limit $B\to0$ near $z=z_1$, where $r$ is negligible and \eqref{uw} without its last term is solved by $\tanh(\rho/2)=\mathrm{const}\cdot e^{t/B}$, as for Crapper's capillary waves.
+
+\section{The exponentially small obstruction}\label{s:asy}
+We return to the class \eqref{E}. Let $z_0(\eps)$ be the zero of $P(\eps^2,\cdot)$ near $z_1$, $k_0=z_0/\eps$, and let $\chi$ be the even sum of two Gaussians centred at $\pm k_0$ of \cite{Crit} with $\chi(\pm k_0)=1$. For $y=\eps^2u(\eps X)$ put $N_u=\eps^{-4}[F]^\wedge$. By \cite[Lemmas 9, 10]{Crit} the equation without pole
+\begin{equation}\label{mod} \hat u=\eps^2\,\frac{N_u-N_u(k_0)\chi}{P(\eps^2,\eps k)} \end{equation}
+has exactly one even solution $\hat u_*$ near $\hat u_0$ in the strip $\sS=\{|\operatorname{Im}k|<\frac12\}$, and an even true solitary wave near $u_0$ exists if and only if $\lambda(\eps):=N_{u_*}(k_0)$ vanishes. By Proposition~\ref{p:sym} below, every true solitary wave near $u_0$ is even after a translation.
+
+\begin{theorem}\label{t:asy}
+Assume \textup{(H1), (H2), (R)} and $a>0$. As $\eps\to0$,
+\[ \lambda(\eps)=\eps^{-3}e^{-\pi z_0/\eps}\bigl(\Lambda+o(1)\bigr). \]
+In particular, if $\Lambda\neq0$, there is no true solitary wave near $u_0$ for small $\eps$, symmetric or not, and
+\[ U_+-U_-=-\frac{4\pi i}{D'(z_1)}\eps^{-2}e^{-\pi z_0/\eps}(\Lambda+o(1)). \]
+\end{theorem}
+The second formula follows from the first by \cite[Prop.~11]{Crit}. Theorems~\ref{t:water} and \ref{t:diff} follow from Theorems~\ref{t:pos} and \ref{t:asy} and Proposition~\ref{p:sym}. If the series were Borel summable in the direction $0$, then $U_+=U_-$ by \cite[Thm.~6]{Crit}; a convergent series is summable.
+
+The rest of this section is the proof of the first formula; it uses even functions only. We write $x=|\operatorname{Re}k|$, $z=\eps k$, and $\beta_+=\max(\beta,0)$. The constants $C$ do not depend on $\eps$ and $K$.
+
+\subsection{Scaling}\label{s:scal} Put $g(z)=\eps e^{\pi k}\hat u(k)$ for $\operatorname{Re}k>0$. In a product of $n$ factors $\eps^2\hat u=\eps\,g\,e^{-\pi k}$ the $n-1$ integrations in $k$ give $\eps^{-(n-1)}$. So, up to the contributions where some of the $k_i$ have negative real part,
+\begin{equation}\label{scal} N_u(k)=\eps^{-3}e^{-\pi k}\,N_g(z), \end{equation}
+with $N_g$ as in \eqref{V}, and \eqref{E} becomes $Dg=N_g$ in the limit.
+
+\subsection{Weights} Fix $0<\kappa<\frac12$ and $\gamma=\kappa/4$. For $K>0$ let
+\[ \omega_K(k)=e^{-\pi x+\kappa(x-K)_+}\bigl(1+\gamma(x-K)_+\bigr)^{-2}. \]
+Note $(1+\gamma j)^2\le e^{\kappa j/2}$ for $j\ge0$. Let $k=k'+k''$, all with positive real part, and $j=(x-K)_+$.
+\begin{itemize}
+\item[(w1)] If $x',x''\le K$, then $\omega_K(k')\omega_K(k'')\le e^{-\kappa j/2}\omega_K(k)$.
+\item[(w2)] If $x''\le K<x'$, then $\omega_K(k')\omega_K(k'')\le e^{-\kappa x''/2}\omega_K(k)$.
+\item[(w3)] The integral of $\omega_K(k')\omega_K(k'')$ over $x',x''>K$ is at most $\frac C\gamma e^{-\kappa K}(1+\gamma K)^2\omega_K(k)$.
+\item[(w4)] If $k'=k+v$, $k''=-v$, $v>0$, then $\omega_K(k')\omega_K(k'')\le e^{-(2\pi-\kappa)v}\omega_K(k)$.
+\end{itemize}
+For complex $k\in\sS$ we integrate over real $k'$; this changes the estimates by constant factors.
+
+\begin{lemma}\label{l:H}
+Let $|f|\le C_0(1+\min(x,K))\omega_K$, $M\ge1$ and $M\eps\le\kappa/8$. Then
+\[ \eps^{2n}|f^{*n}|\le\eps^2C_0(1+\min(x,K))\,e^{M\eps\min(x,2K)}\,\omega_K\,\Bigl(\frac C{M^2}+C\eps^2\Bigr)^{n-1}, \]
+with $C$ depending on $C_0$ and $\kappa$.
+\end{lemma}
+\begin{proof}
+Induction. In $f^{*n}*f$ the first factor carries the exponential with $M$ and the second does not. So a factor $e^{-M\eps x''}$ is left over, where $x''$ belongs to the second factor, and $\int(1+x'')e^{-M\eps x''}dx''\le C(M\eps)^{-2}$. For $x>K$ the gains in (w1)--(w3) absorb $e^{M\eps(x-K)}\le e^{\kappa j/8}$, and (w4) gives a bounded contribution.
+\end{proof}
+For $K\le k_0$ and $x\leq 2K$ the factor $e^{M\eps x}$ is bounded. Taking $M$ large, we see that the power series $F$ converges in the norms below. The factors $(1+|z|)^s$ that come from the $A_i$ are absorbed in the same way.
+
+\subsection{Small \texorpdfstring{$z$}{z}}
+Choose $c_0$ with $D\ge\frac a2z^2$ on $[0,c_0]$, and similarly $|P|\ge\frac a2|\eps^2+z^2|$ for $|z|\leq c_0$ in the strip.
+\begin{lemma}\label{l:A}
+Let $0<c_1\le\min(1,c_0/2)$ be small enough and $K_1=c_1/\eps$. For small $\eps$ the solution $\hat u_*$ of \eqref{mod} satisfies
+\[ |\hat u_*-\hat u_0|\le C\eps^2\bigl(1+\min(x,K_1)\bigr)^3\,\omega_{K_1}(k)\,(1+|z|)^{-s}\qquad(k\in\sS). \]
+\end{lemma}
+\begin{proof}
+Let $p=\eps^2(1+\min(x,K_1))^3$. We solve for $v=\hat u-\hat u_0$ by contraction in the norm $\sup|v|(1+|z|)^s/(p\,\omega_{K_1})$ on even functions.
+
+\emph{It is the same solution.} For all $x$ we have $\omega_{K_1}\le e^{-(\pi-\kappa)x}$, so in the norm of the definition of a true wave, with small $b$, $v$ has size at most $C\sup\eps^2(1+x)^7e^{-(\pi-\kappa-b)x}=O(\eps^2)$. The uniqueness in \cite[Lemma 9]{Crit} applies.
+
+\emph{Residual of $\hat u_0$.} For $|z|\le c_0$ the relative error in \eqref{mod} is $O(\eps^2+|z|^2)$, since odd multipliers occur in pairs. This gives at most $Cp$ for $x\le K_1$, and for $x=K_1+j$ at most $Cp\,(1+j/K_1)^3e^{-\kappa j/2}$. For $|z|\ge c_0$ the function $\hat u_0$ itself contains the factor $e^{-\kappa c_1/(2\eps)}$ compared with the weight.
+
+\emph{Linear part.} The main part is $K_0v=\frac{2\nu}a\,\hat u_0*v/(1+k^2)$. For large $x\le K_1$ its leading term on $k^3$ is $12k^{-2}\int_0^k(k-k')k'^3dk'=\frac{12}{20}k^3$. For $x=K_1+j$ the part with $x'\le K_1$ is at most
+\[ \tfrac35\,\frac{1+5j/K_1}{(1+j/K_1)^2}\,e^{-\kappa j}(1+\gamma j)^2\le\tfrac35e^{-(\kappa/2-5/K_1)j}\le\tfrac35\qquad(K_1\ge10/\kappa) \]
+times the norm, and the part with $x'>K_1$ is $O((\kappa K_1)^{-2})$. The remaining terms are smaller by $1/x$. Hence there is $R$, independent of $\eps$, such that $K_0$ has norm at most $\frac7{10}$ as a map into the functions on $x>R$.
+
+We claim that $I-K_0$ is invertible with a uniform bound. Otherwise there are $\eps_n\to0$ and even $v_n$ of norm $1$ with $v_n-K_0v_n\to0$ in norm. By the choice of $R$, $\eps_n^{-2}v_n$ does not tend to $0$ uniformly on $x\le R$. By Montel's theorem and the smoothing of $K_0$, a subsequence of $\eps_n^{-2}v_n$ converges to an even $v\ne0$ with $v=K_0v$ and $|v|\le C(1+x)^3e^{-\pi x}$. Its inverse transform is even, decays, and solves $\phi''=\phi-\frac{2\nu}au_0\phi$, so it is a multiple of the odd function $u_0'$ and vanishes, a contradiction. ($I-K_0$ is a Fredholm operator of index $0$, because $K_0$ is the sum of an operator of norm $<1$ and a compact one.)
+
+\emph{The rest.} Quadratic terms in $v$ are at most $C\eps^4k^7/k^2\le Cc_1^2\eps^2k^3$ for $x\le K_1$, and by (w1), (w2) at most $C(c_1^2+\eps^2)p$ for $x>K_1$. The corrections of $A_i(z)-A_i(0)$ and $H-a$ are $O(c_1^2+\eps)$ for $x\le K_1$, and for $x>K_1$ they are controlled by the factor $e^{-\kappa j/2}$ and by $|P|\ge\frac a2|z|^2$. For $|z|\ge c_0$ the division by $P$, with the pole at $k_0$ removed, costs a factor $C\eps$ as in \cite[Lemma 9]{Crit}. For small $c_1$ and then small $\eps$ we have a contraction.
+\end{proof}
+
+\subsection{Up to the resonance}
+Let
+\[ G(k)=\bigl(1+\min(x,\tfrac1\eps)\bigr)\Bigl(1+\frac1{\eps(1+|x-k_0|)}\Bigr),\qquad Q_\eps(K)=\sup_{k\in\sS,\ x\ge K_1}\frac{|\hat u_*|(1+|z|)^s}{G\,\omega_K} . \]
+\begin{lemma}\label{l:B}
+There are $C_1$ and $\eps_1>0$ with $Q_\eps(K)\le C_1$ for $0<\eps<\eps_1$ and $K_1\le K\le k_0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:A}, $Q_\eps(K)$ is finite and $Q_\eps(K_1)\le C$. It is continuous and nondecreasing in $K$. If the lemma fails for a given $C_1>C$, there are $\eps_n\to0$ and $K_n$ with $Q_{\eps_n}(K_n)=C_1$, and we may assume $\eps_nK_n\to z_\infty\in[c_1,z_1]$. We omit the index $n$.
+
+\emph{(i) $g\to V$ to the left of $z_\infty$.} Let $k_*\in\sS$, $\operatorname{Re}k_*\le K$, and consider $d=g-V$ on the segment from $0$ to $\eps k_*$, where $V$ is continued analytically. The convolutions split into Volterra integrals along the segment and tails, which by (w4) are $O(\eps)$ for $z$ bounded away from $0$.
+
+Start: by Lemmas~\ref{l:V} and \ref{l:A}, $|d|\le C|z|^3$ for $\eta_\eps:=\eps\log^2(1/\eps)\le|z|\le c$, $c\le c_1$. Let $E=\limsup\sup_{\eta_\eps\le|z|\le c}|d|/|z|^{5/2}<\infty$. Fix $\eta\in(0,c)$. The part $|z|\le\eta$ contributes at most $C\eta^{1/2}$. For $|z|\ge\eta$ we subtract the equations for $g$ and $V$. The linearisation at $V$ acts on $|z|^{5/2}$ with the factor $12/(\frac72\cdot\frac92)+O(c^2)<0.77+Cc^2$, the quadratic term is at most $Cc^2|z|^{5/2}E$, and the errors, including those from $|z'|\le\eta_\eps$, tend to $0$. So $E\le\max(C\eta^{1/2},(0.77+Cc^2)E)$. We fix $c$ small and let $\eta\to0$ to get $E=0$.
+
+Continuation: suppose $d\to0$ uniformly on the part $|z|\le c'$ of the segment, and let $\delta>0$. For $|z|\le\min(2c',z_\infty-\delta)$, in every term with two factors $d$ one of them has its argument in $[0,\frac z2]$ and tends to $0$, while the other is bounded in terms of $C_1$ and $\delta$. So $|d(z)|\le o(1)+C_{\delta}\int_0^{|z|}|d|$, and Gronwall's lemma gives $d\to0$. After finitely many steps $d\to0$ uniformly for $|z|\le z_\infty-\delta$.
+
+\emph{(ii) Convergence of $N$ up to $z_\infty$.} We claim $\eps^3e^{\pi k}N_{u_*}(k)-N_V(z)\to0$ uniformly for $x\le K$, $z$ bounded away from $0$. By (i) only arguments $z'$ in $[z_\infty-\delta,z_\infty]$ remain to be considered. If $z_\infty<z_1$ the integrands are bounded and the contribution is $O(\delta)$. If $z_\infty=z_1$, the factor with argument $z'$ is at most $CC_1/(|z'-z_1|+\eps)$ and is multiplied by a factor that is at most $C|z-z'|\le2C(|z'-z_1|+\eps)$. The contribution is again $O(C_1\delta)$. Let $\delta\to0$.
+
+\emph{(iii) All $x\ge K_1$.} Let $x=K+j$, $j>0$. The part of $N_{u_*}$ in which all arguments are at most $K$ is, for $j\le J$, at most $\eps^{-3}\omega_K(\sup|N_V|+o(1))$ by (ii), and for $j>J$ at most $\eps^{-3}\omega_KC(C_1)e^{-\kappa j/2}\le\eps^{-3}\omega_K$, if $J=J(C_1)$ is large. The part with an argument larger than $K$ is $O_{C_1}(\eps^{-2})\omega_K$ by (w2), (w3). So for small $\eps$
+\[ |N_{u_*}|\le\eps^{-3}\omega_K\,(\sup_{(0,z_1)}|N_V|+2)\qquad(x\ge K_1). \]
+As $\chi$ is Gaussian and $\log\omega_K$ is Lipschitz, the term $\lambda\chi$ has a bound of the same form.
+
+\emph{(iv) Division.} We have $|P|\ge\frac a2c_1^2$ for $c_1\le|z|\le c_0$, and for $|z|\ge c_0$ outside the discs of radius $\frac14$ about $\pm k_0$ we have $|P|\ge c\min(1,|z-z_0|+\eps)(1+|z|)^s$. Inside the discs we use the maximum principle for the quotient in \eqref{mod}. Therefore $|\hat u_*|\le C_VG\,\omega_K(1+|z|)^{-s}$ for $x\ge K_1$, where $C_V$ depends on $V$, $P$, $c_1$ and $\kappa$ \emph{but not on $C_1$}. If we choose $C_1>C_V$ at the beginning, this contradicts $Q_\eps(K)=C_1$.
+
+In products of more than two factors, a factor with $|z'-z_0|\le z_0/2$ occurs at most once if $x\le\frac32k_0$, and it is convolved last after Lemma~\ref{l:H} has been applied to the others; for larger $x$ the factor $e^{-\kappa K}$ of (w3) is available.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{t:asy}]
+By Lemma~\ref{l:B} with $K=k_0$ the arguments (i) and (ii) apply with $z_\infty=z_1$. At $k=k_0$, (ii) says $\eps^3e^{\pi k_0}\lambda(\eps)\to N_V(z_1)=\Lambda$.
+\end{proof}
+
+\section{Symmetry}\label{s:sym}
+\begin{proposition}\label{p:sym}
+Assume \textup{(H1), (H2), (R)}. If $\varrho$ and $\eps$ are small, every true solitary wave near $u_0$ is even after a translation, and then equals $u_*$.
+\end{proposition}
+\begin{proof}
+Let $Z$ be the space of functions analytic in $\sS$, without parity, with the norm of the definition of a true wave. We use the same letter for a function of $\xi$ and for its transform: elements of $Z$ are transforms, while differential operators and integrals $d\xi$ refer to the functions of $\xi$. The kernel of $I-K_0$ in $Z$ is spanned by the transform of $u_0'$. With $L=1-\partial_\xi^2-\frac{2\nu}au_0$ the equation $(I-K_0)v=f$ means $Lv=(1-\partial_\xi^2)f$. Since $L$ is symmetric and the index is $0$, it is solvable exactly if $\int(1-\partial_\xi^2)f\,u_0'\,d\xi=0$. This fails for $f=u_0'$, for which the integral is $\int(u_0'^2+u_0''^2)>0$. With $\ell(v)=\int v\,u_0'\,d\xi$ it follows that the map
+\[ (v,\mu)\mapsto\bigl((I-K_0)v-\mu u_0',\ \ell(v)\bigr) \]
+is invertible from $Z\times\mathbb C$ to itself. The inverse is bounded uniformly in small $\eps$: the weight $(1+|\eps k|)^2$ in the norm is treated as in \cite{Crit}, since $K_0$ gains the factor $1/(1+k^2)$ and $\widehat{u_0'}$ decays exponentially.
+
+Let $\chi_\pm$ be the linear combinations of the two Gaussians centred at $\pm k_0$ with $\chi_\pm(\pm k_0)=1$, $\chi_\pm(\mp k_0)=0$. Then $\chi_++\chi_-=\chi$. Consider
+\begin{equation}\label{mod2} \hat u=\eps^2\,\frac{N_u-N_u(k_0)\chi_+-N_u(-k_0)\chi_-}{P(\eps^2,\eps k)}+\mu\,\widehat{u_0'},\qquad \ell(u-u_0)=0 . \end{equation}
+The estimates in the proof of \cite[Lemma~9]{Crit} do not use parity: the poles at $k_0$ and $-k_0$ are removed separately, the convolutions in $\sS$ are taken over real $k'$, and the right side differs from its limit by $O(\eps)$. So for small $\eps$ \eqref{mod2} has exactly one solution $(u,\mu)$ near $(u_0,0)$. The even function $u_*$ solves \eqref{mod2} with $\mu=0$, because $N_{u_*}$ is even and $\ell$ vanishes on even functions. Hence $(u_*,0)$ is this solution.
+
+Now let $u$ be a true solitary wave near $u_0$. The function $\tau\mapsto\ell(u(\cdot+\tau)-u_0)$ is close to $\tau\mapsto\ell(u_0(\cdot+\tau)-u_0)$ in $C^1$, and the latter has derivative $\int u_0'^2>0$ at $0$. So after a small translation $\ell(u-u_0)=0$. A small translation multiplies $\hat u$ by $e^{ik\tau}$, which changes $\hat u-\hat u_0$ little in the norm of $Z$. As $P\hat u=\eps^2N_u$ holds in $\sS$, we have $N_u(\pm k_0)=0$. So $u$ solves \eqref{mod2} with $\mu=0$, and $u=u_*$.
+\end{proof}
+
+\section{Other equations}\label{s:other}
+Theorem~\ref{t:asy} reduces non-existence for small $\eps$ to $\Lambda\ne0$. If $F=y^2$, equation \eqref{V} is $DV=V*V$, and $\Lambda>0$ is immediate, since $D>0$ on $(0,z_1)$.
+\begin{corollary}
+Let $0<B<\frac13$. Whitham's equation $\varphi_t+(\mathcal M\varphi+\varphi^2)_x=0$ with symbol
+\[ \sqrt{(1+Bz^2)\tanh z/z} \] has no true solitary wave near the soliton for small $\eps$. The same holds for the fifth-order KdV equation, $D=z^2-z^4$, $F=y^2$.
+\end{corollary}
+The second statement is known \cite{AM}. The example $D=z^2-z^4$, $F(0;y)=y^2-\frac{10}3y^3$ of \cite[Prop.~4]{Crit}, which has an exact solitary wave for every $\eps$, has $V=6z$ and $\Lambda=0$. So a condition on the nonlinear terms is necessary.
+
+\section{Numerical checks}
+These are not part of the proof. The programs are published together with this paper. We solved the limit equation for water on a grid in two ways, in the variable $V$ and in the variable $\hat s$. The table shows extrapolated values of $\Lambda(B)$, which should be read as rounded.
+\begin{center}\begin{tabular}{llllll}
+$B$&0.3&0.2&0.1&0.05&0.03\\\hline\rule{0pt}{12pt}
+$z_1$&1.322&3.629&8.873&18.94&32.30\\
+$\Lambda$&0.227&$6.09\cdot10^3$&$1.21\cdot10^{12}$&$4.5\cdot10^{27}$&$1.6\cdot10^{48}$
+\end{tabular}\end{center}
+In all cases $\hat s$ was positive on the grid. A second program, written independently by the checking session, agrees within $1\%$.
+
+For the fifth-order KdV equation the power series of $V$ gives $\Lambda\approx59.9$. The values of $\lambda(\eps)$ computed in \cite{Crit} by solving \eqref{mod} give $\eps^3e^{\pi z_0/\eps}\lambda=57.0$, $58.8$, $59.4$, $59.6$ for $\eps=0.25$, $0.2$, $0.15$, $0.125$, in agreement with Theorem~\ref{t:asy}.
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked a Japanese version of the proof. It confirmed Section~\ref{s:pos} by hand and with its own programs, and found four gaps in the first version of Section~\ref{s:asy}. After these had been repaired it checked that section again and found no error that affects the result. It also checked the results quoted from \cite{Crit}, which are not refereed. It then checked this English text, including Section~\ref{s:sym}, and found no error that affects the result; three small points of presentation were changed afterwards. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist in water waves, has not checked every step of the proofs, and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{AM} C. J. Amick and J. B. McLeod, A singular perturbation problem in water waves, \emph{Stability Appl. Anal. Contin. Media} \textbf{1} (1991), 127--148. [Not seen.]
+\bibitem{CA} D. C. Calvo and T. R. Akylas, On the formation of bound states by interacting nonlocal solitary waves, \emph{Physica D} (1997). [Abstract only.]
+\bibitem{CDD} D. Clamond, D. Dutykh and A. Dur\'an, A plethora of generalised solitary gravity--capillary water waves, arXiv:1411.5519. [Read through an automatic summary.]
+\bibitem{CVL} A. R. Champneys, J.-M. Vanden-Broeck and G. J. Lord, Do true elevation gravity--capillary solitary waves exist? A numerical investigation, \emph{J. Fluid Mech.} \textbf{454} (2002), 403--417. [Abstract only.]
+\bibitem{Fav} T. E. Faver, Phase-shifted nanopteron solutions to a singularly perturbed Korteweg--de Vries equation, arXiv:2608.19097. [Introduction read.]
+\bibitem{IP} G. Iooss and M.-C. P\'erou\`eme, Perturbed homoclinic solutions in reversible 1:1 resonance vector fields, \emph{J. Differential Equations} \textbf{102} (1993), 62--88. [Not seen; cited after \cite{JBL}.]
+\bibitem{JBL} T. J\'ez\'equel, P. Bernard and E. Lombardi, Homoclinic orbits with many loops near a $0^2i\omega$ resonant fixed point of Hamiltonian systems, arXiv:1401.1509. [Introduction read.]
+\bibitem{JTW} M. A. Johnson, T. Truong and M. H. Wheeler, Solitary waves in a Whitham equation with small surface tension, arXiv:2103.02675. [Read through an automatic summary.]
+\bibitem{JW} M. A. Johnson and J. D. Wright, Generalized solitary waves in the gravity--capillary Whitham equation, arXiv:1807.11469. [Read through an automatic summary.]
+\bibitem{Crit} KAWABE Reona, When is a small solitary wave the Borel sum of its divergent long-wave series?, December 2026, in: Long-wave series of solitary water waves, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{KdV5} R. Barrio, V. Gelfreich, J. T. L\'azaro and J. R. Pacha, Singularly embedded solitons and Stokes phenomenon in the fifth order KdV equation, arXiv:2611.18102. [Read in part.]
+\bibitem{Lom97} E. Lombardi, Orbits homoclinic to exponentially small periodic orbits for a class of reversible systems. Application to water waves, \emph{Arch. Rational Mech. Anal.} \textbf{137} (1997), 227--304. [Not seen.]
+\bibitem{Lom} E. Lombardi, \emph{Oscillatory Integrals and Phenomena Beyond all Algebraic Orders}, Lecture Notes in Math. 1741, Springer, 2000. [Table of contents only.]
+\bibitem{Sun91} S. M. Sun, Existence of a generalized solitary wave solution for water with positive Bond number less than $1/3$, \emph{J. Math. Anal. Appl.} \textbf{156} (1991), 471--504. [Not seen.]
+\bibitem{Sun99} S. M. Sun, Non-existence of truly solitary waves in water with small surface tension, \emph{Proc. R. Soc. Lond. A} \textbf{455} (1999), 2191--2228. [Summary only.]
+\bibitem{SunOWR} S. M. Sun, extended abstract in: Oberwolfach Report 32/2019, Mathematisches Forschungsinstitut Oberwolfach, 2019. [Read in part.]
+\bibitem{TP} A. Tovbis and D. Pelinovsky, Exact conditions for existence of homoclinic orbits in the fifth-order KdV model, \emph{Nonlinearity} \textbf{19} (2006), 2277--2312. [Read through an automatic summary of the full text.]
+\end{thebibliography}
+\end{document}

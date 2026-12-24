@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Seven preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
+Eight preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -46,8 +46,15 @@ A common frame for the results on solitary waves above. For a class of equations
 
 When a short wave travels with a solitary wave, the solitary wave usually carries exponentially small ripples. Alfimov, Medvedeva and Pelinovsky conjectured in 2013 that for certain equations the ripples vanish at infinitely many parameter values, and Baldomá, Guardia and Pelinovsky proved this in 2024 for one equation. The paper proves it for quadratic–cubic and cubic–quintic nonlinearities and general even dispersion relations with one resonance; an example is a model for light pulses with fourth-order dispersion. For that model it also shows that the other waves lose mass at a rate given by the square of the ripple amplitude, for times up to e^(c/ε), c < π/8, if the quintic coefficient is at most 1/10. The lifetime of these waves is not determined, and no number is given for how small ε must be. The paper is not about the full water-wave equations. Some related literature could not be read; the paper says which.
 
+## 8. Small solitary waves of KdV type do not exist on water with weak surface tension
+
+[PDF](weak-tension/weak.pdf) · [TeX](weak-tension/weak.tex) · [programs](weak-tension/code)
+
+Answers, for the Euler equations, the question left open in paper 6. For every Bond number B between 0 and 1/3 there is no solitary wave without ripples near the KdV wave, if the height is below a bound that depends on B. The proof is on paper, without computer assistance, and symmetry of the wave is not assumed. **No number is given for the bound**, and waves with several humps are not covered. The paper also gives the leading term of the exponentially small difference of the two lateral Borel sums. For B close to 1/3 non-existence was proved by S. M. Sun (1999); the text of that paper could not be obtained, and its range is taken from later statements, including one by Sun.
+
 ## Versions
 
+- 1.9: paper 8 added. Papers 1 to 7 are unchanged; the last sentences of paper 6 on water with weak surface tension are superseded by paper 8.
 - 1.8: paper 7 added. Papers 1 to 6 are unchanged.
 - 1.7: paper 6 added. Papers 1 to 5 are unchanged.
 - 1.6: paper 5 added. Papers 1, 2, 3 and 4 are unchanged.
@@ -106,6 +113,10 @@ Paper 7, in `embedded/code` (about a minute and a half; only the two inequalitie
     sh run_all.sh
 
 The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
+
+Paper 8, in `weak-tension/code` (checks only; the proofs do not depend on them; a few minutes):
+
+    sh run_all.sh
 
 ## Licenses
 
