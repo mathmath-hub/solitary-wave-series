@@ -17,7 +17,7 @@
 \title[A leaking solitary wave]{A leaking solitary wave is slowed down\\ by the next wave without ripples}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Version 2, December 24, 2026; remarks on earlier work corrected. Not yet checked by a human expert.}
+\date{Version 3, December 24, 2026. The proofs of Theorems~\ref{t:main} and~\ref{t:sides} in version 2 had a gap, which is closed here; the statements are unchanged. Not yet checked by a human expert.}
 \begin{abstract}
 We consider standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$. Such a pulse is in resonance with a short linear wave and usually loses mass by exponentially weak radiation. For infinitely many values of the frequency the radiation vanishes. We follow a leaking pulse for a time of the order $A_0^{-2}$, where $A_0$ is the exponentially small amplitude of the radiation; this is longer, by the factor $\eps^{-2}$, than the time in which the frequency changes by an amount comparable with the distance between two radiationless pulses. We prove that the frequency obeys the expected law of mass balance up to an exponentially small error. As a consequence, if the initial pulse is not itself almost radiationless, it does not fade away in this time: its frequency comes within $o(\eps)$ of the next lower radiationless frequency and does not pass it by more than an exponentially small amount. We also show that the radiationless frequencies are simple zeros of the radiation amplitude, and that in this time a pulse above such a frequency approaches it like $1/t$ without passing it, whereas a pulse slightly below leaves it and moves to the next one. The initial values are exponentially close to localised pulses in $L^2$, but they are prepared: they contain the radiation that was emitted shortly before. The scenario itself, including this one-sided stability, is known from formal and numerical work on related equations; new, as far as we know, is a proof.
 \end{abstract}
@@ -158,32 +158,52 @@ The linear problem is the resolvent equation at the frequency $\zeta=0+i0$, with
 For \eqref{G} multiply \eqref{star} by the conjugate of $u_\omega+\rho_\omega$, integrate over $|x|<X$ and take imaginary parts. The nonlinear terms are real, the term with $a|a|^2$ contributes $O(XA_0^4)$ to an expression of order $A_0^2/\eps$, and $\im\int(L\rho)\bar\rho$ is half of the flux \eqref{Gam} up to sign. So $G\,(w_\omega,u_\omega)=\frac12GM'=\frac12\Gamma$ up to a relative error $O(\eps)$. The leading term of $a$ is found from \cite[Theorem 3]{E}: the one-sided wave there has the amplitude $|A|=2\pi\eps|\lambda|(1+O(\eps))$, and the symmetric outgoing wave has half of it on each side.
 \end{proof}
 
+\subsection{Averages}\label{s:av}
+Let $\omega(t),\theta(t)$ be $C^1$ functions with
+\begin{equation}\label{odes}\dot\omega=-G(\omega)+m,\qquad\dot\theta=\omega+\gamma(\omega)+m' .\end{equation}
+The functions $m,m'$ will depend linearly on $e$ at first order, and we have no useful bound for their derivatives. Therefore the emitted wave is built from averages of $\omega$, $\theta$. We need two averages. The phase of the wave must follow $\theta$ closely, which allows only a short average. The rays, along which it travels for a time up to $T$, must be smooth, which requires a long one. (In version 2 only the short average was used; then the term with $\partial_s^2J$ below, which was overlooked, cannot be controlled.)
+
+For $t<0$ we extend $\omega$, $\theta$ by the solution of \eqref{odes} with $m=m'=0$. For a width $\tau'>0$ let $\mu\ge0$ be smooth, $\operatorname{supp}\mu\subset(0,\tau')$, $\int\mu=1$, $|\mu^{(j)}|\le C\tau'^{-1-j}$, and
+\begin{equation}\label{avdef} \mathcal A_{\tau'}\theta(s)=\int\mu(r)\bigl[\theta(s-r)+r\,\omega(s-r)\bigr]dr,\qquad \mathcal A_{\tau'}\omega(s)=\int\mu(r)\,\omega(s-r)\,dr . \end{equation}
+With a fixed large $N$ put
+\begin{gather*} \tau=\eps^{-N},\quad\hat\omega=\mathcal A_\tau\omega,\quad\hat\theta=\mathcal A_\tau\theta;\qquad \tau_c=\eps^{-N}A_0^{-1},\quad\theta_c=\mathcal A_{\tau_c}\theta,\quad\omega_c=\dot\theta_c;\\ r=\hat\theta-\theta_c . \end{gather*}
+From \eqref{odes}
+\begin{equation}\label{qq} \frac d{ds}\mathcal A_{\tau'}\theta(s)=\int\mu(r)\bigl[\omega+\gamma+m'+r(-G+m)\bigr](s-r)\,dr . \end{equation}
+Since $\omega(s-r)-rG(\omega(s-r))=\omega(s)-\int_{s-r}^sm\,ds'+O(r^2\eps^{-C}A_0^4)$, up to terms with $\int|m|$ and a further factor $r\eps^{-C}A_0^2$, we obtain the following estimates. In all of them the norms are those of $L^2(0,T)$, and $\|m\|$, $\|m'\|$ stand for the parts of $m$, $m'$ that depend on $e$. The other terms come from $G$ and $\gamma$; each derivative of a function of $\omega$ along $\dot\omega=-G$ gives a factor $\eps^{-C}A_0^2$.
+\begin{equation}\label{av} \begin{aligned}
+&|\omega-\hat\omega|+|\theta-\hat\theta|\le A_0^2\eps^{-C}+\eps^{-C}\int_{t-\tau}^t(|m|+|m'|)\,ds,\qquad \|\ddot{\hat\omega}\|\le C\tau^{-1}\|m\|+\dots+A_0^4\eps^{-C}T^{1/2},\\
+&\|\dot r\|\le C\tau_c\|m\|+C\|m'\|+A_0^2\eps^{-C}T^{1/2},\qquad \sup|\dot r|\le C\tau_c^{1/2}\|m\|+C\tau^{-1/2}\|m'\|+A_0^2\eps^{-C},\\
+&\|\ddot r\|\le C\|m\|+C\tau^{-1}\|m'\|+\dots+A_0^4\eps^{-C}T^{1/2},\\
+&\|\partial_s^{j}\omega_c\|\le C\tau_c^{1-j}\|m\|+C\tau_c^{-j}\|m'\|+\dots+A_0^{2j}\eps^{-C}T^{1/2}\qquad(j=1,2,3).
+\end{aligned}\end{equation}
+The dots stand for $\|m\|+\|m'\|$ with a factor $\eps^{-C}A_0$ relative to the terms displayed. The derivatives have been put on $\mu$, $r\mu$. In $\ddot r$ the averages of $\dot\omega$ at the two scales appear; their parts with $G$ differ only by $O(A_0^4\eps^{-C})$.
+
 \subsection{Far from the pulse}
-Let $\hat\omega(s),\hat\theta(s)$ be smooth functions, defined for $s\le T$, which will be local averages of $\omega,\theta$. Let $s=s(t,x)$ be the time at which the wave found at $(t,x)$ was emitted:
-\[ |x|=|L'(k(\hat\omega(s)))|\,(t-s). \]
-Since $|\partial_\omega L'(k(\omega))|\le C\eps$, $|\dot{\hat\omega}|\le CA_0^2/\eps$ up to small terms and $t-s\le CA_0^{-2}\kappa$, we have $\partial|x|/\partial s=-|L'|(1+O(\kappa))$, and rays do not cross. Put
-\begin{equation}\label{tail}\Psi_{\rm tail}=\beta(s)\,a(\hat\omega(s))\,J^{-1/2}\exp i\bigl[\hat\theta(s)+\hat\omega(s)(t-s)-k(\hat\omega(s))|x|+|a(\hat\omega(s))|^2(t-s)\,(1+O(A_0^2))\bigr], \end{equation}
-where $J=1+O(\kappa)$ is the factor of spreading, and the last term is the shift of the phase by the self-interaction of the emitted wave, which is at most $C\kappa$. The function $\beta$ is a smooth cut-off: with
-\[ \ell=A_0^{-3/2},\qquad \beta=0\ \text{ for }s\le-2\ell,\qquad\beta=1\ \text{ for }s\ge-\ell,\qquad|\beta^{(j)}|\le C\ell^{-j}, \]
-and $\hat\omega$, $\hat\theta-\hat\omega s$ are extended smoothly to $s<0$. At $t=0$ the tail has length $O(\ell/\eps)$, hence the $L^2$ norm $CA_0(\ell/\eps)^{1/2}=A_0^{1/4}\eps^{-C}$.
+Let $s=s(t,x)$ be defined by
+\[ |x|=|L'(k(\omega_c(s)))|\,(t-s), \]
+the time at which the wave found at $(t,x)$ was emitted, up to a small error. We have $|\partial_\omega L'(k(\omega))|\le C\eps$, $t-s\le C\kappa A_0^{-2}$ and $|\dot\omega_c|\le CA_0^2/\eps+C\tau_c^{-1/2}\|m\|+C\tau_c^{-3/2}\|m'\|$, where the last two terms will be much smaller than $A_0^2$. So $\partial|x|/\partial s=-|L'|(1+O(\kappa))$, and the rays do not cross. Put
+\begin{equation}\label{tail}\Psi_{\rm tail}=\beta(s)\,a(\hat\omega(s))\,J^{-1/2}\exp i\bigl[\theta_c(s)+\omega_c(s)(t-s)-k(\omega_c(s))|x|+r(s)+|a(\hat\omega(s))|^2(t-s)\,(1+O(A_0^2))\bigr], \end{equation}
+where
+\[ J=-\frac{\partial|x|/\partial s}{|L'(k(\omega_c(s)))|}=1-(t-s)\,\partial_s\log|L'(k(\omega_c(s)))|=1+O(\kappa) \]
+is the factor of spreading, and the last term in the phase is its shift by the self-interaction of the emitted wave, which is at most $C\kappa$. Note that $\theta_c+r=\hat\theta$. The function $\beta$ is a smooth cut-off: with
+\[ \ell=A_0^{-3/2},\qquad \beta=0\ \text{ for }s\le-2\ell,\qquad\beta=1\ \text{ for }s\ge-\ell,\qquad|\beta^{(j)}|\le C\ell^{-j}. \]
+At $t=0$ the tail has length $O(\ell/\eps)$, hence the $L^2$ norm $CA_0(\ell/\eps)^{1/2}=A_0^{1/4}\eps^{-C}$.
 
-\emph{The remainder.} By the choice of $s$, of the phase and of $J$ the terms of first order in the slow derivatives cancel; here $k'(\omega)=1/|L'(k(\omega))|$ is used. $L$ is a differential operator of order four, so there remain terms with two derivatives of the slowly varying quantities in $x$. Since $\partial_xs=O(\eps)$ and $L''=O(1)$ at $k(\omega)$, they are bounded by
-\begin{equation}\label{rem} C\eps^2\bigl(|\partial_s^2(\beta a)|+|a||\dot q|+|\partial_s(\beta a)||q|+|a|q^2\bigr)+(\text{smaller terms of the same kind}),\qquad q=\dot{\hat\theta}-\hat\omega . \end{equation}
-The self-interaction terms contribute $A_0^2$ with each derivative and are smaller. In $L^2_x$ one has $dx=O(\eps^{-1})ds$.
-
-\subsection{Averages}
-Let $\omega(t),\theta(t)$ be $C^1$ functions, $\dot\omega=-G(\omega)+m$, $\dot\theta=\omega+\gamma(\omega)+m'$. The functions $m,m'$ will depend linearly on $e$ at first order, and $\dot m$ could cost powers of $\eps^{-1}$ in \eqref{rem}. We avoid this by an average over a time $\tau=\eps^{-N}$ with a fixed large $N$. Let $\mu\ge0$ be smooth, $\operatorname{supp}\mu\subset(0,\tau)$, $\int\mu=1$, $|\mu^{(j)}|\le C\tau^{-1-j}$, and
-\[ \hat\omega(s)=\int\mu(r)\,\omega(s-r)\,dr,\qquad \hat\theta(s)=\int\mu(r)\bigl[\theta(s-r)+r\,\omega(s-r)\bigr]dr . \]
-($m=m'=0$ for negative times.) Then
-\begin{equation}\label{av} \begin{aligned} &|\omega-\hat\omega|+|\theta-\hat\theta|\le A_0^2\eps^{-C}+\eps^{-C}\int_{t-\tau}^t(|m|+|m'|)\,ds,\\ &\|\ddot{\hat\omega}\|_{L^2_t}\le C\tau^{-1}\|m\|_{L^2_t}+A_0^4\eps^{-C}T^{1/2}+\eps^{-C}A_0^2\|m\|_{L^2_t},\\ &\|\dot q\|_{L^2_t}\le C\tau^{-1}\|m'\|_{L^2_t}+C\|m\|_{L^2_t}+(\text{the last two terms as before}). \end{aligned}\end{equation}
-For the last line note that $q(s)=\int\mu(r)\bigl[\gamma+m'+r(-G+m)\bigr](s-r)\,dr$ and put the derivative on $\mu$ or $r\mu$.
+\emph{The remainder.} Without the factors $\beta a(\hat\omega)$ and $e^{ir}$, and without the self-interaction, \eqref{tail} is the usual approximation by rays with the phase $S=\theta_c+\omega_c(t-s)-k(\omega_c)|x|$. Because of $\dot\theta_c=\omega_c$ and $k'(\omega)=1/|L'(k(\omega))|$ one has $\partial_tS=\omega_c(s)$ and $\partial_{|x|}S=-k(\omega_c(s))$ exactly, and $J^{-1/2}$ satisfies the transport equation. A function of $s$ alone is constant along the rays. So multiplication by $b(s)=\beta a(\hat\omega)e^{ir}$ gives no term of first order. As $L$ is a polynomial, $L(D)(bv)=\sum_n\frac1{n!}(D^nb)\,L^{(n)}(D)v$ is a finite sum. There remain products with at least two derivatives with respect to $s$ of the quantities $\beta$, $a(\hat\omega)$, $r$, $J$, $\omega_c$. Since $\partial_xs=O(\eps)$ and $L''=O(1)$ at $k(\omega)$, they are bounded by
+\begin{equation}\label{rem}\begin{aligned} &C\eps^2\bigl(|\partial_s^2(\beta a)|+|a||\ddot r|+|a|\dot r^2+|\partial_s(\beta a)||\dot r|\bigr)\\ &\quad+\eps^{-C}\bigl(|a|(|\partial_s^2J|+|\partial_sJ|^2+|\dot\omega_c||\partial_sJ|)+(|\partial_s(\beta a)|+|a||\dot r|)(|\partial_sJ|+|\dot\omega_c|)\bigr)\end{aligned} \end{equation}
+and smaller terms, which contain a third derivative or a further factor of the same kind. Here
+\begin{equation}\label{J2} |\partial_sJ|\le\eps^{-C}\bigl(|\dot\omega_c|+T(|\ddot\omega_c|+\dot\omega_c^2)\bigr),\qquad |\partial_s^2J|\le\eps^{-C}\bigl(|\ddot\omega_c|+\dot\omega_c^2+T(|\partial_s^3\omega_c|+|\ddot\omega_c||\dot\omega_c|+|\dot\omega_c|^3)\bigr) . \end{equation}
+The self-interaction terms contribute $A_0^2$ with each derivative; the term $|a|\,|\partial_s^2(|a(\hat\omega)|^2)|(t-s)$ is at most $\eps^{-C}\kappa A_0(|\ddot{\hat\omega}|+\dot{\hat\omega}^2)$. In $L^2_x$ one has $dx=O(\eps^{-1})ds$.
 
 \subsection{Matching}
 Let
 \[ \Psi=e^{i\theta}\bigl(u_\omega+\rho_\omega-a(\omega)e^{-ik(\omega)|x|}\chi_1\bigr)+\chi_1\Psi_{\rm tail}. \]
-The first part is localised. In a region $|x|\le C$ the tail was emitted during the last $O(\eps)$ units of time, so by \eqref{av}
-\begin{equation}\label{match}\bigl|\Psi_{\rm tail}-a(\omega)e^{i\theta-ik(\omega)|x|}\bigr|\le(1+|x|)^C\eps^{-C}A_0\Bigl(A_0^2+\int_{t-2\tau}^t(|m|+|m'|)\,ds\Bigr). \end{equation}
+The first part is localised. In a region $|x|\le C$ the tail was emitted during the last $O(\eps)$ units of time. At $x=0$ its phase is $\hat\theta$ and its wave number is $k(\omega_c)+k'(\omega_c)\dot r+O(\dot r^2)+\dots=k(\dot{\hat\theta})+\dots$, so that the long average does not enter at first order. By \eqref{av} and \eqref{qq}
+\begin{equation}\label{match}\bigl|\Psi_{\rm tail}-a(\omega)e^{i\theta-ik(\omega)|x|}\bigr|\le(1+|x|)^C\eps^{-C}A_0\Bigl(A_0^2+\int_{t-2\tau}^t(|m|+|m'|)\,ds+\langle|m'|\rangle_\tau+\dot r^2+|\dot\omega_c|\Bigr), \end{equation}
+where $\langle\,\cdot\,\rangle_\tau$ is an average over $(t-\tau,t)$.
 Such differences are multiplied by localised functions or by derivatives of $\chi_1$. They enter with the exponentially small factor $A_0$, and powers of $\eps^{-1}$, including those of $\tau$, do no harm.
+
+The parts of the remainders in \eqref{star} and \eqref{match} that do not contain $m$, $m'$ or $e$ are, up to $A_0^5\eps^{-C}$, functions of $x$ and $\omega(t)$ only, because along $\dot\omega=-G$ the earlier values are functions of $\omega(t)$. They consist of terms with at least three factors $\lambda$, $a$ or with a factor $\dot\omega$, so they are at most $\eps^{-C}A_0\,a(\omega)^2$. Their components along the kernel are included in $G$ and $\gamma$. This changes $G$ and $\gamma$ by at most $\eps^{-C}A_0\,a(\omega)^2$ and does not affect \eqref{G}. (The definition is implicit, since the averages depend on $G$; a contraction with the factor $A_0\eps^{-C}$ gives the solution. It is again a smooth function of $\omega$, and each derivative costs at most a factor $\eps^{-C}$.) So these parts of size $A_0^3$ do not occur in $m$, $m'$.
 
 \section{Modulation}\label{s:modul}
 Write $\psi=\Psi+e^{i\theta}e$ and determine $\omega,\theta$ by
@@ -193,8 +213,8 @@ Let $V_\omega e=m_1e+m_2\bar e$ with $m_1=2u_\omega^2-3gu_\omega^4$, $m_2=u_\ome
 Here $F_1$ is localised. It consists of $-imw_\omega$, $m'u_\omega$ (up to exponentially small corrections), of terms of the type $u\rho e$ and $ue^2$, and of the remainders from Lemma~\ref{l:near} and \eqref{match}. $F_2$ is not localised. It consists of the terms $|\Psi_{\rm tail}|^2e$, $\Psi_{\rm tail}^2\bar e$, $\Psi_{\rm tail}|e|^2$, $\bar\Psi_{\rm tail}e^2$, $|e|^2e$, of quintic terms, which are smaller, and of the remainder \eqref{rem}.
 
 We use the norms $\|f\|_{\pm}=\|e^{\pm\delta|x|}f\|_{L^2}$ with a small $\delta>0$. Differentiating the two conditions and using $(L+\omega-V_\omega)$ on $iu_\omega$ and $w_\omega$, where \eqref{mod} leaves only terms with $\lambda$ and $\partial_\omega\lambda$, we get
-\begin{equation}\label{m} |m|+|m'|\le\eps^{-C}\bigl(A_0\loc e+\loc e^2\bigr)+A_0^3\eps^{-C},\qquad |m|\le C\eps^{-1}A_0\loc e+\dots,\end{equation}
-up to averages of $|m|+|m'|$ with an exponentially small factor.
+\begin{equation}\label{m} |m|+|m'|\le\eps^{-C}\bigl(A_0\loc e+\loc e^2\bigr)+A_0^5\eps^{-C},\qquad |m|\le C\eps^{-1}A_0\loc e+\dots,\end{equation}
+up to averages of $|m|+|m'|$ over times at most $2\tau_c$, with the factor $\eps^{-C}A_0^3$ for the long average and $\eps^{-C}A_0^2$ for the short one.
 In the second estimate only the part linear in $e$ is displayed. To derive it, take the derivative of $(\re e,u_\omega)=0$ and insert \eqref{e}. The term $((L+\omega-V_\omega)e,iu_\omega)$ reduces by \eqref{mod} to $-\lambda(\im e,\check\chi_\omega)$. The part $-imw_\omega$ of $F_1$ gives $m\,(w_\omega,u_\omega)$, and $(w_\omega,u_\omega)=\frac12M'\ge c$. The other terms linear in $e$ are products $u_\omega\rho_\omega e$ of size $CA_0\loc e$. As $|\lambda|\le C\eps^{-1}A_0$, the second estimate follows.
 
 \section{Linear estimates for a slowly varying frequency}\label{s:lin}
@@ -259,20 +279,30 @@ This is the term that limits the time $T$. The terms $\Psi_{\rm tail}|e|^2$ and 
 
 \emph{The remainder of the tail.} The smooth part of \eqref{rem}, with $G$ and $\gamma$ only, is at most $\eps^{-C}A_0^5$ at each point and gives $T\,\eps^{-C}A_0^5(T/\eps)^{1/2}\le A_0^2\eps^{-C}$. The switching on gives
 \[ C\,T\,\eps^2A_0\ell^{-2}(\ell/\eps)^{1/2}\le A_0^{-1}\ell^{-3/2}\eps^{-C}=A_0^{5/4}\eps^{-C}. \]
-For the terms with $m,m'$ we use $|\partial_\omega a|\le C\eps^{-1}A_0$, \eqref{av} and \eqref{m}. They are at most
-\begin{align*} &C\,T\eps^2\eps^{-1/2}\bigl(\eps^{-1}A_0\|\ddot{\hat\omega}\|_{L^2_t}+A_0\|\dot q\|_{L^2_t}\bigr)+\dots\\ &\qquad\le C\,TA_0\,\eps^{3/2}\bigl(\eps^{-C_1}\tau^{-1}A_0E+\eps^{-1}A_0E\bigr)+\dots\ \le\ C\kappa\,\eps^{1/2}E+\dots \end{align*}
-if $N$ is chosen larger than $C_1+2$. The dots stand for terms with a further factor $A_0$ or $E$ that is not compensated by $T$; they are at most $\eps^{-C}(A_0+TA_0E+TE^2)E+A_0^2\eps^{-C}$.
+In the region of the switching $m$ and $m'$ vanish, and the products of $\beta'$ with $\dot r$, $\partial_sJ$ and $\dot\omega_c$ are smaller. The terms with $m,m'$ are estimated by \eqref{av} and \eqref{m}, that is by $\|m\|\le C\eps^{-1}A_0E+\dots$ and $\|m'\|\le\eps^{-C}A_0E+\dots$, and by $\tau_cA_0=\eps^{-N}$.
+\begin{itemize}
+\item \emph{Terms with $\ddot{\hat\omega}$ and $\ddot r$.} As $|\partial_\omega a|\le C\eps^{-1}A_0$, they are at most
+\[ C\,T\eps^2\eps^{-1/2}\bigl(\eps^{-1}A_0\|\ddot{\hat\omega}\|+A_0\|\ddot r\|\bigr)\le C\,TA_0\,\eps^{3/2}\bigl(\eps^{-C_1}\tau^{-1}A_0E+\eps^{-1}A_0E\bigr)+\dots\le C\kappa\,\eps^{1/2}E+\dots \]
+if $N$ is chosen larger than $C_1+2$.
+\item \emph{Terms with $\dot r^2$.} By \eqref{av}, $\|\dot r\|\le\eps^{-C}(E+A_0)$ and $\sup|\dot r|\le\eps^{-C}(A_0^{1/2}E+A_0^2)$. So they are at most $\eps^{-C}TA_0\sup|\dot r|\,\|\dot r\|\le\eps^{-C}(A_0^{-1/2}E^2+A_0^{1/2}E+A_0^2)$.
+\item \emph{Terms with $\dot r\,\partial_sa$.} They are at most $\eps^{-C}TA_0\bigl(A_0^2\|\dot r\|+\|m\|\sup|\dot r|\bigr)\le\eps^{-C}(A_0E+A_0^{1/2}E^2+A_0^2)$.
+\item \emph{The term with $\partial_s^2J$.} The factor $T\partial_s^3\omega_c$ gives
+\[ \eps^{-C_2}T\cdot A_0\cdot T\bigl(\tau_c^{-2}\|m\|+\tau_c^{-3}\|m'\|+A_0^6T^{1/2}\bigr)\le\eps^{2N-C_3}E+A_0^2\eps^{-C}, \]
+where $C_3$ does not depend on $N$. This is small if $N$ is large. Here the long average is needed.
+\item \emph{The other terms with $J$ and $\omega_c$.} By \eqref{av}, $\sup|\dot\omega_c|\le\eps^{-C}(A_0^2+A_0^{3/2}E)$ and $\sup|\ddot\omega_c|\le\eps^{-C}(A_0^4+A_0^{5/2}E)$, while in $L^2_t$ the exponents of $A_0$ are lower by $1$ in the first terms and by $\frac12$ in the second ones. So $\partial_sJ$ is at most $\eps^{-C}(A_0^2+A_0^{1/2}E)$, in $L^2_t$ at most $\eps^{-C}(A_0+E)$, like $\dot r$. The products of two of these quantities are bounded in the same way as $\dot r^2$ and $\dot r\,\partial_sa$.
+\end{itemize}
+The dots stand for terms with a further factor $A_0$ or $E$ that is not compensated by $T$. All terms without $\kappa$ or $\eps^{2N-C_3}$ are at most $\eps^{-C}(A_0^{1/2}+A_0^{-1/2}E+TA_0E+TE^2)E+A_0^2\eps^{-C}$.
 
 \emph{Conclusion.} Altogether
-\[ E\le(C\kappa+o(1))E+A_0^{5/4}\eps^{-C}+\eps^{-C}T(A_0E^2+E^3). \]
-For $E\le A_0^{9/8}$ we have $TA_0E\le A_0^{1/8}$ and $TE^2\le A_0^{1/4}$. With $C\kappa_0\le\frac14$ this gives $E\le A_0^{5/4}\eps^{-C}<A_0^{9/8}$, and by continuity the bound holds as long as $t\le T$ and $\omega\in I$. Finally, by \eqref{m} and the Cauchy--Schwarz inequality,
-\[ \int_0^T|m|\,dt\le\eps^{-C}\bigl(A_0T^{1/2}E+E^2+A_0^3T\bigr)\le A_0\eps^{-C}. \]
+\[ E\le(C\kappa+o(1))E+A_0^{5/4}\eps^{-C}+\eps^{-C}\bigl(A_0^{-1/2}E^2+TA_0E^2+TE^3\bigr). \]
+For $E\le A_0^{9/8}$ we have $A_0^{-1/2}E\le A_0^{5/8}$, $TA_0E\le A_0^{1/8}$ and $TE^2\le A_0^{1/4}$. With $C\kappa_0\le\frac14$ this gives $E\le A_0^{5/4}\eps^{-C}<A_0^{9/8}$, and by continuity the bound holds as long as $t\le T$ and $\omega\in I$. Finally, by \eqref{m} and the Cauchy--Schwarz inequality,
+\[ \int_0^T|m|\,dt\le\eps^{-C}\bigl(A_0T^{1/2}E+E^2+A_0^5T\bigr)\le A_0\eps^{-C}. \]
 Together with $\dot\omega=-G+m$ and \eqref{G} this is \eqref{law}, after $m$ has been multiplied by $M'(\omega)$.\qed
 
 \section{Proof of Theorem~\ref{t:sides}}\label{s:sides}
 By Theorem~\ref{t:simple}, Cauchy's estimate and \eqref{Gam}, $\Gamma/M'=C_*x^2(1+O(x/\eps)+O(\eps))$ for $|x|\le c_1\eps$.
 
-(i) The pulse radiates less than in Theorem~\ref{t:main}: as long as $0\le x\le2x_0$, $|a(\omega)|\le Ca_0$. We repeat the proof with $a_0$ in place of $A_0$, with the cut-off length $\ell=a_0^{-3/2}$ and the time $\kappa a_0^{-2}$. However, the derivatives $\partial_\omega a$, $\partial_\omega\lambda$, $\partial_\omega\rho$ are still of the order $A_0\eps^{-C}$. For this reason we take averages over the longer time $\tau=A_0^{-1/4}$. The part of \eqref{rem} with $\ddot{\hat\omega}$ is then at most $\kappa\,(\eps/x_0)\,\eps^{-C}\tau^{-1}E\le A_0^{1/8}E$. The remainder from the matching is at most $A_0^{3/4}a_0^2\eps^{-C}$, in $L^2_t$ at most $A_0^{3/4}a_0\eps^{-C}\ll a_0^{5/4}$. The estimates close as before and give $E\le a_0^{5/4}\eps^{-C}$ and
+(i) The pulse radiates less than in Theorem~\ref{t:main}: as long as $0\le x\le2x_0$, $|a(\omega)|\le Ca_0$. We repeat the proof with $a_0$ in place of $A_0$, with the cut-off length $\ell=a_0^{-3/2}$ and the time $\kappa a_0^{-2}$. However, the derivatives $\partial_\omega a$, $\partial_\omega\lambda$, $\partial_\omega\rho$ are still of the order $A_0\eps^{-C}$. For this reason the short average is now taken over the longer time $\tau=A_0^{-1/4}$; the long one is taken over $\tau_c=\eps^{-N}a_0^{-1}$, and $\tau\ll\tau_c$. We have $|\lambda|\le C\eps^{-1}a_0$, so the part of $m$ linear in $e$ is at most $C\eps^{-1}a_0\loc e$, and each derivative along $\dot\omega=-G$ gives a factor $\eps^{-C}A_0a_0$, where $\tau_cA_0a_0\ll1$. The part of \eqref{rem} with $\ddot{\hat\omega}$ is then at most $\kappa\,(\eps/x_0)\,\eps^{-C}\tau^{-1}E\le A_0^{1/8}E$. The terms with $\ddot r$, $\dot r^2$, $\partial_s^2J$ are bounded as before with $a_0$ in place of $A_0$, by $C\kappa\eps^{1/2}E$, $\eps^{-C}a_0^{-1/2}E^2$ and $\eps^{2N-C}E$, and those with $\dot r\,\partial_sa$ by $\eps^{-C}(A_0E+A_0a_0^{-1/2}E^2)$, up to terms $a_0^{3/2}$ without $E$. The remainder from the matching is at most $A_0^{3/4}a_0^2\eps^{-C}$, in $L^2_t$ at most $A_0^{3/4}a_0\eps^{-C}\ll a_0^{5/4}$. The estimates close as before and give $E\le a_0^{5/4}\eps^{-C}$ and
 \[ \int|m|\,dt\le A_0^{3/4}\eps^{-C}. \]
 The value of $x_0/(1+C_*x_0t)$ at $t=\kappa a_0^{-2}$ is at least $c\,\eps x_0^2/\kappa\ge c\,\eps A_0^{1/8}/\kappa$, which is much larger. Integrating
 \[ \frac{d}{dt}\frac1x=C_*\bigl(1+O(\tfrac x\eps)+O(\eps)\bigr)-\frac{m}{M'x^2} \]
@@ -303,7 +333,7 @@ $0.99$&$0.8708$&$0.8689$&$0.8657$&$0.8596$&$0.8440$
 \end{tabular}\end{center}
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorem and its proof. In the first version it found one serious gap (the constant in Lemma~\ref{l:slow}) and five smaller ones; in the second version it found no error that breaks the proof. While this manuscript was written, two further gaps were found and closed (condition \eqref{away} and the averages in Section~\ref{s:near}); the session then checked the manuscript, found no error that breaks the proof, asked for three small additions, which have been made, and reproduced one value of the simulation with its own program. Theorems~\ref{t:simple} and \ref{t:sides} were added in version 2. The session checked notes with their proofs twice; it found no error that breaks them, and the gaps it found have been filled. It also checked the new parts of this version and asked for corrections of a few details, which have been made. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorem and its proof. In the first version it found one serious gap (the constant in Lemma~\ref{l:slow}) and five smaller ones; in the second version it found no error that breaks the proof. While this manuscript was written, two further gaps were found and closed (condition \eqref{away} and the averages in Section~\ref{s:near}); the session then checked the manuscript, found no error that breaks the proof, asked for three small additions, which have been made, and reproduced one value of the simulation with its own program. Theorems~\ref{t:simple} and \ref{t:sides} were added in version 2. The session checked notes with their proofs twice; it found no error that breaks them, and the gaps it found have been filled. It also checked the new parts of version 2 and asked for corrections of a few details, which were made. After version 2 had been made public, the AI found a gap that all these checks had missed: in the estimate of the remainder of the emitted wave the second derivative of the factor $J$ was omitted, and with the average used there it cannot be controlled. A smaller gap was found on the same occasion: a part of $m$, $m'$ of size $A_0^3$ was not small enough and is now included in $G$ and $\gamma$. Version 3 closes the first gap by a second, longer average (Section~\ref{s:av}); the rest of the argument and all statements are unchanged. The other session confirmed the gap and checked the correction. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{9}
 \bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
