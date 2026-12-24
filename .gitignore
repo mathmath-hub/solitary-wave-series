@@ -1,6 +1,0 @@
-__pycache__/
-*.pkl
-!all-waves/code/fine/*.pkl
-sg.json
-ft.json
-!all-waves/code/F2/*.pkl

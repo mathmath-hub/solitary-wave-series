@@ -1,5 +1,0 @@
-python-flint
-mpmath
-numpy
-scipy
-sympy

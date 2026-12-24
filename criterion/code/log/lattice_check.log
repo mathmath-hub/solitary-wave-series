@@ -1,7 +1,0 @@
-['0.125', '0.00260417', '0.000282118', '-3.84231e-5', '7.74043e-6']
-first zero z= (8.4247845 + 4.5014572j)
-e=1.0 direct=0.127854283997 |Borel-direct|=1.8e-16 |truncation(19 terms)-direct|=1.2e-12
-e=1.5 direct=0.131985888840 |Borel-direct|=3.4e-14 |truncation(16 terms)-direct|=4.6e-08
-e=2.0 direct=0.138565231910 |Borel-direct|=7.4e-11 |truncation(16 terms)-direct|=6.8e-05
-e=3.0 direct=0.161358555170 |Borel-direct|=4.0e-07 |truncation(2 terms)-direct|=1.3e-02
-Pade poles /pi ['(8.4232 + 4.4881j)', '(8.4232 - 4.4881j)', '(8.4243 - 4.517j)', '(8.4243 + 4.517j)', '(8.4688 + 5.0086j)']

@@ -1,9 +1,0 @@
-B=0.33 z1=0.3901 Lambda=2.8235162e-05 (prev 2.8198708e-05) minV=3.25e-06 maxV(z<.9z1)=0.118 signchanges=0
-B=0.3 z1=1.3220 Lambda=0.22643882 (prev 0.22605121) minV=0.00011 maxV(z<.9z1)=7.52 signchanges=0
-B=0.25 z1=2.3994 Lambda=45.483712 (prev 45.355642) minV=0.0005 maxV(z<.9z1)=147 signchanges=0
-B=0.2 z1=3.6294 Lambda=6060.3432 (prev 6030.2882) minV=0.00121 maxV(z<.9z1)=3.6e+03 signchanges=0
-B=0.15 z1=5.4418 Lambda=5008130.4 (prev 4958694.9) minV=0.00249 maxV(z<.9z1)=4.36e+05 signchanges=0
-B=0.1 z1=8.8730 Lambda=1.1878779e+12 (prev 1.1658603e+12) minV=0.00389 maxV(z<.9z1)=4.7e+09 signchanges=0
-B=0.07 z1=13.2038 Lambda=6.0936911e+18 (prev 5.9298968e+18) minV=0.00439 maxV(z<.9z1)=6.35e+14 signchanges=0
-B=0.05 z1=18.9443 Lambda=4.3408196e+27 (prev 4.1752955e+27) minV=0.00473 maxV(z<.9z1)=4.27e+21 signchanges=0
-B=0.03 z1=32.3014 Lambda=1.5200162e+48 (prev 1.4215528e+48) minV=0.00506 maxV(z<.9z1)=3.76e+37 signchanges=0

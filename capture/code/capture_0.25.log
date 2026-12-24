@@ -1,7 +1,0 @@
-eps=0.25 g=0.18 clean waves at omega = 0.7998
-t=   50  simulation 0.9827  law 0.9864
-t=  100  simulation 0.9540  law 0.9631
-t=  150  simulation 0.9286  law 0.9410
-t=  300  simulation 0.8850  law 0.8980
-t=  600  simulation 0.8526  law 0.8629
-t= 1200  simulation 0.8313  law 0.8386
