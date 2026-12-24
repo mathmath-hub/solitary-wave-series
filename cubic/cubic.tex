@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={Primes in solitary-wave series with a cubic nonlinearity},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Primes in solitary-wave series with a cubic nonlinearity: a Hasse invariant and two sequences of rational numbers},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -16,12 +16,12 @@
 \newcommand{\sech}{\operatorname{sech}}
 \newcommand{\LL}{\mathcal L}
 \begin{document}
-\title[Primes in solitary-wave series]{Primes in solitary-wave series with a cubic nonlinearity:\\ a Hasse invariant and an oscillator pulled to its mean}
+\title[Primes in solitary-wave series]{Primes in solitary-wave series with a cubic nonlinearity:\\ a Hasse invariant and two sequences of rational numbers}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 23, 2026. Third version: the words ``small'' and ``near'' in Theorems~\ref{t:univ} and~\ref{t:osc} are replaced by explicit numbers. Not yet checked by a human expert.}
+\date{Preprint, December 24, 2026. Fourth version: the hypothesis on the denominators is stated in standard terms, and the oscillator is no longer a main result. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-In an earlier manuscript we bounded the prime factors in the denominators of long-wave series of solitary waves whose leading balance is that of the Korteweg--de Vries (KdV) equation, and showed that at the critical indices the phase curve reduces modulo $p$ to that of the KdV wave. Here the leading balance is that of the modified KdV equation, with the wave $\sech\xi$. The bound is the same, but the reduction is different: the critical residues do not all vanish, and the first one never does if a critical term is present. We show that they are given by a closed system in which the coefficients of the phase curve are determined by its own Hasse invariant and two similar coefficients. For the first $p$ critical indices the residues are the reductions of one of two sequences of rational numbers that do not depend on $p$, namely $1,-1,-\frac52,-\frac{43}8,\dots$ if $p\equiv1$ and $1,1,-\frac12,\frac{37}8,\dots$ if $p\equiv3$ modulo $4$. These are the Taylor coefficients of an analytic function defined by an equation without primes: it is the outer turning point, at the same energy, of a Duffing oscillator pulled towards its own mean and subject to a constant force, whose energy is fixed by a self-consistency condition. As an example we treat solitary waves of the $\beta$-Fermi--Pasta--Ulam lattice.
+In an earlier manuscript we bounded the prime factors in the denominators of long-wave series of solitary waves whose leading balance is that of the Korteweg--de Vries (KdV) equation, and showed that at the critical indices the phase curve reduces modulo $p$ to that of the KdV wave. Here the leading balance is that of the modified KdV equation, with the wave $\sech\xi$. As there, the equation has a Lagrangian whose coefficients have at most the denominators of the Taylor series of $\sin$, $\tan$ and similar functions. The bound is the same, but the reduction is different: if the dispersion term of order $p-1$ has $p$ in its denominator, the critical residues do not all vanish, and the first one never does. We show that they are given by a closed system in which the coefficients of the phase curve are determined by its own Hasse invariant and two similar coefficients. For the critical indices $k<p$ the residues at the crest are the reductions of one of two sequences of rational numbers that do not depend on $p$, namely $1,-1,-\frac52,-\frac{43}8,\dots$ if $p\equiv1$ and $1,1,-\frac12,\frac{37}8,\dots$ if $p\equiv3$ modulo $4$. These are the Taylor coefficients of an analytic function defined by an equation with periods of elliptic curves. As an example we treat solitary waves of the $\beta$-Fermi--Pasta--Ulam lattice.
 \end{abstract}
 \maketitle
 
@@ -35,28 +35,33 @@ with $d_k,b,c_M\in\Q$, $d_1b\ne0$. The $M$ are monomials of degree at least $3$ 
 \begin{equation}\label{us}
 u=\gamma\,\eps\,\Gamma(\xi),\qquad \Gamma=\sech\xi+O(x),
 \end{equation}
-whose coefficients in $x$ are polynomials in $\sech\xi$ over $\Q$. ($\gamma$ may be irrational, but only $\gamma^2$ enters the equation for $\Gamma$.) As in \cite[Lemma 8]{Arith}, it satisfies
+whose coefficients in $x$ are polynomials in $\sech\xi$ over $\Q$. ($\gamma$ may be irrational, but only $\gamma^2$ enters the equation for $\Gamma$.) As in \cite[Section~2.1]{Arith}, it satisfies
 \begin{equation}\label{curve}
 \Gamma'^2=P(\Gamma,x)=\Gamma^2-\Gamma^4+\sum_{r\ge1}x^rP_r(\Gamma),\qquad P_r\in\Q[\Gamma].
 \end{equation}
-Throughout $p\ge5$ is a prime with $v_p(d_1)=v_p(b)=0$, $m=(p-1)/2$ and $\chi=(-1)^m$. The assumption on denominators is that of \cite{Arith}:
-\begin{equation}\label{cond}
-v_p(d_k)\ge-\frac{2(k-1)}{p-3}\quad(k\ge2),\qquad v_p(c_M)\ge-\frac{e(M)}{p-3}\quad\text{for all }M.
+Throughout $p\ge5$ is a prime with $v_p(d_1)=v_p(b)=0$, $m=(p-1)/2$ and $\chi=(-1)^m$. As in \cite{Arith} we assume that the coefficients have \emph{denominators of factorial type}, that is
+\begin{equation}\label{fac}
+v_p(d_k)\ge-\Bigl\lfloor\frac{2k}{p-1}\Bigr\rfloor\quad(k\ge1),\qquad v_p(c_M)\ge-\Bigl\lfloor\frac{e(M)}{p-1}\Bigr\rfloor\quad\text{for all }M.
 \end{equation}
+This holds for the Taylor coefficients of $\sin z/z$, $\cos z$, $z\cot z$ and $\tan z/z$, see \cite{Arith}. By \cite[Section~2.3]{Arith} it implies
+\begin{equation}\label{cond}
+v_p(d_k)\ge-\frac{2(k-1)}{p-3}\quad(k\ge2),\qquad v_p(c_M)\ge-\frac{e(M)}{p-3}\quad\text{for all }M,
+\end{equation}
+where equality is possible for $k=m$ only. The proofs use only this consequence, which is weaker. We do not state it as the hypothesis, because it has the same form as the conclusion.
 
 \begin{proposition}\label{p:bound}
-Under \eqref{cond} the coefficients of $P_r$, and the coefficients of $x^r$ in $\Gamma$ and in all its derivatives at the crest $\xi=0$, have $p$-adic valuation at least $-2r/(p-3)$.
+Under \eqref{fac} the coefficients of $P_r$, and the coefficients of $x^r$ in $\Gamma$ and in all its derivatives at the crest $\xi=0$, have $p$-adic valuation at least $-2r/(p-3)$.
 \end{proposition}
-This is the analogue of the first part of \cite[Theorem 2]{Arith}, with the same proof. The second part of that theorem says that, if \eqref{cond} is strict except possibly for $d_m$, then in the critical indices $r=k(p-3)/2$, $k\ge1$, the residues $p^kP_r$ vanish modulo $p$. For the present waves this is false. The purpose of this paper is to describe these residues.
+This is the analogue of the first part of \cite[Theorem 2]{Arith}, with the same proof. The second part of that theorem says that in the critical indices $r=k(p-3)/2$, $k\ge1$, the residues $p^kP_r$ vanish modulo $p$. For the present waves this is false. The purpose of this paper is to describe these residues.
 
 \subsection{The critical residues}
-We say that \emph{only $d_m$ is critical} if the inequalities \eqref{cond} are strict except for $k=m$. Then put
+Under \eqref{fac} only the dispersion term of order $p-1$, with the coefficient $d_m$, can be critical. Put
 \begin{equation}\label{theta}
 \theta\equiv-\frac{p\,d_m}{d_1}\pmod p .
 \end{equation}
 
 \begin{theorem}\label{t:hasse}
-Suppose that only $d_m$ is critical. Let $\Pi(u,\tau)\in\F_p[u][[\tau]]$ be the unique series with
+Assume \eqref{fac}. Let $\Pi(u,\tau)\in\F_p[u][[\tau]]$ be the unique series with
 \begin{equation}\label{closed}
 \begin{gathered}
 \Pi=A\,u^2-u^4+2B\,u+C,\\
@@ -91,7 +96,7 @@ a=1-\tau+\tau M_0,\qquad b=-\tau(M_1+\chi),\qquad c=\tau M_2 .
 For $\chi=\pm1$ and complex $\tau$ with $|\tau|\le\frac1{20}$ the system \eqref{sys} has exactly one solution with $|a-1|+4|b|+4|c|\le\frac7{20}$, and it is analytic in $\tau$. For these $\tau$ the polynomial $au^2-u^4+2bu+c$ has exactly one zero $R(\tau)$ with $|u-1|<\frac14$; it is analytic, with Taylor coefficients $R_k(\chi)\in\Q$. For every prime $p\ge5$ and $0\le k<p$ the number $R_k(\chi)$ with $\chi=(-1)^{(p-1)/2}$ is $p$-integral, and
 \[ \rho_k\equiv R_k(\chi)\pmod p . \]
 \end{theorem}
-The sequences begin
+The number $\frac1{20}$ is convenient for the proof and is not the radius of convergence. The restriction $k<p$ is necessary: for $p=5$, $7$ and $11$ the congruence fails at $k=p+1$, by computation. The sequences begin
 \begin{center}
 \begin{tabular}{c|cccccccc}
 $k$&0&1&2&3&4&5&6&7\\\hline
@@ -105,22 +110,23 @@ Both sequences come from one solution. If $\chi$ and $b$ change sign and $u$ is 
 \end{equation}
 The $R_k$ take the place of the Fuss--Catalan numbers in \cite{Arith}. By contrast with the long-wave series themselves, which one expects to diverge, $\sum R_k\tau^k$ converges for $|\tau|\le\frac1{20}$, and $|R_k|\le\frac54\cdot20^k$ by Cauchy's estimate.
 
-\subsection{An equation without primes}
-\begin{theorem}\label{t:osc}
+\subsection{A remark: the system as an oscillator equation}
+This subsection rewrites \eqref{sys} as an equation of motion. It is an interpretation made for this purpose, not a known model, and it is not used elsewhere.
+\begin{proposition}\label{t:osc}
 Let $\tau$ be real, $0<|\tau|\le\frac1{20}$. The solution of \eqref{sys} in Theorem~\ref{t:univ} belongs to a real, nonconstant periodic function $v(s)$ with $|v|<\frac12$, period $2\pi M_0$ and mean $\bar v=M_1/M_0$, such that
 \begin{gather}
 -v''=v-2v^3-\tau\bigl[v-M_0(v-\bar v)+\chi\bigr],\label{osc}\\
 v'^2=-(av^2-v^4+2bv+c),\qquad c=\tau M_0\,\overline{v^2},\label{energy}
 \end{gather}
 where the bars denote the mean over a period. $R(\tau)$ is the zero with $|u-1|<\frac14$ of the same energy curve.
-\end{theorem}
+\end{proposition}
 In real time $\xi=is$ the unperturbed equation is $u''=u-2u^3$, the equation of the $\sech$ wave, and $R$ is the crest of a real wave on the energy curve. The function $v$ is the small oscillation in imaginary time about the state $u=0$ to which the wave decays. It feels two additional forces: one proportional to $v-M_0(v-\bar v)$, which contains the distance from its own mean and for $\tau>0$ pulls towards it (for $\tau<0$ away from it), and one that is constant. The condition on $c$ in \eqref{energy}, which fixes the amplitude, is a separate condition and cannot be dropped. Note that the $R_k$ are not the coefficients of $v$ itself, but those of the outer turning point at the same energy. By \eqref{two} the two sequences belong to the two outer turning points, on the right and on the left. Without the constant force the solution of \eqref{sys} would be $(1,0,0)$, and $R=1$.
 
 The following explains the origin of the two forces; it is not used in the proofs. On $E^r$, $E=e^\xi$, the operator $\partial_\xi^{p-1}$ acts modulo $p$ as $1$ if $p\nmid r$ and as $0$ if $p\mid r$, by Fermat's little theorem. So for the unperturbed wave it takes away a part, like a mean; for the perturbed curve the factor $1$ becomes $M_0$. And since $\sech\xi=2\sum_{j\ge0}(-1)^jE^{2j+1}$, we have
 \begin{equation}\label{sechp}
 \partial_\xi^{p-1}\sech\xi\equiv\sech\xi-\chi\sech^p\xi\pmod p,
 \end{equation}
-while $\partial_\xi^{p-1}\sech^2\xi\equiv\sech^2\xi$, because the coefficient of $E^r$ in $\sech^2\xi$ is divisible by $r$. At the crest $\sech^p\xi=1$, and this gives the constant force. Away from the crest the term $\chi w=\chi u^p$ in \eqref{closed} is not constant, so Theorems~\ref{t:univ} and~\ref{t:osc} are about the crest only, and about $k<p$. The difference between the two waves is that $\sech^2$ is the derivative of a rational function of $E$ over $\Z$, while the integral of $\sech$ is $2\arctan E$, whose series has $p$ in a denominator.
+while $\partial_\xi^{p-1}\sech^2\xi\equiv\sech^2\xi$, because the coefficient of $E^r$ in $\sech^2\xi$ is divisible by $r$. At the crest $\sech^p\xi=1$, and this gives the constant force. Away from the crest the term $\chi w=\chi u^p$ in \eqref{closed} is not constant, so Theorem~\ref{t:univ} and Proposition~\ref{t:osc} are about the crest only, and about $k<p$. The difference between the two waves is that $\sech^2$ is the derivative of a rational function of $E$ over $\Z$, while the integral of $\sech$ is $2\arctan E$, whose series has $p$ in a denominator.
 
 \subsection{The \texorpdfstring{$\beta$}{beta}-Fermi--Pasta--Ulam lattice}
 Travelling waves $r(X)$, $X=n-c_{\mathrm s}t$, of the relative displacement in a lattice with force $r+r^3$ satisfy
@@ -143,10 +149,10 @@ The same lemmas apply to $\Gamma'^2=u^2-u^{q+1}$, $q\ge2$, as a leading balance.
 \begin{proposition}\label{p:q}
 Let $q\ge2$ be an integer and $H=\frac12u^2-u\,\partial^{p-1}u+\frac12\partial^{p-1}(u^2)$ for $u'^2=u^2-u^{q+1}$ over $\F_p$. For $q=2$ we have $H=0$ for all $p\ge5$. For $q\ge3$ we have $H\ne0$ for all $p\ge5$ with $p\equiv1\pmod{q-1}$, hence for infinitely many $p$.
 \end{proposition}
-As the proof of Theorem~\ref{t:hasse} shows, $-2\tau H$ is the first-order change of the phase curve by a critical term. So among these curves only that of KdV is preserved by a critical term for all $p\ge5$. This is not a sign of integrability: the modified KdV equation, $q=3$, is integrable, and the statement is about what happens to its wave when a critical higher-order term is added, not about the wave itself.
+As the proof of Theorem~\ref{t:hasse} shows, $-2\tau H$ is the first-order change of the phase curve by a critical term. So among these curves only that of KdV is preserved by a critical term for all $p\ge5$, under \eqref{fac}. This is not a sign of integrability: the modified KdV equation, $q=3$, is integrable, and the statement is about what happens to its wave when a critical higher-order term is added, not about the wave itself.
 
 \subsection*{What is new, and relation to earlier work}
-Proposition~\ref{p:bound}, Lemma~\ref{l:H} and Proposition~\ref{p:q} follow quickly from \cite{Arith} and known facts. Lemma~\ref{l:katz} is known. That the Hasse invariant is a truncated period modulo $p$ is classical; for recent work on such congruences see \cite{VZ1,VZ2}. Theorem~\ref{t:osc} is a rewriting of \eqref{sys} as an equation of motion. Closely related in spirit is the work of Kontsevich and Odesskii \cite{KO}, which grew out of \cite{Kon}: for a class of linear differential operators they show that certain quantities defined modulo $p$ (the $p$-determinants) are, modulo $(p,t^{p-1})$, the reductions of one power series over $\Q$ that does not depend on $p$, and they compute this series from the monodromy; Hasse invariants of elliptic curves appear among their examples. Theorem~\ref{t:univ} gives an example of a similar phenomenon in one particular nonlinear setting, the long-wave series of solitary waves considered here: residues that do not depend on $p$ below the power $p$ of the parameter and that are computed from periods, here through a system that is closed in terms of the Hasse invariant of the curve itself. We make no claim about nonlinear equations in general. We found this work only after the first version of this paper had appeared. What we have not found in the literature is the closed system \eqref{closed}, in which the curve is determined by its own Hasse invariant, the two sequences independent of $p$, and the application to solitary waves. Buium and Previato \cite{BP} construct an arithmetic analogue of the Euler top, in which derivatives are replaced by Fermat quotients and the Hasse invariant of a quartic also appears; that paper does not consider solitary waves or series expansions. Our search covered the web, arXiv, zbMATH Open, Zenodo and the names and descriptions of GitHub repositories with a limited number of keywords; some queries to zbMATH and Zenodo failed. We did not search MathSciNet.
+Proposition~\ref{p:bound}, Lemma~\ref{l:H} and Proposition~\ref{p:q} follow quickly from \cite{Arith} and known facts. Lemma~\ref{l:katz} is known. That the Hasse invariant is a truncated period modulo $p$ is classical; for recent work on such congruences see \cite{VZ1,VZ2}. Proposition~\ref{t:osc} is a rewriting of \eqref{sys} as an equation of motion. Closely related in spirit is the work of Kontsevich and Odesskii \cite{KO}, which grew out of \cite{Kon}: for a class of linear differential operators they show that certain quantities defined modulo $p$ (the $p$-determinants) are, modulo $(p,t^{p-1})$, the reductions of one power series over $\Q$ that does not depend on $p$, and they compute this series from the monodromy; Hasse invariants of elliptic curves appear among their examples. Theorem~\ref{t:univ} gives an example of a similar phenomenon in one particular nonlinear setting, the long-wave series of solitary waves considered here: residues that do not depend on $p$ below the power $p$ of the parameter and that are computed from periods, here through a system that is closed in terms of the Hasse invariant of the curve itself. We make no claim about nonlinear equations in general. We found this work only after the first version of this paper had appeared. What we have not found in the literature is the closed system \eqref{closed}, in which the curve is determined by its own Hasse invariant, the two sequences independent of $p$, and the application to solitary waves. Buium and Previato \cite{BP} construct an arithmetic analogue of the Euler top, in which derivatives are replaced by Fermat quotients and the Hasse invariant of a quartic also appears; that paper does not consider solitary waves or series expansions. Our search covered the web, arXiv, zbMATH Open, Zenodo and the names and descriptions of GitHub repositories with a limited number of keywords; some queries to zbMATH and Zenodo failed. We did not search MathSciNet.
 
 \section{Proofs}
 \subsection{Reduction modulo $p$}
@@ -157,12 +163,12 @@ Choose $\pi$ with $\pi^{m-1}=p$, let $O=\Z_p[\pi]$, whose residue field is $\F_p
 A term with $d_k$ gets the factor $x^{k-1}$ and one with $c_M$ the factor $x^{e(M)/2}$ and an even power of $\gamma$. Since $\gamma^2$ is a $p$-adic unit, \eqref{cond} says that the $\LL_r$ have coefficients in $O$.
 
 \begin{proof}[Proof of Proposition~\ref{p:bound}]
-As in \cite[Proposition 9]{Arith}: the conserved quantity $I$ of $\LL_*$ that belongs to translations in $\xi$ vanishes on the wave, its coefficients are in $O$, and
+As in \cite[Section~2.3]{Arith}: the conserved quantity $I$ of $\LL_*$ that belongs to translations in $\xi$ vanishes on the wave, its coefficients are in $O$, and
 \[ I=\tfrac12(\Gamma^2-\Gamma'^2)-\tfrac12\Gamma^4+\sum_{r\ge1}y^rI_r . \]
 Even derivatives of $\Gamma$ are expressed by $h(\Gamma)''=h''P+\frac12h'P'$, odd ones occur in pairs, and $\Gamma'^2=P$. So $I=0$ determines $P$ recursively in powers of $y$, with division by $2$ only. The value $\Gamma(0)$ is the zero of $P$ near $1$, which is simple modulo $\pi$ because $\frac{d}{du}(u^2-u^4)=-2$ at $u=1$. The derivatives at the crest are polynomials over $\Z[\frac12]$ in $\Gamma(0)$ and the coefficients of $P$, or $0$.
 \end{proof}
 
-Now suppose that only $d_m$ is critical. Modulo $\pi$ only the term with $d_m$ remains in $\sum y^r\LL_r$, namely $\frac{pd_m}{2d_1}y^{m-1}\,\Gamma(\partial_\xi^{p-1}-1)\Gamma$. With $\tau=\theta y^{m-1}$ the equation of motion is
+By \eqref{fac} the inequalities \eqref{cond} are strict except possibly for $k=m$. So modulo $\pi$ only the term with $d_m$ remains in $\sum y^r\LL_r$, namely $\frac{pd_m}{2d_1}y^{m-1}\,\Gamma(\partial_\xi^{p-1}-1)\Gamma$. With $\tau=\theta y^{m-1}$ the equation of motion is
 \begin{equation}\label{red}
 \Gamma''=\Gamma-2\Gamma^3-\tau\bigl(\Gamma-\partial_\xi^{p-1}\Gamma\bigr),
 \end{equation}
@@ -203,7 +209,7 @@ By Lemma~\ref{l:H}
 \[ -2\tau H=-\tau u^2+\tau hu^2-2\tau\bigl([P^m]_{p-2}+\chi w\bigr)u+\tau[P^m]_{p-3} . \]
 Hence $u^2-u^4-2\tau H=\Pi$ if $P=\Pi$, that is, $\Pi$ solves \eqref{PH}. For \eqref{first} insert $P=u^2-u^4$: then $[P^m]_{p-1}=1$, and the other two coefficients vanish.
 \end{proof}
-For $P=u^2-u^3$ one has $[u^iP^m]_{pj+p-1}=0$ for $i=0,1,2$, $j\ge0$, except for $i=j=0$, where it is $1$. So $H=0$, which gives another proof of \cite[Lemma 10]{Arith}, the lemma behind the reduction to the KdV wave. To check this, note that $u^iP^m=u^{p-1+i}(1-u)^m$ contains the powers $p-1+i,\dots,p-1+i+m$, and that $2p-1>p+1+m$ for $p>3$. This is also the case $q=2$ of Proposition~\ref{p:q}.
+For $P=u^2-u^3$ one has $[u^iP^m]_{pj+p-1}=0$ for $i=0,1,2$, $j\ge0$, except for $i=j=0$, where it is $1$. So $H=0$, which gives another proof of \cite[Section~2.3]{Arith}, the lemma behind the reduction to the KdV wave. To check this, note that $u^iP^m=u^{p-1+i}(1-u)^m$ contains the powers $p-1+i,\dots,p-1+i+m$, and that $2p-1>p+1+m$ for $p>3$. This is also the case $q=2$ of Proposition~\ref{p:q}.
 
 \begin{proof}[Proof of Proposition~\ref{p:q} for $q\ge3$]
 Let $p\equiv1\pmod{q-1}$ and $i=(p-1)/(q-1)$, so that $1\le i\le m$. In $uP^m=u^p(1-u^{q-1})^m$ the coefficient of $u^{2p-1}$ is $\pm\binom mi\not\equiv0$. By \eqref{katz} $\partial^{p-1}u$ contains the monomial $u^p$ with this coefficient up to sign, and $hu$ contains only powers $u^{pj+1}$. So $\partial^{p-1}u\ne u$. Since $J'=u'\,\partial^{p-1}u$, we have $H'=u'(u-\partial^{p-1}u)\ne0$.
@@ -228,7 +234,7 @@ where $i\ge0$ is the number of factors $-u^4$ and $\binom{\mu}{i,k,l}=\frac{\mu(
 At the zero $u=\rho(\tau)$ of $\Pi$ we have $w=\rho(\tau)^p\equiv1$ modulo $\tau^p$. So modulo $\tau^p$, $\rho$ is determined by the system \eqref{closed} with $w=1$, and it remains to compare its coefficients with \eqref{exp}. By \eqref{sys} and \eqref{exp} $b=O(\tau)$ and $c=O(\tau^3)$; the same holds for $B$ and $C$. So below the order $\tau^p$ only terms with $k+3l<p$ matter, and then also $i<p$. Hence $i!\,k!\,l!$ is prime to $p$, and $-\frac12\equiv m$ gives $\binom{-1/2}{i,k,l}\equiv\binom m{i,k,l}$. If $n>m$ the latter is $0$, and the former contains the factor $-\frac12-m=-\frac p2$. Finally $a^{-1/2-n}=a^{m-n}\,(a^p)^{-1/2}$, and $a^p\equiv1$ modulo $(p,\tau^p)$. So both systems agree modulo $(p,\tau^p)$; by induction on the order in $\tau$, all coefficients below $\tau^p$ are $p$-integral and congruent.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{t:osc}]
+\begin{proof}[Proof of Proposition~\ref{t:osc}]
 Let $0<|\tau|\le\frac1{20}$. By uniqueness and complex conjugation $a,b,c$ are real. Let $Q(v)=av^2-v^4+2bv+c$. By the previous proof $Q$ has two zeros in $|u|<\frac12$ and one zero in each of the discs $|u\mp1|<\frac14$. The latter two are real, say $R$ and $-R'$, with $R,R'>\frac34$.
 
 \emph{The two inner zeros are real and different.} Suppose they are $r\pm iq$ with $q\ge0$. Put $m=r^2+q^2$. Then
@@ -252,15 +258,15 @@ We have $v_p((2k+1)!)\le\lfloor\frac{2k}{p-1}\rfloor=\lfloor\frac km\rfloor$. Th
 \end{proof}
 
 \section{Numerical checks and open questions}
-\emph{Checks.} With exact rational arithmetic we computed the phase curve and $\Gamma(0)$ for \eqref{fpu} up to $\eps^{32}$ and compared them for $5\le p\le19$ with Proposition~\ref{p:bound} and \eqref{crest}. A second program, written independently, solves \eqref{fpu} directly in odd powers of $\sech\xi$ up to $\eps^{48}$; all $31$ residues with $5\le p\le37$, $1\le k\le6$, $k<p$ in this range agree with Corollary~\ref{c:fpu}. Theorem~\ref{t:hasse} was compared with a direct elimination of the derivatives in \eqref{PH} up to $\tau^7$ for $p=5,7$ and up to $\tau^4$ for $p=11,13$, and Theorem~\ref{t:univ} was checked for $5\le p\le23$, $k\le8$, $k<p$. For Theorem~\ref{t:osc} we integrated \eqref{osc} numerically with the self-consistent mean, period and energy. For $\tau=0.01,\pm0.02$ and both signs of $\chi$ the resulting $R$ agrees with $\sum_{k<16}R_k\tau^k$ to about $10^{-16}$. A second program, written independently, extracted the $R_k(\pm1)$ with $k\le10$ from \eqref{sys} at complex $\tau$, with the same result, and solved \eqref{osc}--\eqref{energy} by Fourier series. The checks of Theorem~\ref{t:osc} are in floating-point arithmetic, without rigorous error bounds.
+\emph{Checks.} With exact rational arithmetic we computed the phase curve and $\Gamma(0)$ for \eqref{fpu} up to $\eps^{32}$ and compared them for $5\le p\le19$ with Proposition~\ref{p:bound} and \eqref{crest}. A second program, written independently, solves \eqref{fpu} directly in odd powers of $\sech\xi$ up to $\eps^{48}$; all $31$ residues with $5\le p\le37$, $1\le k\le6$, $k<p$ in this range agree with Corollary~\ref{c:fpu}. Theorem~\ref{t:hasse} was compared with a direct elimination of the derivatives in \eqref{PH} up to $\tau^7$ for $p=5,7$ and up to $\tau^4$ for $p=11,13$, and Theorem~\ref{t:univ} was checked for $5\le p\le23$, $k\le8$, $k<p$. For Proposition~\ref{t:osc} we integrated \eqref{osc} numerically with the self-consistent mean, period and energy. For $\tau=0.01,\pm0.02$ and both signs of $\chi$ the resulting $R$ agrees with $\sum_{k<16}R_k\tau^k$ to about $10^{-16}$. A second program, written independently, extracted the $R_k(\pm1)$ with $k\le10$ from \eqref{sys} at complex $\tau$, with the same result, and solved \eqref{osc}--\eqref{energy} by Fourier series. The checks of Proposition~\ref{t:osc} are in floating-point arithmetic, without rigorous error bounds.
 
 \emph{Open questions.} (1) Is the bound in Proposition~\ref{p:bound} attained for infinitely many $k$? Among the first $40$ numbers $\rho_k$ for $p=5$ there are $30$ different from $0$, and $27$ among the first $30$ for $p=7$. (2) Do the $R_k(\chi)$ count anything? For $k\le2$ they are the coefficients of the zero near $1$ of $u^3-u+2\chi\tau/(1-\tau)$, which are generalised binomial coefficients, but from $k=3$ on they differ. (3) What replaces \eqref{closed} when quadratic and cubic nonlinearities are both present in the leading balance?
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked the statements and proofs in the notes on which this manuscript is based, recomputed the numbers with its own programs, and read this manuscript. No human expert has checked them. The author chose the problem and the goals and decided how to proceed. The author has not checked every step of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked the statements and proofs in the notes on which this manuscript is based, recomputed the numbers with its own programs, and read this manuscript. In the fourth version the hypothesis on the denominators was restated in standard terms; the proofs were not changed. No human expert has checked them. The author chose the problem and the goals and decided how to proceed. The author has not checked every step of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{9}
-\bibitem{Arith} KAWABE Reona, Denominators in long-wave series of solitary waves, and Fuss--Catalan congruences for water waves, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Arith} KAWABE Reona, Denominators in long-wave series of solitary waves, and Fuss--Catalan congruences for water waves in Nekrasov's parameter, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{BP} A. Buium and E. Previato, Arithmetic Euler top, arXiv:1606.02180 (2016).
 \bibitem{EH} C. J. Earle and R. S. Hamilton, A fixed point theorem for holomorphic mappings, in: \emph{Global Analysis}, Proc. Sympos. Pure Math. 16, AMS, 1970, 61--65.
 \bibitem{Katz} N. M. Katz, Algebraic solutions of differential equations ($p$-curvature and the Hodge filtration), \emph{Invent. Math.} \textbf{18} (1972), 1--118. [Not re-read for this paper.]

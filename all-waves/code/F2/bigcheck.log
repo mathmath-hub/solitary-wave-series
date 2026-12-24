@@ -1,0 +1,8 @@
+discs 150
+part 0/4 of 830 intervals, boxes 384 max Re 1/μ 0.99796 (np.float64(0.2991), np.float64(0.9839)) max Re 1/√α 1.58084 (needed < 1.58114) (np.float64(2.469), np.float64(0.3284)) OK
+discs 150
+part 1/4 of 830 intervals, boxes 373 max Re 1/μ 0.99815 (np.float64(0.3021), np.float64(0.9837)) max Re 1/√α 1.58092 (needed < 1.58114) (np.float64(2.2117), np.float64(0.4461)) OK
+discs 150
+part 2/4 of 830 intervals, boxes 366 max Re 1/μ 0.99835 (np.float64(0.3051), np.float64(0.9834)) max Re 1/√α 1.58087 (needed < 1.58114) (np.float64(2.5331), np.float64(0.2981)) OK
+discs 150
+part 3/4 of 830 intervals, boxes 387 max Re 1/μ 0.99779 (np.float64(0.2962), np.float64(0.9841)) max Re 1/√α 1.58101 (needed < 1.58114) (np.float64(2.6578), np.float64(0.2384)) OK

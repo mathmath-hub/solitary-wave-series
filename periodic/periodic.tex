@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Borel summation of long-wave series for periodic water waves in an explicit range},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rep}{\operatorname{Re}}
+\newcommand{\Imp}{\operatorname{Im}}
+\begin{document}
+\title[Borel summation for periodic water waves]{Borel summation of long-wave series\\ for periodic water waves in an explicit range}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{Preprint, December 24, 2026. Second version: title and abstract state the range; the statement that the constant in the growth law is the same for all periodic waves is no longer made, since it depends on what is held fixed. Partly computer-assisted. Not refereed. Not yet checked by a human expert.}
+\begin{abstract}
+We consider periodic gravity waves on water of finite depth, without vorticity or surface tension, and their expansion in even powers of $\eps=2\pi\times$(conformal depth)/(wavelength), whose leading term is the cnoidal wave of Korteweg and de Vries. The shape of this leading term is given by its elliptic nome $e^{-T}$. First, for every $T\ge1$ and every $0<\eps<\min(T/4,1)$, and with the first Fourier coefficient held fixed as $\eps$ varies, we prove that the wave exists and that its speed parameter, its Fourier coefficients and the height of its crest are exactly the Borel sums of their long-wave series. In physical terms, the waves at the end of this range have wavelengths of $25$ depths for $T=1$ and $6.3$ depths for $T\ge4$, and heights between $0.244$ and less than $0.02$ of the depth. The range is chosen for the computation and is not a natural limit; the highest waves are not reached. This part is computer-assisted and uses ball arithmetic. Second, for every $T>0$, and with the speed parameter prescribed as a function of $\eps$, we determine the growth of the coefficients of the crest height, so that this series diverges for every $\eps\neq0$. The rate is $Ty_1$ with the first positive root $y_1$ of $\tan y=y$. The constant in front depends on which quantity is held fixed.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{s:res}
+\subsection*{Setting}
+Consider a steady two-dimensional irrotational wave of period $\Lambda$ over a flat bottom, without surface tension, in the frame in which it is at rest. Let $Q$ be the flux. The fluid in this frame is the image of a strip of width $d$, the \emph{conformal depth}, under a conformal map that preserves the horizontal period and for which the complex potential is $Q/d$ times the variable in the strip. We choose units with $d=1$ and put
+\[ \eps=\frac{2\pi}{\Lambda},\qquad \beta=\frac{gd^3}{Q^2}=1+\eps^2b . \]
+Let $X+iY$, $0<Y<1$, be the variable in the strip and $\xi=\eps X$. All waves below are even in $\xi$. On the bottom the reciprocal of the speed, in units of $d/Q$, is
+\begin{equation}\label{h}
+1+\eps^2\sum_{n\in\Z}h_ne^{in\xi},\qquad h_{-n}=h_n\in\R,\quad h_0=0 ,
+\end{equation}
+and the height of the surface above its mean over $X$ is
+\begin{equation}\label{s} s(\xi)=\eps^2\sum_{n}\frac{\sinh n\eps}{n\eps}\,h_ne^{in\xi}. \end{equation}
+The leading term of the long-wave expansion is the cnoidal wave: for $T>0$,
+\begin{equation}\label{kdv} h_n\to\frac23\,\frac{n}{\sinh nT},\qquad b\to\tfrac13E_2(T),\qquad E_2(T)=1-24\sum_{n\ge1}\sigma_1(n)e^{-2nT}, \end{equation}
+where $\sigma_1(n)$ is the sum of the divisors of $n$. The poles of this wave nearest to the real axis are $\pm iT$. The elliptic nome is $e^{-T}$. Large $T$ gives a nearly sinusoidal wave and $T\to0$ the solitary wave.
+
+There is freedom in what is held fixed when $\eps>0$. A physical choice would be the Ursell number, (wave height)$\times$(wavelength)$^2$/(depth)$^3$. For the proofs we use two other choices, which agree with it to leading order only:
+\begin{align}
+\text{(A)}&\quad h_1=\frac{2}{3\sinh T}\ \text{ for all }\eps ;&\text{(B)}&\quad \beta=1+\tfrac13E_2(T)\,\eps^2\ \text{ for all }\eps .\label{labels}
+\end{align}
+With either label, $b$, $h_n$ and $s(0)$ have formal expansions in powers of $\eps^2$ for fixed $T$. For a series $\sum c_j\eps^{2j}$ the Borel sum at $\eps>0$ is
+\begin{equation}\label{borel} \frac1\eps\int_0^\infty e^{-s/\eps}\Bigl(\sum_j\frac{c_js^{2j}}{(2j)!}\Bigr)ds , \end{equation}
+where the bracket is a power series with a positive radius of convergence, continued analytically along $s>0$, and the integral is an improper one, $\lim_{S\to\infty}\int_0^S$.
+
+\begin{theorem}[Summability with explicit range]\label{t:sum}
+Let $T\ge1$ and
+\[ 0<\eps<\eps_*(T):=\min\bigl(\tfrac T4,\,1\bigr). \]
+With label \textup{(A)} there is an even periodic wave of the Euler equations, whose surface is a graph, that depends analytically on $\eps$ and tends to the cnoidal wave \eqref{kdv} as $\eps\to0$. For all these $T$ and $\eps$, the numbers $\beta$, $h_n$ $(n\ge2)$ and the crest height $s(0)$ are equal to the Borel sums \eqref{borel} of their long-wave series.
+\end{theorem}
+
+\begin{theorem}[Divergence]\label{t:div}
+Let $y_1=4.4934\ldots$ be the first positive root of $\tan y=y$. With label \textup{(B)}, let $\sum_jc_j\eps^{2j}$ be the long-wave series of the crest height $s(0)$. For every $T>0$,
+\[ (-1)^j\,\frac{(Ty_1)^{2j}}{(2j-1)!}\;c_j\ \longrightarrow\ 4R\qquad(j\to\infty), \]
+where $R$ is the constant defined for the solitary wave in \cite{Small}; it satisfies $0.0016<R<0.0072$. In particular the series diverges for every $T>0$ and every $\eps\ne0$.
+\end{theorem}
+
+In Theorem~\ref{t:sum} the condition $T\ge1$ means that the parameter $m$ (the square of the modulus) of the elliptic functions satisfies $m\le m_1=0.99917\ldots$. The wavelength is $2\pi/\eps$ conformal depths, so for $T\ge4$ all wavelengths above $2\pi$ depths are included, and for $T<4$ all those above $8\pi/T$. The waves at the end of the range $\eps=\eps_*(T)$ have the following size (computed by Newton's method, not part of the proof; the depth is the mean depth).
+\begin{center}\begin{tabular}{ccccc}
+$T$&$m$&$\eps_*$&wavelength/depth&height/depth\\[2pt]\hline\rule{0pt}{13pt}
+1&0.9992&0.25&25.0&0.244\\
+1.5&0.978&0.375&16.7&0.236\\
+2&0.891&0.5&12.5&0.221\\
+3&0.550&0.75&8.3&0.171\\
+4&0.254&1&6.3&0.117\\
+6&0.039&1&6.3&0.016
+\end{tabular}\end{center}
+
+\begin{remark}[The constant depends on what is held fixed]\label{r:lab}
+The limit $4R$ in Theorem~\ref{t:div} belongs to label (B). It does not mean that the constant is the same for all periodic waves in an invariant sense. A change of the label by terms of order $\eps^2$ whose series diverges at the same rate can change the constant. If the wave height divided by $\eps^2$ is held fixed, which to leading order fixes the Ursell number, a computation with floating-point numbers gives for $T=1$ a limit of about $0.10\cdot4R$, and for $T=2$ values above $0.19\cdot4R$ that still increase at the orders we reached. This is not a proof. What does not depend on the label is that the constant $R$ of the inner equation is the source of the growth.
+\end{remark}
+
+\subsection*{What is not claimed}
+Theorem~\ref{t:sum} says nothing about $T<1$, that is, about very long waves close to the solitary one, for which the statement near $\eps=0$ holds (Proposition~\ref{p:small}) but without an explicit range. The bound $\eps_*(T)=\min(T/4,1)$ is a choice that keeps the computation short and not a natural limit. We do not exclude further waves with the same $T$ and $\eps$ away from the one constructed. Theorem~\ref{t:div} concerns label (B) and the crest height only: we have not determined the growth of the coefficients with label (A), nor of those of $\beta$ or of single $h_n$. The highest periodic waves are not reached. The proof of Theorem~\ref{t:div} gives no explicit bound for the speed of convergence.
+
+\subsection*{Relation to earlier work}
+\emph{Solitary waves.} The analogues of both theorems for small solitary waves are proved in our unrefereed manuscript \cite{Small}, from which we take the constant $R$ and the solution of the inner equation in Section~\ref{s:div}. The main new difficulty here is described after Proposition~\ref{p:small}: for periodic waves there are infinitely many resonances on the imaginary $\eps$-axis which accumulate at $0$. The sector used in \cite{Small} is not available and is replaced by a disc.
+
+\emph{Existence.} That periodic waves close to cnoidal ones exist is classical. We know the following works only by title or abstract: Lavrentiev \cite{Lav}, Friedrichs and Hyers \cite{FH} (solitary waves), Littman \cite{Litt}, Ter-Krikorov \cite{TK}, and, with surface tension, Zeidler \cite{Zeid} and Beale \cite{Beale}. In particular we could not obtain the text of \cite{Litt}, whose title, ``On the existence of periodic waves near critical speed'', is close to the existence part of Theorem~\ref{t:sum}, and we do not know whether it discusses series.
+
+\emph{Series.} High-order cnoidal expansions were computed by Fenton \cite{Fen}, and Karabut \cite{K00} gives a recurrence; as far as we could see from an automatic summary of \cite{K00}, neither convergence nor summation is discussed there.
+
+\emph{Exponentially small effects.} Boyd's book \cite{BoydB} has chapters on periodic (``cnoidal'') matching and on resonances of periodic waves of fifth-order KdV type; we have seen only its table of contents. An earlier paper \cite{BoydP}, which we read through an automatic summary, treats spatially periodic solutions of that model equation and calls the expansion asymptotic but divergent. That the constant $R$ of the solitary wave appears in Theorem~\ref{t:div} will not surprise a specialist, because it comes from an equation near the complex singularity of the wave which does not see the period. What we believe to be new is the proof for the Euler equations.
+
+We found no earlier version of Theorem~\ref{t:sum} or \ref{t:div}. The search covered the web, arXiv, Zenodo, GitHub and, in part, zbMATH Open, but not MathSciNet.
+
+\section{Equations}\label{s:eq}
+Write $Z(X+iY)$ for the conformal map and $Z_X=1+g$ on the bottom, $g=\eps^2\sum h_ne^{in\xi}$. On the surface $Z_X=1+c+id$, where
+\[ c=\cos(\partial_X)g,\qquad d=\sin(\partial_X)g,\qquad s=\partial_X^{-1}\sin(\partial_X)g . \]
+On $e^{in\xi}$, with $z=n\eps$, these operators are $\cosh z$, $i\sinh z$ and $\frac{\sinh z}z$. Bernoulli's law on the surface is
+\begin{equation}\label{cubic} (1+K-2\beta s)\bigl((1+c)^2+d^2\bigr)=1,\qquad K=\eps^4k_0, \end{equation}
+with a constant $K$ that belongs to the unknowns; $k_0\to\frac83\sum_{n\ge1}n^2/\sinh^2nT$ as $\eps\to0$. Now let $c_n,d_n,s_n$ be the Fourier coefficients of $\eps^{-2}c,\eps^{-2}d,\eps^{-2}s$, and let brackets denote coefficients of products of these scaled functions. Then \eqref{cubic} reads, for $n\ge0$,
+\begin{gather}\label{main}
+\lambda_nh_n+\bigl[c^2+d^2-4\beta sc-2\beta\eps^2s(c^2+d^2)+k_0(2\eps^2c+\eps^4(c^2+d^2))\bigr]_n+k_0\delta_{n0}=0,\\
+\lambda_n=\frac2{\eps^2}\Bigl(\cosh z-\beta\frac{\sinh z}z\Bigr).\notag
+\end{gather}
+
+An equivalent form is convenient near $\eps=0$. Let $q$ be the speed on the surface, $\tau=\log q$ normalised to mean zero, and $\theta$ the angle of the surface. Then $\theta=\tan(\partial_X)\tau$ and $(e^{3\tau})_X=3\beta'\sin\theta$, where $\beta'$ differs from $\beta$ by the normalisation of $q$. Such changes of label are covered by the remark at the end of Section~\ref{s:small}, so we write $\beta$ again. With $\tau=\eps^2u$, $\zeta=z\coth z$, $\hat w_n=\hat u_n/\zeta$ one has for $n\ne0$
+\begin{equation}\label{fix}
+\hat u_n=M_n\Bigl(-\tfrac13\hat G_n+\frac{i\beta\eps^4}n\hat H_n\Bigr),\qquad M_n=\frac{\eps^2\zeta}{\zeta-\beta},\qquad G=\eps^{-4}(e^{3\tau}-1-3\tau),\quad H=\eps^{-9}(\theta-\sin\theta),
+\end{equation}
+together with the same equation divided by $\zeta$.
+
+\section{A disc near \texorpdfstring{$\eps=0$}{0}}\label{s:small}
+For $\rho>0$ let $D_\rho=\{\eps:\Rep(1/\eps)>\rho\}$. This is the open disc with diameter $(0,1/\rho)$.
+
+\begin{proposition}\label{p:small}
+For every $T>0$ there are $\rho,A,B$ such that for $\eps\in D_\rho$, with label \textup{(B)}, equation \eqref{fix} has a unique even solution near the cnoidal wave. It is analytic in $\eps$, and its formal expansion $\sum\eps^{2n}u_n$ satisfies
+\begin{equation}\label{gev} \Bigl\|u-\sum_{n<N}\eps^{2n}u_n\Bigr\|\le AB^N(2N)!\,|\eps|^{2N}\qquad\text{for all }N,\ \eps\in D_\rho . \end{equation}
+The constants can be chosen uniformly for $T$ in compact subsets of $(0,\infty)$, and for $\beta=1+\eps^2b$ with complex $b$ near $\frac13E_2(T)$.
+\end{proposition}
+
+By the theorem of Nevanlinna and Sokal \cite{Sokal}, \eqref{gev} in such a disc implies that every quantity which is an analytic function of $\eps$ and $u$ is the Borel sum \eqref{borel} of its series for $0<\eps<1/\rho$. (Only even powers occur, so a remainder after an odd number of terms is a remainder of the next even order.)
+
+\emph{The difficulty.} The equation $\zeta=\beta$ has, for $\beta=1$, the roots $z=0$ and $z=\pm iy_j$ with $\tan y_j=y_j$. As $z=n\eps$ with integers $n$, there are resonances at $\eps=\pm iy_j/n$, which accumulate at $\eps=0$ along the imaginary axis. For the solitary wave the frequency variable is continuous and can be rotated together with $\eps$, so that one reaches a sector $|\arg\eps|<\pi$. Here this is impossible. In $D_\rho$, however, the small denominators cost only one power of $\eps$, and two are available.
+
+\begin{proof}[Proof of Proposition~\ref{p:small}]
+\emph{(a) Denominator.} Let $\Rep z>0$, $z=n\eps$, $n\geq1$. The roots $\pm iy_j$ are simple, with $|\zeta'|=y_j$ there. We claim that for $|z|\ge c$ and $\beta$ near $1$
+\begin{equation}\label{den} |\zeta-\beta|\ge c_1|z|\min\bigl(1,\operatorname{dist}(z,\text{roots})\bigr). \end{equation}
+For bounded $z$ this follows by compactness. For large $|z|$ write $\zeta-\beta=z(\coth z-\beta/z)$. If $\Rep z\ge1$, $|\coth z|$ is bounded below. If $0\le\Rep z\le1$, periodicity gives $|\coth z|\ge c\min(1,\operatorname{dist}(z,i\pi(\Z+\frac12)))$, and $\beta/z$ moves the simple zeros only by $O(1/|z|)$.
+
+Since $\beta=1+O(|\eps|^2)$, the roots lie within $O(|\eps|^2/y_j)$ of the imaginary axis. On the other hand $\Rep\eps=|\eps|^2\Rep(1/\eps)>\rho|\eps|^2$, hence $\Rep z>\rho|z||\eps|$. For large $\rho$ the distance in \eqref{den} is therefore at least $\frac12\rho|z||\eps|$, unless it exceeds a constant, and
+\[ |M_n|+\Bigl|\frac{\eps^2}{\zeta-\beta}\Bigr|\le C\Bigl(|\eps|^2+\frac{|\eps|}\rho\Bigr)\qquad(|z|\ge c). \]
+For $|z|<c$ we have $\zeta-\beta=\frac13\eps^2(n^2-E_2+O(\eps^2n^4))$. As $E_2<1$, $M_n=3/(n^2-E_2)+O(|\eps|^2)$.
+
+\emph{(b) Limit equation.} At $\eps=0$, \eqref{fix} is $\hat u_n=-\frac92(n^2-E_2)^{-1}(\hat u*\hat u)_n$ for $n\ne0$, $\hat u_0=0$. The function $u_0=\frac43(\wp(\xi+iT)+\frac1{12}E_2)$ with periods $2\pi$, $2iT$ solves it. Suppose that $v$ is even, $2\pi$-periodic with mean $0$ and
+\[ Lv:=v''-9u_0v+E_2v=\text{const}. \]
+Since $9u_0=12\wp+$const, $L$ is a Lam\'e operator with $n=3$. Its odd periodic solution $u_0'$ belongs to a simple band edge, so that the second, even, solution of $Lv=0$ is not periodic. Differentiating the equation for $u_0$ with respect to $T$ shows that $w=\partial_Tu_0-\frac19\partial_TE_2$ is even, periodic, and $Lw=$ const. Its mean is $-\frac19\partial_TE_2\ne0$, so $w\neq0$ and the constant is not $0$. Hence $v$ is a multiple of $w$, and because its mean vanishes, $v=0$.
+
+\emph{(c) Contraction.} Use the norm $\sup_n|\hat u_n|e^{\varrho|n|}(1+|n|)^4$, $0<\varrho<T$, under which convolution is bounded. The angle $\theta$ loses one derivative, and convolution is still bounded with $(1+|n|)^3$; the factor $1/n$ in \eqref{fix} restores the power. By (a) the map \eqref{fix} tends to the limit map uniformly on $D_\rho$ as $\rho\to\infty$. By (b) it is, after preconditioning with the inverse of the linearisation (which is a compact perturbation of the identity), a contraction near $u_0$. The solution is analytic in $\eps$.
+
+\emph{(d) Growth and remainder.} Take weights $p_N(n)=(2N)!\sum_{i\le2N}(a|n|)^i/i!$ with $a<\varrho$. Then $n^{2j}p_{N-j}\le a^{-2j}p_N$ and $p_N(n_1)p_M(n_2)\le p_{N+M}(|n_1|+|n_2|)$, and a majorant argument gives $|\hat u_{N,n}|\le AB^Np_N(n)e^{-\varrho|n|}$ as in \cite{Small}. The error of the $N$-term expansion of $M_n$ is at most $C|z/c|^{2N}$: for $|z|<c$ by analyticity, for $|z|\ge c$ because $M_n$ is bounded. As $|n|^{2N}e^{-a|n|}\le(2N)!a^{-2N}$, the residual of the partial sum is at most $AB^N(2N)!|\eps|^{2N}$ uniformly in $D_\rho$, as long as $2N\le\kappa/|\eps|$, where the partial sum stays in the ball of (c). For $2N>\kappa/|\eps|$ the claim follows from the size of the terms.
+\end{proof}
+
+\emph{Change of label.} All steps are uniform for $b$ in a complex neighbourhood of $\frac13E_2(T)$. Hence $b$ may be replaced by any function of $\eps$ with an expansion of the type \eqref{gev}, and such expansions are closed under products, composition and inversion. In \eqref{kdv}, $\partial_Th_1\ne0$ and $\partial_Tb\ne0$ at $\eps=0$. So the implicit function theorem expresses $b$ by $h_1$, and Proposition~\ref{p:small} holds with label (A), too.
+
+\section{From an analytic solution on a disc to the Borel sum}\label{s:disc}
+\begin{lemma}\label{l:disc}
+Let $f$ satisfy an estimate of type \eqref{gev} on some disc $D_{\rho_1}$, and let $f$ extend to a bounded analytic function on $D_\rho$, continuous up to the boundary except at $0$, with $0<\rho<\rho_1$. Then the Borel integral \eqref{borel} converges as an improper integral and equals $f(\eps)$ for all $0<\eps<1/\rho$.
+\end{lemma}
+\begin{proof}
+Put $\omega=1/\eps$. On $\Rep\omega>\rho_1$ there is, by \cite{Sokal}, a Borel transform $B$ with $f=\omega\int_0^\infty e^{-s\omega}B(s)ds$. Let $c_0$ be the constant term and $\mathcal A(s)=\int_0^s(B-c_0)$. Then $(f-c_0)\omega^{-2}=\int_0^\infty e^{-s\omega}\mathcal A(s)ds$ and, for $\sigma>\rho_1$,
+\[ \mathcal A(s)=\frac1{2\pi i}\int_{\Rep\omega=\sigma}e^{s\omega}(f-c_0)\,\omega^{-2}\,d\omega . \]
+Since $f$ is bounded for $\Rep\omega\ge\rho$, the integral converges absolutely on $\Rep\omega=\rho$ as well, and the line can be moved there. So $|\mathcal A(s)|\le Ce^{\rho s}$. For $\Rep\omega>\rho$ the function $\omega^2\int_0^\infty e^{-s\omega}\mathcal A\,ds$ is analytic and equals $f-c_0$. Integration by parts gives
+\[ \omega\int_0^Se^{-s\omega}(B-c_0)\,ds=\omega e^{-S\omega}\mathcal A(S)+\omega^2\int_0^Se^{-s\omega}\mathcal A\,ds\ \longrightarrow\ f-c_0 .\qedhere \]
+\end{proof}
+
+Thus Theorem~\ref{t:sum} follows if, for every $T\ge1$, the solution of \eqref{main} with label (A) extends from a neighbourhood of $0$ to the closed disc
+\begin{equation}\label{disc} \{\eps\ne0:\Rep(1/\eps)\ge1/\eps_*(T)\} \end{equation}
+as a bounded analytic function, and if for real $\eps$ the surface is a graph. This is what the computer proves.
+
+\section{The computer-assisted part}\label{s:comp}
+\subsection{Norm and boxes}\label{s:box}
+The unknowns are $x=(k_0,b,h_2,h_3,\dots)$; $h_1=2/(3\sinh T)$ is given and runs through $[0,2/(3\sinh1)]$ when $T$ runs through $[1,\infty]$. For $\eps$ away from $0$ we use $H_n=e^{n\eps}h_n$ in place of $h_n$ and multiply \eqref{main} by $e^{n\eps}$. For $\Rep\eps\ge0$ the numbers $|e^{-z}\cosh z|$, $|e^{-z}\sinh z|$, $|e^{-z}\sinh z/z|$ are at most $1$, so that in the norm
+\begin{equation}\label{norm} \|x\|=\tfrac14|k_0|+\tfrac35|b|+2\sum_{n\ge2}|H_n| \end{equation}
+all products are controlled without loss. For $T\ge3.86$, a range that includes $h_1=0$, we use the unknowns $k_0/h_1^2$, $b$, $h_n/h_1$ and divide \eqref{main} by $h_1$ for $n\ge1$ and by $h_1^2$ for $n=0$; the resulting system is regular at $h_1=0$.
+
+A \emph{box} is a product of a disc $|\eps-\eps_0|\le\delta$ with an interval of $h_1$, considered as the disc $|h_1-h^0|\le\delta'$. Let $u,v$ be the normalised variables in these two unit discs. We choose an approximate solution $\bar x$ which is a polynomial of degree $2$ in $(u,v)$, has components up to $n=N$, and is obtained by Newton's method. The $n$th equation is multiplied by a cubic polynomial in $u$ approximating $1/\lambda_n$ for $n\le L$, and by $1/\lambda_n$ for $n>L$; then the first $L+1$ equations are multiplied by an approximate inverse matrix $A$. For the resulting map $x\mapsto x-\mathcal A\,F(x)$ we need
+\begin{equation}\label{contr} Y+Z_1r+P(r)<r,\qquad Z_1+P'(r)<1 \end{equation}
+for some $r>0$. Here $Y$ bounds the residual of $\bar x$, $Z_1$ the norm of the derivative at $\bar x$, and $P(r)$, a polynomial with nonnegative coefficients starting with $r^2$, the higher order terms. Then there is exactly one solution within distance $r$ of $\bar x$ for every point of the box, and it is analytic in $\eps$ and $h_1$. The set of admissible $r$ found by the program is an interval $[r_-,r_+]$: the solution is within $r_-$ and unique within $r_+$.
+
+\emph{Suprema over a box.} The entries of $Y$ and of the $L+1$ first columns are analytic functions of $(u,v)$. Their suprema are bounded by the sums of the absolute values of their Taylor coefficients. The coefficients are computed by discrete Fourier transforms with $16$ points in $u$ and with $9$ (for $T\ge3.86$: $12$) in $v$; in $v$ the functions are polynomials of degree below this number, so this is exact. In $u$, truncation and aliasing together cost at most $\frac83\mathcal M4^{-16}$, where $\mathcal M$ bounds the coefficient sum on $|u|\le4$ and is computed from the same formulas with all signs positive. We add $4\mathcal M4^{-16}$.
+
+\subsection{Lower bounds for \texorpdfstring{$\lambda_n$}{the denominators}}\label{s:lam}
+The infinitely many components $n>L$ are treated with two estimates of
+\[ F(z)=\cosh z-\frac{\sinh z}z=\frac{z^2}3\prod_{j\ge1}\Bigl(1+\frac{z^2}{y_j^2}\Bigr). \]
+\begin{lemma}\label{l:F}
+Let $\Rep z\ge0$. \textup{(i)} If $|z|\ge2$, then $|F(z)|\ge0.34\Rep z$. \textup{(ii)} If $|z|\le r\le2$, then $|e^{-z}F(z)/z^2|\ge0.93\,e^{-r}F(r)/r^2$.
+\end{lemma}
+\begin{proof}
+Every factor satisfies $|1+z^2/y_j^2|=|z-iy_j||z+iy_j|/y_j^2$, which increases with $\Rep z$ for fixed $\Imp z$. For $|\Imp z|\ge2$ this reduces (i) to the inequality $|\cos y-\frac{\sin y}y|\ge0.34\operatorname{dist}(y,\{y_j\})$ for $y\ge2$, as follows: if $y_j$ is the root nearest to $y=\Imp z$, then the factor $|z-iy_j|=(|\Rep z|^2+(y-y_j)^2)^{1/2}\geq\Rep z$ replaces $|y-y_j|$. For $y$ below the midpoint of $y_{12}$ and $y_{13}$ the inequality is checked by interval arithmetic, using the mean value theorem near the roots; for larger $y$ it follows from $\cos y-\frac{\sin y}y=\sqrt{1+y^{-2}}\cos(y+\arctan\frac1y)$. For $|\Imp z|\le2$, monotonicity in $\Rep z$ reduces the claim to $|F(z)/z^2|\ge0.217$ on the arc $|z|=2$, checked by interval arithmetic, since $0.217|z|^2\ge0.434\Rep z$. For (ii), interval arithmetic on a grid of cells in the half disc gives, in each ring $r'\le|z|\le r''$ of width $\frac1{120}$, the bound $0.95\,e^{-r''}F(r'')/r''^2$. The function $e^{-r}F(r)/r^2=\int_0^1t^2e^{-r}\frac{\sinh rt}{rt}dt$ decreases, by a factor of at least $e^{-1/120}$ over one ring.
+\end{proof}
+In the disc \eqref{disc} we have $\Rep z\ge\rho|z||\eps|$, $\rho=1/\eps_*$, so that Lemma~\ref{l:F} bounds $1/|\lambda_n|$ uniformly for all $n>L$, even where $n\eps$ comes close to $iy_j$ as $\eps\to0$.
+
+\subsection{Covering and gluing}\label{s:glue}
+The interval of $h_1$ is divided into $88$ pieces. For each of them we take the largest value of $\eps_*(T)$ that occurs in it and cover the corresponding disc \eqref{disc}. By complex conjugation the half $\Imp\eps\ge0$ suffices. One box is a full disc $|\eps|\le r_0$ about $0$ (there the weight $e^{n\eps}$ is used only for $n>L$); the rest is covered by discs circumscribed about squares, which are subdivided until \eqref{contr} holds.
+\begin{itemize}
+\item[(1)] \emph{Neighbouring squares.} For each pair of squares with a common piece of edge inside the disc, the two approximate solutions are compared at one common point. Their distance plus $r_-$ of one box is less than $r_+$ of the other, so the two solutions agree at that point, and then on the whole intersection of the two boxes with the disc, which is convex: the set of points where they agree is open and closed. The squares adjacent to the central disc are treated in the same way; there the two norms differ by a factor of at most $e^{L\Rep\eps}$.
+\item[(2)] \emph{Link with $\eps=0$.} At $\eps=0$ the cnoidal wave \eqref{kdv}, including its infinite tail, lies within $r_+$ of the central approximate solution, so it is the solution of the central box at $\eps=0$.
+\item[(3)] \emph{Link with Proposition~\ref{p:small}.} The solution of Proposition~\ref{p:small} tends to the cnoidal wave as $\eps\to0$ in a norm stronger than that of the central box, since $|e^zh_n|\le|\cosh z\,h_n|+|\sinh z\,h_n|$. For small $\eps$ it therefore lies in the uniqueness ball and is the solution of the central box.
+\item[(4)] \emph{Graph.} In the central box and in all boxes on the real axis, $2\eps^2\sum_{n\ge1}|\cosh(n\eps)h_n|<1$. So $1+c>0$ on the surface.
+\end{itemize}
+The solutions so obtained are bounded on \eqref{disc} and analytic. Together with Lemma~\ref{l:disc} this proves Theorem~\ref{t:sum}. For real $\eps$ the solution is real by uniqueness, and the conformal map is a genuine one: $Z_X$ has positive real part on the surface and, by the same estimate since $|\cosh(n\eps Y)|\le\cosh(n\eps)$, in the whole strip, so that $Z$ is injective. The Borel sums of $h_n$ and $s(0)$ are covered by the lemma because $s(0)$ converges uniformly in the norm \eqref{norm}. \qed
+
+\subsection{Rounding}\label{s:round}
+The quantities $Y$, $Z_1$ and $\mathcal M$ are computed in a mid-radius (ball) arithmetic in double precision. The hyperbolic functions at the sample points, the roots of unity and the cnoidal wave are computed with 40 digits in Arb \cite{Arb} and then rounded to balls. For a sum of $n$ products we add $4(n+4)2^{-53}\sum|a||b|$ to the radius, which bounds the error for every order in which the products are added; the radii, which are sums and products of nonnegative numbers, are enlarged by the factor $1+10^{-10}$ after each operation. Apart from the IEEE~754 standard we assume that matrix products are formed by adding the $n$ products in some order, and not by a fast algorithm of Strassen type. The final scalar expressions with nonnegative terms, the bound for $1/|\lambda_n|$ from Lemma~\ref{l:F} and the polynomial $P$, consist of at most a few thousand operations and are enlarged by the factor $1+10^{-9}$ rather than evaluated in ball arithmetic. In the comparisons of Section~\ref{s:glue}(1) we add in addition $10^{-12}$ to the distance. The approximate solutions, the matrices $A$ and the preconditioning polynomials are floating-point numbers taken as exact; nothing is assumed about how accurate they are.
+
+\subsection{Outcome}
+All conditions hold. The $88$ intervals of $h_1$ cover $[0,2/(3\sinh1)]$ without gaps. They use $88$ central discs and $7{,}680$ squares; $14{,}206$ pairs were compared; the largest value of $2\eps^2\sum_{n\ge1}|\cosh(n\eps)h_n|$ was $0.411$. The run takes about $12$ minutes on four processor cores. The inequalities behind Lemma~\ref{l:F} were checked on $38{,}817$ intervals, $76{,}800$ cells and $20{,}000$ arcs. The programs and their logs accompany the manuscript.
+
+\section{Divergence}\label{s:div}
+In this section $T>0$ is fixed, label (B) is used, $\omega=1/\eps$, and $f(\omega)=s(0)$, an even function of $\omega$. Set $g_m=\eps^2h_m$ and $E=\beta\frac{\sinh z}z-\cosh z$, $z=m\eps$; equation \eqref{cubic} is $2Eg_m=$ (products)$_m$ for $m\ge1$.
+
+\subsection{The inner equation}
+Near the pole $\xi=iT$ of the cnoidal wave, on the scale $\xi-iT\sim\eps$, the limit of \eqref{cubic} is the same equation as for the solitary wave, and its Borel transform $g_*$ is the function studied in \cite{Small}: it solves
+\begin{equation}\label{inner}
+2\Bigl(\frac{\sin p}p-\cos p\Bigr)g_*=Q[g_*],\qquad Q=c*c+d*d-4s*c-2s*(c*c+d*d),
+\end{equation}
+where $*$ is convolution on $[0,p]$ and $c=\cos p\,g_*$, $d=-\sin p\,g_*$, $s=\frac{\sin p}pg_*$. It satisfies $g_*(p)=-\frac43p+O(p^3)$, is analytic on $[0,y_1)$ and has a simple pole at $y_1$, up to a logarithm. The constant is
+\[ R=-\frac{Q(y_1)}{2y_1},\qquad 0.0016<R<0.0072\quad\text{\cite{Small}},\qquad R\approx0.00436479\ \text{(numerically)}. \]
+The number $T$ does not occur in \eqref{inner}. We need bounds near $y_1$ also for complex arguments. According to \cite{Small}, $g_*$ is analytic in $\mathbb C$ without the rays $\pm[y_1,\infty)$.
+\begin{lemma}\label{l:pole}
+There are $r_1,C>0$ such that $|g_*^{(k)}(p)|\le C|p-y_1|^{-1-k}$ for $k=0,1,2$, $0<|p-y_1|<r_1$ and $|\arg(y_1-p)|\le\frac\pi6$.
+\end{lemma}
+\begin{proof}
+Let $r_1$ be small, $p_0=y_1-r_1$, and let first $|\arg(y_1-p)|\le\frac\pi2$, $|p-y_1|<r_1$. In every product in $Q[g_*](p)$ at most one factor has its argument between $p_0$ and $p$, because $2p_0>|p|$. So
+\[ 2E_*(p)\,g_*(p)=S(p)+\int_{p_0}^pk(p,p')\,g_*(p')\,dp', \]
+integrated along the segment. (The path of the convolution from $0$ to $p$ is deformed to $0\to p-p_0\to p_0\to p$, which is symmetric under $p'\mapsto p-p'$. This is allowed because the triangle with vertices $0,p_0,p$ and its image under this map do not meet the rays $\pm[y_1,\infty)$.) Here $S$ collects the products in which no argument lies beyond $p_0$, and is analytic and bounded for $|p-y_1|<r_1$. The kernel $k$ consists of trigonometric multipliers, of $g_*(p-p')$ and of convolutions of two such functions, so it is analytic for small $|p-p'|$. As $g_*(0)=0$, $|k(p,p')|\le C|p-p'|$. On the segment write $p'=(1-\nu)p_0+\nu p$. Then $|p-p'|\le2(1-\nu)r_1$ and $|p'-y_1|\ge\Rep(y_1-p')\ge(1-\nu)r_1$, hence $|p-p'|\le2|p'-y_1|$. For $H(p)=(p-y_1)g_*(p)$ this gives, since $E_*$ has a simple zero at $y_1$,
+\[ |H(p)|\le C+C\int_{p_0}^p|H(p')|\,|dp'| . \]
+Gronwall's inequality along the segment bounds $H$. This is the case $k=0$, in the half disc. For $|\arg(y_1-p)|\le\frac\pi6$ the disc of radius $\frac12|p-y_1|$ about $p$ lies in the half plane $|\arg(y_1-\cdot)|\le\frac\pi3$, and Cauchy's estimate gives $k=1,2$ (after reducing $r_1$).
+\end{proof}
+
+\subsection{Coefficients as integrals over a strip}
+By Proposition~\ref{p:small}, $f-\sum_{i\le j}c_i\omega^{-2i}=O(\omega^{-2j-2})$ for $\Rep\omega\ge\rho$, and by symmetry for $\Rep\omega\le-\rho$. By Cauchy's theorem, $c_j$ equals $\frac1{2\pi i}$ times the integral of $f\omega^{2j-1}$ over a closed curve near $|\omega|=r_0$, which is $O(C^j)$, plus the integrals over the two sides of the strip $|\Rep\omega|\le\rho$ above and below that curve. Inside the strip $f$ has resonances $\omega=\pm im/y_i$ for all roots $y_i$. They are dense in the imaginary axis if all $i$ are used, so one cannot simply cross the strip. We truncate.
+
+For $n\ge n_0$, $n_0\ge36$, let $P_n=\{|\Rep\omega|\le\rho,\ (n-\frac12)/y_1\le|\Imp\omega|\le(n+\frac12)/y_1\}$, $Y_n=\lfloor7n/y_1\rfloor$, and let $f_n$ belong to the solution of the equations in which only $|m|\le Y_n$ is kept.
+
+\emph{(i) Analyticity.} In $P_n$ we have $|z|\le7n/(n-\frac12)<7.1<y_2=7.7252\ldots$, so only $y_1$ can be resonant. Since $|m\eps-iy_1|=y_1|\omega-\omega_m|/|\omega|$ with $\omega_m=\mp im/y_1$, the quantity $|\eps^2/E|$ is at most $C/(n|m-n|)$ for $m\ne n$, $|z|\ge c$, and at most $C/(nd_0)$ for $m=n$ if $|\omega-\omega_n|\ge d_0$. The contraction of Proposition~\ref{p:small} therefore works in $P_n$ outside the two discs $|\omega-\omega_n|<d_0$, and $f_n$ is analytic there.
+
+\emph{(ii) Truncation error.} On $\Rep\omega=\pm\rho$ we have $|f-f_n|\le C|\omega|^Ce^{-\varrho Y_n}$ for every $\varrho<T$, because the coefficients decay like $e^{-\varrho|m|}$. This holds for $\cosh z\,g_m$ and $\sinh z\,g_m$ too, which are the Fourier coefficients of convergent power series in $\tau$, $\theta$. With $\varrho=0.9T$, $\varrho Y_n\ge1.40\,Tn-C$, and the total contribution to $c_j$ is smaller than the main term below by the factor $Cj^C1.40^{-2j}$. The same holds for $f_n-f_{n\pm1}$ on the common horizontal edges.
+
+\emph{(iii) Expansion inside the strip.} Fix $j$ and insert the partial sum up to order $j$ into the truncated system. The residual is $O(|\omega|^{-2j-2})$: for $|z|<c$ by Taylor's formula, for $|z|\ge c$ because $\eps^2/E$ is bounded outside the two discs by (i) and the decay $e^{-\varrho|m|}$ absorbs $|z/c|^{2j+2}$, and the truncated part is $O(e^{-\varrho Y_n})$. The contraction gives $f_n-\sum_{i\le j}c_i\omega^{-2i}=O(|\omega|^{-2j-2})$ in $P_n$ outside the two discs, uniformly in $n$. So the integrals of $(f_n-\sum)\omega^{2j-1}$ across the strip tend to $0$ at infinity, and the partial sum itself is analytic in the strip and contributes nothing.
+
+Consequently, up to exponentially smaller terms,
+\begin{equation}\label{cj} c_j=\frac1{2\pi i}\sum_{n\ge n_0}\ \oint_{|\omega-\omega_n|=d_0}f_n\,\omega^{2j-1}\,d\omega\;+\;(\text{the same for }\bar\omega_n),
+\end{equation}
+with circles run through counterclockwise. (The right side of the strip is run through upwards and the left side downwards, so the residues enter with a plus sign.)
+
+\subsection{Inside a small disc}\label{s:in}
+Keep $A=g_n$ as a parameter, $|A|\le\delta_1n^{-4}e^{-\varrho n}$ with a small constant $\delta_1$, and solve the equations with $m\ne n$, $|m|\le Y_n$, for the other components. For $m\ne n$ the bound $|\eps^2/E|\le C/(n|m-n|)$ of (i) holds in the whole disc $|\omega-\omega_n|\le d_0$. So the contraction of Proposition~\ref{p:small} applies to these equations: for $n\ge n_0$ there is exactly one solution within a distance $\delta_0$ of the cnoidal wave in the norm used there, taken over the components $m\ne n$ only, with $\delta_0>0$ independent of $n$ and $\omega$, and it is analytic in $A$ and $\omega$. We refer to this as the \emph{reduced solution}; it is defined without reference to Section~\ref{s:lat}. The sizes stated next use the uniform inverse in a sharper norm that is proved in Section~\ref{s:lat}, and that section uses nothing from here except the uniqueness of the reduced solution. Put $\eps=i\kappa$, $t_m=\kappa m$. The response to $A$ is as follows. For $m=n\mp l$ we have $|E_m|\ge c\kappa l$, and $g_l=O(\kappa^2le^{-Tl})$; so $\delta g_m=O(\kappa e^{-Tl})A$, and back in the $n$th equation this gives $O(\kappa^3)A$. Also $K=O(\kappa^4)$. Hence
+\begin{equation}\label{A} (2E(t_n)+O(\kappa^3))\,A=N_n(\omega)+O(|A|^2), \end{equation}
+with $N_n$ the products formed with $g_n=0$. As $E$ has a simple zero in $\omega$ with derivative $\sim-i\kappa y_1\sin y_1$, the $O(\kappa^3)$ term moves the zero by $O(\kappa^2)$ only. On the circle $|A|\le n^Ce^{-Tn}$, which is in the admitted range for large $n$ because $\varrho<T$, and the quadratic term contributes at most $n^Ce^{-2Tn}$. In the crest height $f_n$ the direct term $2\frac{\sin t_n}{t_n}A$ dominates; the other components contribute $O(\kappa)$ times as much.
+
+\subsection{The equation on a lattice}\label{s:lat}
+With $g_m=\kappa e^{-Tm}\mathcal G(t_m)$ the equation becomes $2E\mathcal G=Q_\kappa[\mathcal G]$, $E(t)=\beta\frac{\sin t}t-\cos t$, where $Q_\kappa$ is obtained from $Q$ by replacing the convolution by
+\begin{equation}\label{star}
+(f\star h)(t_m)=\kappa\sum_{0<m'<m}f(t_{m'})h(t_{m-m'})+\kappa\sum_{l\ge1}\bigl[f(t_{m+l})h(t_l)+f(t_l)h(t_{m+l})\bigr]e^{-2Tl},
+\end{equation}
+with the opposite sign of the last sum in $d\star d$, and where $\mathcal G(t_n)=0$ is imposed. We claim
+\begin{equation}\label{N} N_n=\kappa e^{-Tn}\bigl(Q(y_1)+o(1)\bigr)\qquad(\kappa\to0,\ t_n\to y_1). \end{equation}
+
+\emph{Real and complex $\kappa$.} By symmetry the zero of the coefficient in \eqref{A} lies on the imaginary $\omega$-axis, so that \eqref{N} is needed for real $\kappa$ only, and we write the proof for real $\kappa$. The estimates in Section~\ref{s:in} are used on the disc $|\omega-\omega_n|\le d_0$, where $\kappa=y_1/n+O(d_0n^{-2})$ is complex. There the points $t_m=\kappa m$, $m\le Y_n$, lie on a ray at a distance $O(d_0|\kappa|)$ from the real axis, and $|t_n-y_1|\le Cd_0|\kappa|$. We fix $d_0$ so small that $|t_m-y_1|\ge\frac12|\kappa|$ for all $m\ne n$. Below, the only facts used about $E$ are $|E(t_m)|\ge c|t_m-y_1|$ for $|t_m|\ge\tau$ and the expansion \eqref{Eexp} for $|t_m|\le\tau$, and those used about $g_*$ are its analyticity near $[0,y_1)$ and the bounds of Lemma~\ref{l:pole}. Both hold on the ray, because the points $t_m$ with $m<n$ satisfy $|\arg(y_1-t_m)|\le Cd_0$. With $\kappa$, $t$ replaced by $|\kappa|$, $|t|$ in the weights and integrals taken along the ray, all estimates of Steps 1--5 remain true with other constants.
+
+\emph{Conventions.} Throughout, $\ell=\log\frac1\kappa$, and $\kappa$ is small. $C$ denotes constants that depend on $T$ and, after they have been fixed in this order, on $\tau$, $M_0$ and $\Lambda$; where a choice of these numbers is still to be made, we say on what $C$ does not depend. The lattice points are $t=t_m=\kappa m$ with $1\le m\le Y_n$, $m\ne n$; those with $m<n$ form $J_1$, those with $m>n$ form $J_2$. We have $t_n=y_1+O(\kappa^2)$ at the zero of $E$, so $|t-y_1|\ge\frac12\kappa$ on both sets, and $|E(t)|\ge c|t-y_1|$ for $\tau\le t\le7$ and any fixed $\tau>0$, with $c$ depending on $\tau$. Exactly,
+\begin{equation}\label{Eexp} 2E(t)=2E_*(t)-\tfrac23E_2\kappa^2\,\tfrac{\sin t}t,\qquad E_*(t)=\tfrac{\sin t}t-\cos t=\tfrac13t^2+O(t^4). \end{equation}
+As $m^2-E_2\ge1-E_2>0$ and the correction to $\frac23\kappa^2(m^2-E_2)$ is $O(t^4+\kappa^2t^2)$, we have $2E\ge c(t+\kappa)^2$ for $t\le\tau$. The constant $K$ in \eqref{cubic} is given by the zeroth equation; it is $O(\kappa^4)$, and its contributions $K(2c+c^2+d^2)/(2E)$ are $O(\kappa^2)$ times the terms kept, in all norms below. We do not mention it again.
+
+We look for $\mathcal G=\mathcal G_a+f$ on $J_1$, where
+\[ \mathcal G_a=\mathcal G_0+r=g_*+e,\qquad \mathcal G_0=\frac{-\frac43t}{1-e^{-2Tt/\kappa}}, \]
+with $r=g_*+\frac43t=O(t^3)$ and $e=\mathcal G_0+\frac43t$, so that $|e(t_m)|\le C\kappa e^{-Tm}$.
+On $J_1$ we use the norm
+\[ \|f\|=\sup_{J_1}\frac{|f|}W,\qquad W(t)=(t+\kappa)^{5/2}e^{\Lambda t}\max\Bigl(1,\frac1{y_1-t}\Bigr),\qquad\Lambda\kappa\le\tfrac12T . \]
+Near $y_1$ we use $|g_*^{(k)}(t)|\le C(y_1-t)^{-1-k}$, $k\le2$, from Lemma~\ref{l:pole}.
+
+\emph{Step 1: the residual.} Let $\varrho_a=(Q_\kappa[\mathcal G_a]-2E\mathcal G_a)/(2E)$, where the last sum in \eqref{star} is restricted to indices in $J_1$. We show $\|\varrho_a\|\le C\kappa^{1/2}$. Two equations hold exactly: the KdV equation on the full lattice, and \eqref{inner} with its lowest order,
+\[ \tfrac23\kappa^2(m^2-E_2)\,\mathcal G_0+3\,\mathcal G_0\star\mathcal G_0=0,\qquad 2E_*g_*=Q[g_*],\qquad \tfrac23t^2g_0+3\,g_0*g_0=0\quad(g_0=-\tfrac43t). \]
+Subtracting the first two and adding the third we write $2E\mathcal G_a-Q_\kappa[\mathcal G_a]$ as the sum of the following terms.
+\begin{itemize}
+\item[(a)] By \eqref{Eexp}, the linear terms leave $(2E_*-\frac23t^2)e-\frac23E_2\kappa^2(\frac{\sin t}t-1)\mathcal G_0-\frac23E_2\kappa^2\frac{\sin t}t\,r$. For $t\le\tau$ this is at most $C(t^4\kappa e^{-Tm}+\kappa^2(t+\kappa)^3)\le C\kappa^2(t+\kappa)^3$.
+\item[(b)] The products leave the difference between $Q_\kappa[\mathcal G_a]+3\mathcal G_0\star\mathcal G_0$ and $Q[g_*]+3g_0*g_0$. The part with $\beta-1=O(\kappa^2)$ is $O(\kappa^2(t+\kappa)^3)$. For $\beta=1$ the quadratic part of $Q$ has the symmetric kernel $\mathsf K(a,b)=\cos(a-b)-2(\frac{\sin a}a\cos b+\frac{\sin b}b\cos a)=-3+O((a+b)^2)$, and
+\[ \mathsf K\,\mathcal G_a(a)\mathcal G_a(b)+3\,\mathcal G_0(a)\mathcal G_0(b)=(\mathsf K+3)\,\mathcal G_a(a)\mathcal G_a(b)-3\bigl[r(a)\mathcal G_0(b)+\mathcal G_0(a)r(b)+r(a)r(b)\bigr]. \]
+The same identity holds with $g_*$, $g_0$ in place of $\mathcal G_a$, $\mathcal G_0$. So in this combination every product has, compared with $\mathcal G_0(a)\mathcal G_0(b)$ alone, an additional factor $O((t+\kappa)^2)$, and so do the cubic terms because of their third factor and the additional summation. (For $\mathcal G_0\star\mathcal G_0$ alone the difference between sum and integral would be $O(\kappa^2t)$, which is too large.) In the last sum of \eqref{star} the kernel is $\mathsf K(a,-b)$, for which the same holds. The last sum in \eqref{star} is therefore at most $C\kappa\sum_l\kappa(l+1)(t+\kappa l)^3e^{-2Tl}\le C\kappa^2(t+\kappa)^3$. In the first sum, replacing $\mathcal G_a$ by $g_*$ costs at most $C(t+\kappa)^2\,\kappa\sum_l\kappa e^{-Tl}(t+\kappa)\le C\kappa^2(t+\kappa)^3$. What is left is the difference between a sum $\kappa\sum_{0<m'<m}\phi(t_{m'})$ and the integral $\int_0^t\phi$, where $\phi$ vanishes at both ends. This is the error of the trapezoidal rule, at most $\kappa^2\int_0^t|\phi''|$. Since $\phi$ vanishes to total order $4$ in $(t',t-t')$, $\phi''=O(t^2)$ and the error is $O(\kappa^2t^3)$. In the cubic terms the rule is applied twice: the inner error is $O(\kappa^2t)$, and the convolution with $s=O(t)$ makes it $O(\kappa^2t^3)$.
+\end{itemize}
+For $t\le\tau$ the residual is thus at most $C\kappa^2(t+\kappa)^3/(t+\kappa)^2=C\kappa^2(t+\kappa)\le C\kappa^{1/2}(t+\kappa)^{5/2}$. For $\tau\le t<y_1$ the same terms are $O(\kappa^2/(y_1-t))$. For the trapezoidal rule this follows from
+\[ \int_0^t|\phi''|\,dt'\le C+C\int_0^t\Bigl[\frac{t-t'}{(y_1-t')^3}+\frac1{(y_1-t')^2}+\frac1{y_1-t'}\Bigr]dt'\le\frac C{y_1-t} ; \]
+for the terms with $e$, from $\kappa\sum_l\kappa e^{-Tl}(y_1-t)^{-1}$. The indices $m+l\ge n$ omitted from the last sum give at most $C\kappa^2(n-m+1)e^{-2T(n-m)}$. Division by $2E$ gives $C\kappa^2(y_1-t)^{-2}\le C\kappa(y_1-t)^{-1}\le C\kappa W(t)$.
+
+\emph{Step 2: the linearisation away from $t=0$.} Let $\mathcal Lf=Q_\kappa'[\mathcal G_a]f/(2E)$, acting on functions on $J_1$. \emph{Claim: there are $M_0$ and $\Lambda$ such that for all small $\kappa$}
+\begin{equation}\label{tail} |\mathcal Lf(t_m)|\le0.8\,\|f\|\,W(t_m)\qquad\text{for } M_0<m<n . \end{equation}
+Let $\|f\|\le1$. The kernel with which $f(t')$, $t'<t$, enters $Q'_\kappa[\mathcal G_a]f$ is $-6\,\mathcal G_a(t-t')+O\bigl((t+\kappa)^2(t-t'+\kappa)\bigr)$ for $t\le\tau$; for all $t<y_1$ it is at most $C(t-t'+\kappa)$ if $t-t'\le\frac12y_1$ and at most $C/(y_1-t+t')$ otherwise.
+
+\emph{Range $M_0\kappa<t\le\tau$.} Here $2E=\frac23t^2(1+O(\tau^2+M_0^{-2}))$ and $|6\mathcal G_a(\kappa l)|\le8\kappa l+C\kappa e^{-Tl}+C(\kappa l)^3$. As $e^{\Lambda t'}\le e^{\Lambda t}$, the values with $t'<t$ contribute at most
+\[ (1+C\tau^2+CM_0^{-2})\,\frac{12}{t^2}\,\kappa\sum_{m'<m}(t-t'+Ce^{-T(m-m')}\kappa)(t'+\kappa)^{5/2}e^{\Lambda t}
+\le\Bigl(\frac{12}{\frac72\cdot\frac92}+C\tau^2+\frac C{M_0}\Bigr)W(t), \]
+because $\int_0^t(t-t')t'^{5/2}dt'=t^{9/2}/(\frac72\cdot\frac92)$. The last sum in \eqref{star} contributes at most
+\[ \frac{C\kappa}{t^2}\sum_{l\ge1}\bigl[W(t+\kappa l)\,\kappa(l+1)+W(\kappa l)\,(t+\kappa l)\bigr]e^{-2Tl}\le\frac C{M_0^2}W(t), \]
+since $e^{\Lambda\kappa l}\le e^{Tl/2}$. As $12/(\frac72\cdot\frac92)<0.762$, we get \eqref{tail} by fixing first $\tau$ small and then $M_0$ large. In this range $C$ does not depend on $\tau$, $M_0$, $\Lambda$, so neither choice depends on $\Lambda$.
+
+\emph{Range $\tau<t<y_1$.} Here $C$ and $c$ may depend on $\tau$ but not on $\Lambda$. Divide by $W(t)$ and use $|E|\ge c(y_1-t)$, so that $|E|\max(1,(y_1-t)^{-1})\ge c$. The values with $t-t'\le\frac12y_1$ contribute at most
+\[ C\kappa\sum_{t'<t}(t-t'+\kappa)\,e^{-\Lambda(t-t')}\Bigl(1+\frac1{y_1-t'}\Bigr)\le C\Bigl(\frac1{\Lambda^2}+\frac1\Lambda+\kappa\ell\Bigr), \]
+because $t-t'\le y_1-t'$. Those with $t-t'>\frac12y_1$ contribute at most $Ce^{-\Lambda y_1/2}\kappa\sum_{t'}(t'+\kappa)^{5/2}/(y_1-t+t')\le Ce^{-\Lambda y_1/2}$. In the last sum of \eqref{star} we use $(y_1-t-\kappa l)^{-1}\le C(l+1)(y_1-t)^{-1}$ for $t+\kappa l\in J_1$. The term with $f(t+\kappa l)$ is at most $C\kappa^2W(t)/|E|\le C\kappa W(t)$, and the one with $f(\kappa l)$ at most $C\kappa^{7/2}(y_1-t)^{-1}/|E|\le C\kappa^{5/2}W(t)$. So \eqref{tail} holds if $\Lambda$ is large and then $\kappa$ small. From now on $\tau,M_0,\Lambda$ are fixed.
+
+\emph{Step 3: the inverse of the linearisation.} \emph{Claim: $1-\mathcal L$ is invertible and $\|(1-\mathcal L)^{-1}\|\le C$ for small $\kappa$.} Split $f=(f_H,f_\infty)$ into the values with $m\le M_0$ and $m>M_0$ and $\mathcal L$ into four blocks accordingly. By \eqref{tail} the block $\mathcal L_{\infty\infty}$ has norm at most $0.8$, and $f_\infty$ can be eliminated:
+\[ (1-\mathcal L)f=\varrho\iff f_\infty=(1-\mathcal L_{\infty\infty})^{-1}(\varrho_\infty+\mathcal L_{\infty H}f_H),\quad \mathcal M_\kappa f_H=\varrho_H+\mathcal L_{H\infty}(1-\mathcal L_{\infty\infty})^{-1}\varrho_\infty, \]
+with the $M_0\times M_0$ matrix $\mathcal M_\kappa=1-\mathcal L_{HH}-\mathcal L_{H\infty}(1-\mathcal L_{\infty\infty})^{-1}\mathcal L_{\infty H}$. All blocks are bounded uniformly in $\kappa$, by the estimates of Step 2 and, for $m\le M_0$, by $2E\ge c\kappa^2$. So the claim follows if $\mathcal M_\kappa$, written in the variables $\varphi(m)=\kappa^{-5/2}f(\kappa m)$, converges to an invertible matrix.
+
+For fixed $m,m'$ the matrix entries of $\mathcal L$ converge, as $\kappa\to0$, to those of the linearised KdV operator
+\begin{equation}\label{L0} (\mathcal L_0\varphi)(m)=\frac{-9}{m^2-E_2}\Bigl[\sum_{0<m'<m}G_0(m-m')\varphi(m')+\sum_{l\ge1}\bigl(G_0(l)\varphi(m+l)+G_0(m+l)\varphi(l)\bigr)e^{-2Tl}\Bigr], \end{equation}
+$G_0(l)=-\frac43l/(1-e^{-2Tl})$, on functions on $\{1,2,\dots\}$ with the norm $\sup|\varphi(m)|(m+1)^{-5/2}$. For fixed $m$ the sum over $m'>M'$ in $\mathcal Lf(t_m)$ is at most $Ce^{-TM'}\|f\|$, uniformly in $\kappa$. Hence, if $\varphi_\kappa$ is bounded in norm and converges pointwise to $\varphi$, then $\mathcal L\varphi_\kappa\to\mathcal L_0\varphi$ pointwise. Applying this to each term of the Neumann series of $(1-\mathcal L_{\infty\infty})^{-1}$, whose $k$th term is at most $0.8^k$, we get $\mathcal M_\kappa\to\mathcal M_0$, where $\mathcal M_0$ is formed in the same way from $\mathcal L_0$; \eqref{tail} holds for $\mathcal L_0$ by the first part of Step 2.
+
+If $\mathcal M_0\varphi_H=0$, then $\varphi=(\varphi_H,\,(1-\mathcal L_{0,\infty\infty})^{-1}\mathcal L_{0,\infty H}\varphi_H)$ satisfies $\varphi=\mathcal L_0\varphi$ and $|\varphi(m)|\le C(m+1)^{5/2}$. The function $v$ with Fourier coefficients $\hat v_{\pm m}=e^{-Tm}\varphi(m)$, $\hat v_0=0$, is analytic, even and $2\pi$-periodic, and \eqref{L0} says that $-n^2\hat v_n-9(u_0v)^\wedge_n+E_2\hat v_n=0$ for $n\ne0$, that is, $Lv=\text{const}$ with the operator $L$ from part (b) of the proof of Proposition~\ref{p:small}. This $v$ is smooth, even, $2\pi$-periodic and has mean $0$, which is all that was assumed there, and we showed that $v=0$. So $\varphi=0$ and $\mathcal M_0$ is invertible. This proves the claim.
+
+\emph{Step 4: nonlinear terms on $J_1$.} The quadratic and cubic terms in $f$, divided by $2E$, are bounded by $C(\|f\|^2+\|f\|^3)W$, and similarly for differences. For the quadratic ones: if $t\le\tau$, the first sum in \eqref{star} gives $C(t+\kappa)^6/(t+\kappa)^2\le CW(t)$ and the last sum $C\kappa^{7/2}(t+\kappa)^{5/2}/\kappa^2\leq CW(t)$. If $t>\tau$, $\kappa\sum_{t'<t}W(t')W(t-t')$ is bounded, because $W(t-t')\le C(t-t'+\kappa)$ where $t'$ is near $y_1$, and conversely; division by $E$ gives $C/(y_1-t)$. The cubic terms contain one more convolution with a function having the same bounds.
+
+If the values on $J_2$ are given, with
+\begin{equation}\label{J2} |\mathcal G(t)|\le B\,\frac{1+(t-y_1)\ell}{t-y_1}\qquad(t\in J_2), \end{equation}
+they enter the equations on $J_1$ only through the last sum in \eqref{star}. There they contribute at most $C\kappa\sum_{l>n-m}\frac{B\ell}{\kappa(m+l-n)}\kappa(l+1)e^{-2Tl}\le CB\kappa\ell\,e^{-T(n-m)}$, and after division by $2E$ at most $CB\kappa\ell\,W(t)$: for $t\ge\tau$ because $W\ge c/(y_1-t)$, for $t<\tau$ because of the factor $e^{-T(n-m)}$. By Steps 1 and 3 the contraction principle gives a unique small solution on $J_1$, and
+\begin{equation}\label{J1} \mathcal G=g_*+e+f,\qquad\|f\|\le C(\kappa^{1/2}+B\kappa\ell)\qquad\text{on }J_1. \end{equation}
+In particular $|\mathcal G|\le C(t+\kappa)\max(1,(y_1-t)^{-1})$ there.
+
+\emph{Step 5: beyond $y_1$.} Let $t\in J_2$ and $x=t-y_1$, $\frac12\kappa\le x\le7-y_1$. Since $2y_1>7$, at most one factor in each term of the first sum in \eqref{star}, also in the cubic terms, has its argument in $J_2$; the others then have arguments at most $7-y_1<y_1-1$, where $|\mathcal G|\le C(t+\kappa)$. In the last sum two factors in $J_2$ occur only with $e^{-2Tl}$, $l>n$, which is negligible. So on $J_2$ the equation is linear up to negligible terms, $2E\mathcal G=S+\mathcal V\mathcal G$, where $S$ contains the products of values on $J_1$. By \eqref{J1},
+\[ |S(t)|\le C+C\kappa\sum_{t'\in J_1}\frac{x+(y_1-t')+\kappa}{y_1-t'}\le C(1+x\ell). \]
+We solve this equation with the weight $V(x)=(1+Ax\ell)e^{\Lambda'x}/x$. As $|E|\ge cx$, we have to bound $\mathcal VV$ by a small multiple of $xV$. The first sum in \eqref{star} gives at most
+\begin{align*} C\int_{\kappa/2}^x(x-x'+\kappa)\,\frac{1+Ax'\ell}{x'}\,e^{\Lambda'x'}dx'&\le Ce^{\Lambda'x}\Bigl[x(\ell+C)+\kappa\ell+A\ell\Bigl(\min\Bigl(\frac{x^2}2,\frac1{\Lambda'^2}\Bigr)+\frac\kappa{\Lambda'}\Bigr)\Bigr]\\
+&\le C\Bigl(\frac1A+\frac1{\Lambda'}\Bigr)xV(x)+C\kappa\ell\,xV(x), \end{align*}
+since $\min(x^2/2,\Lambda'^{-2})\le x/\Lambda'$ and $\kappa\le2x$. The last sum gives at most $C\kappa^2V(x)\le C\kappa\,xV(x)$. Hence for $A$ and $\Lambda'$ large and $\kappa$ small $\mathcal V/(2E)$ is a contraction, and we obtain \eqref{J2} with a constant $B$ which depends only on the constant in the bound for $\mathcal G$ on $J_1$. That constant is independent of $B$ as long as $B\kappa\ell\le1$, and the effect of $J_2$ on $J_1$ is $O(\kappa\ell)$, also for differences. So for small $\kappa$ the two problems are solved together by iteration, with \eqref{J2} and $\|f\|\le C\kappa^{1/2}$.
+
+\emph{This is the reduced solution of Section~\ref{s:in} with $A=0$.} For $g_m=\kappa e^{-Tm}\mathcal G(t_m)$ the distance to the cnoidal wave in the norm of Proposition~\ref{p:small}, that is, $\sup_m\kappa^{-1}|\mathcal G-\mathcal G_0|(t_m)\,e^{-(T-\varrho)m}(1+m)^4$, tends to $0$: for $m\le\frac12n$ we have $|\mathcal G-\mathcal G_0|\le C(t+\kappa)^{5/2}$, and for larger $m$ the exponential dominates all powers of $\kappa$. So for small $\kappa$ it is less than $\delta_0$, and by the uniqueness stated in Section~\ref{s:in} the two solutions coincide.
+
+\emph{Step 6: $N_n$.} Now $t=t_n=y_1+O(\kappa^2)$, and the first sum in \eqref{star} contains values on $J_1$ only. We replace $\mathcal G$ by $g_*$ in it. By \eqref{J1} the error is at most
+\[ C\kappa\sum_{m<n}\Bigl(\frac{\kappa^{1/2}}{y_1-t_m}+\kappa e^{-Tm}\Bigr)|\mathcal G(t_{n-m})|\le C\kappa^{1/2}+C\kappa, \]
+because $|\mathcal G(t_{n-m})|\le C(y_1-t_m+\kappa)$ for $t_m$ near $y_1$, while for small $m$ it is at most $C/(\kappa m)$. The product $g_*(t')g_*(y_1-t')$ is bounded with derivative $O((y_1-t')^{-1})$ near $t'=y_1$, and similarly at $0$, so the sum differs from the integral by $O(\kappa\ell)$. The cubic terms are treated in the same way. The last sum in \eqref{star} is at most $C\kappa\sum_l\frac{\ell}{\kappa l}\kappa(l+1)e^{-2Tl}\le C\kappa\ell$ by \eqref{J2}. This proves \eqref{N}. The function $e$, the only place where $T$ enters $\mathcal G_a$, contributes $O(\kappa)$.
+
+\subsection{Summing up}\label{s:sumup}
+Let $\omega_n=-in/y_1$, that is, $\eps=i\kappa$ with $\kappa=y_1/n$. By \eqref{A} and \eqref{N}, the residue of $f_n$ at the zero near $\omega_n$ is
+\[ 2\,\frac{\sin y_1}{y_1}\cdot\frac{\kappa e^{-Tn}Q(y_1)}{2\cdot(-i\kappa y_1\sin y_1)}(1+o(1))=\frac{iQ(y_1)}{y_1^2}e^{-Tn}(1+o(1))=-\frac{2iR}{y_1}e^{-Tn}(1+o(1)), \]
+and that at $\bar\omega_n$ is the complex conjugate. The zero differs from $\omega_n$ by $O(\kappa)$, because the zero of $\beta\frac{\sin t}t-\cos t$ is $y_1+O(\kappa^2)$. This changes $\omega_n^{2j-1}$ by the factor $1+O(j\kappa^2)=1+o(1)$ for the relevant $n\approx2j/T$. Inserting this in \eqref{cj} we get
+\[ c_j\sim2\cdot\Bigl(-\frac{2iR}{y_1}\Bigr)\sum_{n}e^{-Tn}\Bigl(-\frac{in}{y_1}\Bigr)^{2j-1}=4R\,(-1)^jy_1^{-2j}\sum_nn^{2j-1}e^{-Tn}. \]
+Finally $\sum_{n\ge1}n^{2j-1}e^{-Tn}=(2j-1)!\sum_{k\in\Z}(T+2\pi ik)^{-2j}\sim(2j-1)!\,T^{-2j}$, and the finitely many $n<n_0$ are negligible. This proves Theorem~\ref{t:div}. \qed
+
+\smallskip
+The number $T$ enters only through the factor $e^{-Tn}$. The strength $Q(y_1)$ of the resonance is determined next to the pole of the wave, where all cnoidal waves and the solitary wave look alike.
+
+\section{Numerical checks}\label{s:num}
+These are not part of the proofs.
+
+\emph{Borel sums.} With label (A) we computed the series of $b$ to order $30$, summed it with Pad\'e approximants of the Borel transform, and compared it with a direct solution of the Euler equations by Newton's method. The differences are, for $T=1$, $4\cdot10^{-16}$, $2\cdot10^{-14}$ and $2\cdot10^{-7}$ at $\eps=0.1$, $0.18$ and $0.25$, and for $T=2$, $5\cdot10^{-16}$ and $2\cdot10^{-9}$ at $\eps=0.35$ and $0.5$. They decrease when more terms are used. At this order the best truncation of the divergent series is sometimes closer.
+
+\emph{The constant.} Extrapolating the coefficients $c_j$ gives $R=0.0043648$, $0.0043647928$, $0.0043647928$, $0.004364793$ for $T=0.7$, $1$, $1.5$, $2$, compared with $0.00436479$ for the solitary wave. We also solved the lattice equation of Section~\ref{s:lat} and formed the ratio $N_n/(\kappa e^{-Tn}Q(y_1))$, which should tend to $1$:
+\begin{center}\begin{tabular}{ccccc}
+$T$&$n=16$&$32$&$64$&$96$\\[2pt]\hline\rule{0pt}{13pt}
+0.5&5.834&2.528&1.619&1.382\\
+1&4.333&2.160&1.477&1.297\\
+2&4.365&2.107&1.453&1.283\\
+3&7.773&2.826&1.684&1.416
+\end{tabular}\end{center}
+The convergence is slow, like $1+C_T/n$ with $C_1\approx25$. So the limit law describes the coefficients only for large $j$.
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked the proofs and the programs. In an earlier version it found one wrong bound in a program, after whose correction all computations were repeated, and several gaps in the text, which have been filled. It then read this manuscript, found no error that affects the theorems, and repeated the whole ball-arithmetic computation with the same result. Section~\ref{s:lat}, which was only a sketch in that version, was then written out in full. The other session checked the full version, too, and again found no error that affects the theorems; it also checked the later additions on complex $\kappa$ and on the reduced solution, and Lemma~\ref{l:pole}, which was written in response to that check. In the second version the title, the abstract and the explanations were corrected and Remark~\ref{r:lab} was added; the theorems and proofs were not changed. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist in water waves, has not checked every step of the proofs, and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\bibitem{Beale} J. T. Beale, The existence of cnoidal water waves with surface tension, \emph{J. Differential Equations} \textbf{31} (1979), 230--263. [Not seen.]
+\bibitem{BoydP} J. P. Boyd, Weakly non-local solitons for capillary-gravity waves: fifth-degree Korteweg--de Vries equation, \emph{Physica D} \textbf{48} (1991), 129--146. [Read through an automatic summary.]
+\bibitem{BoydB} J. P. Boyd, \emph{Weakly Nonlocal Solitary Waves and Beyond-All-Orders Asymptotics}, Kluwer, 1998. [Table of contents only.]
+\bibitem{Fen} J. D. Fenton, A high-order cnoidal wave theory, \emph{J. Fluid Mech.} \textbf{94} (1979), 129--161. [Not seen.]
+\bibitem{FH} K. O. Friedrichs and D. H. Hyers, The existence of solitary waves, \emph{Comm. Pure Appl. Math.} \textbf{7} (1954), 517--550. [Not seen.]
+\bibitem{K00} E. A. Karabut, Higher-order approximations of cnoidal-wave theory, \emph{J. Appl. Mech. Tech. Phys.} \textbf{41} (2000), 84--94. [Read through an automatic summary of the Russian original.]
+\bibitem{Small} KAWABE Reona, Small solitary water waves are the Borel sums of their divergent long-wave series, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Lav} M. A. Lavrentiev, On the theory of long waves; A contribution to the theory of long waves, \emph{Amer. Math. Soc. Transl.} \textbf{102} (1954). [Not seen.]
+\bibitem{Litt} W. Littman, On the existence of periodic waves near critical speed, \emph{Comm. Pure Appl. Math.} \textbf{10} (1957), 241--269. [Title only.]
+\bibitem{Sokal} A. D. Sokal, An improvement of Watson's theorem on Borel summability, \emph{J. Math. Phys.} \textbf{21} (1980), 261--263.
+\bibitem{TK} A. M. Ter-Krikorov, The existence of periodic waves which degenerate into a solitary wave, \emph{J. Appl. Math. Mech.} \textbf{24} (1960), 930--949. [Title only.]
+\bibitem{Zeid} E. Zeidler, Existenzbeweis f\"ur cnoidal waves unter Ber\"ucksichtigung der Oberfl\"achenspannung, \emph{Arch. Rational Mech. Anal.} \textbf{41} (1971), 81--107. [Title only.]
+\end{thebibliography}
+\end{document}

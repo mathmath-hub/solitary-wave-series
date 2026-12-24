@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={A leaking solitary wave is slowed down by the next wave without ripples},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Radiation damping towards an embedded soliton in finite time in a cubic-quintic Schrödinger equation},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,12 +14,12 @@
 \newcommand{\arcosh}{\operatorname{arcosh}}
 \newcommand{\loc}[1]{\|#1\|_{-}}
 \begin{document}
-\title[A leaking solitary wave]{A leaking solitary wave is slowed down\\ by the next wave without ripples}
+\title[Radiation damping towards an embedded soliton]{Radiation damping towards an embedded soliton in finite time\\ in a cubic--quintic Schr\"odinger equation}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Version 3, December 24, 2026. The proofs of Theorems~\ref{t:main} and~\ref{t:sides} in version 2 had a gap, which is closed here; the statements are unchanged. Not yet checked by a human expert.}
+\date{Version 4, December 24, 2026. Title, abstract and terms revised; the theorems are those of version 3. The proofs of Theorems~\ref{t:main} and~\ref{t:sides} in version 2 had a gap, which is closed here; the statements are unchanged. Not yet checked by a human expert.}
 \begin{abstract}
-We consider standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$. Such a pulse is in resonance with a short linear wave and usually loses mass by exponentially weak radiation. For infinitely many values of the frequency the radiation vanishes. We follow a leaking pulse for a time of the order $A_0^{-2}$, where $A_0$ is the exponentially small amplitude of the radiation; this is longer, by the factor $\eps^{-2}$, than the time in which the frequency changes by an amount comparable with the distance between two radiationless pulses. We prove that the frequency obeys the expected law of mass balance up to an exponentially small error. As a consequence, if the initial pulse is not itself almost radiationless, it does not fade away in this time: its frequency comes within $o(\eps)$ of the next lower radiationless frequency and does not pass it by more than an exponentially small amount. We also show that the radiationless frequencies are simple zeros of the radiation amplitude, and that in this time a pulse above such a frequency approaches it like $1/t$ without passing it, whereas a pulse slightly below leaves it and moves to the next one. The initial values are exponentially close to localised pulses in $L^2$, but they are prepared: they contain the radiation that was emitted shortly before. The scenario itself, including this one-sided stability, is known from formal and numerical work on related equations; new, as far as we know, is a proof.
+We consider standing pulses of the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity (CQNLS) and weak fourth-order dispersion with coefficient $\eps^2$. Such a pulse is in resonance with a short linear wave and usually loses mass by exponentially weak radiation. For a sequence of frequencies, those of the embedded solitons, the radiation vanishes. We study solutions that start near a pulse and contain a small amount of radiation, on time intervals of length $\kappa A_0^{-2}$, where $A_0$ is the exponentially small amplitude of the radiation. The length of the interval comes from the proof. We prove that the frequency obeys the expected law of mass balance up to an exponentially small error. If the initial frequency is not close to that of an embedded soliton, the frequency comes within $o(\eps)$ of that of the next lower embedded soliton in this time. We also show that the frequencies of embedded solitons are simple zeros of the radiation amplitude, and that in this time a pulse above such a frequency approaches it like $1/t$ without passing it, whereas a pulse slightly below leaves it and moves to the next one. The first of these statements has been superseded by a later paper, which removes the condition on the initial frequency and treats all times; the behaviour from below is proved only here. The scenario itself, including this one-sided stability, is known from formal and numerical work on related equations; new, as far as we know, is a proof. No number is given for how small $\eps$ must be.
 \end{abstract}
 \maketitle
 
@@ -31,7 +31,7 @@ and let $\psi$ be even in $x$. Put $f(\psi)=|\psi|^2\psi-g|\psi|^4\psi$ and $L(k
 
 We use the first paper on this equation \cite{E}. For $\omega$ near $1$ let $u_\omega$ be the even localised solution of the \emph{modified} equation
 \begin{equation}\label{mod}(L+\omega)u_\omega-f(u_\omega)=-\lambda(\omega)\check\chi_\omega ,\end{equation}
-where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$. Thus $u_\omega$ is a true standing wave if and only if $\lambda(\omega)=0$; we call it then a \emph{clean} wave. As $\eps\to0$, $u_1\to u_0$ with $u_0^2=4/(1+b\cosh2x)$, $b=\sqrt{1-\frac{16}3g}$. Put
+where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$. Thus $u_\omega$ is a true standing wave if and only if $\lambda(\omega)=0$; it is then an \emph{embedded soliton}. Up to a factor $1+O(\eps^2)$ in the scale of $x$ and in the parameters, \eqref{NLS} is $i\psi_t+\psi_{xx}+\gamma\psi_{xxxx}+|\psi|^2\psi-g|\psi|^4\psi=0$ with $\gamma=\eps^2/(1-\eps^2)^2$. As $\eps\to0$, $u_1\to u_0$ with $u_0^2=4/(1+b\cosh2x)$, $b=\sqrt{1-\frac{16}3g}$. Put
 \[ h=g\omega,\qquad \alpha(h)=\tfrac12\arcosh\bigl(1-\tfrac{16}3h\bigr)^{-1/2},\qquad w_\omega=\partial_\omega u_\omega,\qquad M(\omega)=\|u_\omega\|_{L^2}^2 . \]
 It is known that $M'(\omega)\ge c>0$. By \cite[Theorem 5]{E} a pulse that starts from $u_1$ loses mass at a rate $\Gamma$ proportional to $\lambda^2$ up to times $e^{c/\eps}$, $c<\frac\pi8$. In that time only an exponentially small part of the mass is lost. Here we go on until the frequency has changed.
 
@@ -58,9 +58,9 @@ Let $\eta>0$ and let $\eps\to0$ through values with
 Let $\omega_*$ be the largest zero of $\lambda$ in $[1-K\eps,1]$, which exists. Then $1-\omega_*\ge c(\eta)\,\eps$, the solution of Theorem~\ref{t:main} satisfies $\omega(t)\in I$ on $[0,T]$, and
 \[ \omega_*-A_0\eps^{-C}\le\omega(T)\le\omega_*+o(\eps). \]
 \end{corollary}
-So the pulse does not fade away in this time. It descends by an amount of order $\eps$ to the next clean wave $u_{\omega_*}$ and becomes slow there, because $\Gamma$ has a zero of order at least two at $\omega_*$. Condition \eqref{away} says that the initial pulse is not itself almost clean; otherwise its radiation is so weak that it may stay where it is up to the time $T$. As $\lambda$ behaves like $\cos(\alpha(g)/\eps-\frac\pi4)$, \eqref{away} excludes, for small $\eta$, only a small proportion of the values of $1/\eps$.
+So in this time the pulse descends by an amount of order $\eps$ to the next embedded soliton $u_{\omega_*}$ and becomes slow there, because $\Gamma$ has a zero of order at least two at $\omega_*$. Condition \eqref{away} says that the initial pulse is not itself close to an embedded soliton; otherwise its radiation is so weak that it may stay where it is up to the time $T$. As $\lambda$ behaves like $\cos(\alpha(g)/\eps-\frac\pi4)$, \eqref{away} excludes, for small $\eta$, only a small proportion of the values of $1/\eps$. The condition comes from this proof. In the later paper \cite{Later} it is replaced by a condition on the distance of the initial frequency from the two neighbouring zeros of $\lambda$.
 
-\subsection*{Above and below a clean wave}
+\subsection*{Above and below an embedded soliton}
 \begin{theorem}\label{t:simple}
 \textup{(a)} For small $\eps$ and every zero $\omega_c$ of $\cos\bigl(\frac{\alpha(g\omega)}{\eps\sqrt\omega}-\frac\pi4\bigr)$ in $I$, not within $o(\eps)$ of the ends, $\lambda$ has exactly one zero $\omega_*$ with $\omega_*-\omega_c=o(\eps)$, and no others. It is simple, with $|\lambda'(\omega_*)|\ge c\,\eps^{-5/2}e^{-\pi/(2\eps)}$.
 
@@ -73,9 +73,9 @@ There is $c_1>0$ such that the following holds for small $\eps$ and $\kappa\le\k
 
 \textup{(i) From above.} If $A_0^{1/16}\le x_0\le c_1\eps$ and $a_0=A_0x_0/\eps$, then for $0\le t\le\kappa a_0^{-2}$
 \[ x(t)=\frac{x_0}{1+\vartheta_0(t)+C_*x_0t\,(1+\vartheta(t))},\qquad|\vartheta_0|\le A_0^{1/2},\quad|\vartheta|\le C\tfrac{x_0}\eps+o(1). \]
-In particular $x(t)>0$: the pulse does not pass the clean wave.
+In particular $x(t)>0$: the pulse does not pass the embedded soliton.
 
-\textup{(ii) From below.} If $-c_1\eps\le x_0\le-C(\kappa)\eps^3$, and if $I$ contains the next zero $\omega_{**}<\omega_*$ of $\lambda$ in its interior, then $\omega(T)\le\omega_{**}+o(\eps)$ and $\omega(T)\ge\omega_{**}-A_0\eps^{-C}$ with $T=\kappa A_0^{-2}$: the pulse leaves the clean wave and comes to the next one.
+\textup{(ii) From below.} If $-c_1\eps\le x_0\le-C(\kappa)\eps^3$, and if $I$ contains the next zero $\omega_{**}<\omega_*$ of $\lambda$ in its interior, then $\omega(T)\le\omega_{**}+o(\eps)$ and $\omega(T)\ge\omega_{**}-A_0\eps^{-C}$ with $T=\kappa A_0^{-2}$: the pulse leaves the embedded soliton and comes to the next one.
 \end{theorem}
 For the solution of Corollary~\ref{c:cap} the same argument gives $\omega(t)-\omega_*=(1+o(1))/(C_*t)$ for $\eps^2A_0^{-2}\ll t\le T$, so that $\omega(T)-\omega_*$ is of the order $\eps^3/\kappa$ and positive.
 
@@ -324,7 +324,7 @@ $0.25$, $\ \omega_*=0.7998$&simulation&$0.9827$&$0.9540$&$0.9286$&$0.8850$&$0.85
 The pulse stays above the clean frequency and slows down as expected. If the frequency is read from the limit waves $\sqrt\omega\,u_0(\sqrt\omega x;g\omega)$ instead, there is a shift of order $\eps^2$, which for $\eps=0.28$ is larger than the distance to $\omega_*$.
 Halving the time step or enlarging the domain from $50$ to $80$ changed $\omega$ by at most $0.0001$ up to $t=150$ for $\eps=0.28$; for $\eps=0.25$ enlarging the domain did the same up to $t=300$.
 
-To illustrate Theorem~\ref{t:sides} we started, for $\eps=0.28$, from the clean wave, $\omega_*=0.8786$, multiplied by a constant factor.
+To illustrate Theorem~\ref{t:sides} we started, for $\eps=0.28$, from the embedded soliton, $\omega_*=0.8786$, multiplied by a constant factor.
 \begin{center}\begin{tabular}{llllll}
 factor&$t=0$&$200$&$400$&$600$&$800$\\\hline\rule{0pt}{13pt}
 $1.01$&$0.8860$&$0.8848$&$0.8839$&$0.8832$&$0.8827$\\
@@ -336,8 +336,9 @@ $0.99$&$0.8708$&$0.8689$&$0.8657$&$0.8596$&$0.8440$
 This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorem and its proof. In the first version it found one serious gap (the constant in Lemma~\ref{l:slow}) and five smaller ones; in the second version it found no error that breaks the proof. While this manuscript was written, two further gaps were found and closed (condition \eqref{away} and the averages in Section~\ref{s:near}); the session then checked the manuscript, found no error that breaks the proof, asked for three small additions, which have been made, and reproduced one value of the simulation with its own program. Theorems~\ref{t:simple} and \ref{t:sides} were added in version 2. The session checked notes with their proofs twice; it found no error that breaks them, and the gaps it found have been filled. It also checked the new parts of version 2 and asked for corrections of a few details, which were made. After version 2 had been made public, the AI found a gap that all these checks had missed: in the estimate of the remainder of the emitted wave the second derivative of the factor $J$ was omitted, and with the average used there it cannot be controlled. A smaller gap was found on the same occasion: a part of $m$, $m'$ of size $A_0^3$ was not small enough and is now included in $G$ and $\gamma$. Version 3 closes the first gap by a second, longer average (Section~\ref{s:av}); the rest of the argument and all statements are unchanged. The other session confirmed the gap and checked the correction. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{9}
+\bibitem{Later} KAWABE Reona, Embedded solitons and radiation damping in a cubic--quintic Schr\"odinger equation with weak fourth-order dispersion, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
-\bibitem{E} KAWABE Reona, Infinitely many solitary waves without ripples for general dispersion relations, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{E} KAWABE Reona, Sequences of embedded solitons for even dispersion relations with one resonance, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{Mar} Y. Martel, Asymptotic stability of solitary waves for the 1D cubic-quintic Schr\"odinger equation with no internal mode, \emph{Probab. Math. Phys.} \textbf{3} (2022), 839--867; arXiv:2110.01492. [Read in part.]
 \bibitem{OB} O. F. Oxtoby and I. V. Barashenkov, Moving solitons in the discrete nonlinear Schr\"odinger equation, \emph{Phys. Rev. E} \textbf{76} (2007), 036603; arXiv:nlin/0610059. [First pages only.]
 \bibitem{PY} D. E. Pelinovsky and J. Yang, A normal form for nonlinear resonance of embedded solitons, \emph{Proc. R. Soc. Lond. A} \textbf{458} (2002), 1469. [Main statements and derivation read.]

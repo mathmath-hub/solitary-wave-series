@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the preprints."
-title: "Long-wave series of solitary water waves: eleven preprints with programs"
+title: "Long-wave series of solitary water waves: fourteen preprints with programs"
 type: software
 authors:
   - family-names: "KAWABE"
     given-names: "Reona"
 date-released: 2026-12-24
-version: "1.17"
+version: "1.18"

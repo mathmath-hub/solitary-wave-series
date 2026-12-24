@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={A leaking solitary wave that stays for ever near a wave without ripples},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={A radiating solution that converges to an embedded soliton in a cubic-quintic Schrödinger equation},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -17,19 +17,19 @@
 \newcommand{\cN}{\mathcal N}
 \newcommand{\cR}{\mathcal R}
 \begin{document}
-\title[A leaking solitary wave that stays]{A leaking solitary wave that stays for ever\\ near a wave without ripples}
+\title[A radiating solution near an embedded soliton]{A radiating solution that converges to an embedded soliton\\ in a cubic--quintic Schr\"odinger equation}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 24, 2026. Not yet checked by a human expert.}
+\date{Preprint, December 24, 2026. Title, abstract and terms revised; the theorem is unchanged. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-In a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion, a standing pulse usually loses mass by exponentially weak radiation, but at some frequencies $\omega_*$ the radiation vanishes. We prove that for each such frequency (the dispersion being small) there is a solution that exists for all $t\ge0$, radiates all the time, and converges locally to the radiationless pulse, with frequency $\omega_*+(1+o(1))/(C_*t)$, $C_*>0$. The solution is constructed backwards from infinity. The main point is an approximate solution with an error of arbitrary power decay, in which the emitted radiation is described near its front by a self-similar solution of the cubic equation. That such one-sided slow convergence takes place is known from formal and numerical work; new, as far as we know, is the proof. The theorem gives one solution for each $\omega_*$, which is very close to the radiationless pulse from the beginning. It is not a stability result.
+In the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity (CQNLS) and weak fourth-order dispersion, a standing pulse usually loses mass by exponentially weak radiation, but at some frequencies $\omega_*$, those of the embedded solitons, the radiation vanishes. We prove that for each such frequency, if the dispersion is small, there is at least one solution that exists for all $t\ge0$, radiates at all times, and converges locally to the embedded soliton, with frequency $\omega_*+(1+o(1))/(C_*t)$, $C_*>0$. The solution is constructed backwards from infinity. The main point is an approximate solution with an error of arbitrary power decay, in which the emitted radiation is described near its front by a self-similar solution of the cubic equation. That such one-sided slow convergence takes place is known from formal and numerical work; new, as far as we know, is the proof. The solution is very close to the embedded soliton from the beginning. The theorem is not a stability result, and no number is given for how small the dispersion must be.
 \end{abstract}
 \maketitle
 
 \section{Result}
 We consider, for even $\psi(t,x)$, $f(\psi)=|\psi|^2\psi-g|\psi|^4\psi$ and $L(k)=(1+k^2)(1-\eps^2k^2)-1$,
 \begin{equation}\label{NLS} i\psi_t=L\psi-f(\psi),\qquad L=L(-i\partial_x),\qquad 0<g\le\tfrac1{10},\quad0<\eps\ll1 . \end{equation}
-We use \cite{C}, the previous paper on this equation, and \cite{E}. For $\omega$ near $1$ there is an even, real, localised $u_\omega$ with $(L+\omega)u_\omega-f(u_\omega)=-\lambda(\omega)\check\chi_\omega$, where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$ and $k(\omega)>0$ is the root of $L(k)=-\omega$. The zeros $\omega_*$ of $\lambda$ give the pulses without radiation. For small $\eps$ they are simple and there are many of them \cite[Theorem 3(a)]{C}. We fix one, in the interval considered there, and write
+We use \cite{C}, the previous paper on this equation, and \cite{E}. For $\omega$ near $1$ there is an even, real, localised $u_\omega$ with $(L+\omega)u_\omega-f(u_\omega)=-\lambda(\omega)\check\chi_\omega$, where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$ and $k(\omega)>0$ is the root of $L(k)=-\omega$. The zeros $\omega_*$ of $\lambda$ give the embedded solitons, that is, localised standing waves although there is a resonance. For small $\eps$ they are simple and their distances are of the order $\eps$ \cite[Theorem 3(a)]{C}. We fix one, in the interval considered there, and write
 \[ u=u_{\omega_*},\quad w=\partial_\omega u_\omega|_{\omega_*},\quad\lambda'=\lambda'(\omega_*)\ne0,\quad\check\chi=\check\chi_{\omega_*},\quad k_*=k(\omega_*),\quad V=-L'(k_*)>0 . \]
 $V$ is the speed of the emitted wave $e^{i\omega_*t-ik_*|x|}$.
 
@@ -38,7 +38,7 @@ Let $0<g\le\frac1{10}$. There is $\eps_0(g)>0$ such that for $0<\eps\le\eps_0(g)
 \[ \omega(t)-\omega_*=\frac1{C_*t}\Bigl(1+O\Bigl(\frac{\log t}t\Bigr)\Bigr)\quad(t\to\infty) \]
 and, with $\dot\theta=\omega$,
 \[ \sup_{|x|\le X}\Bigl|\psi(t,x)-e^{i\theta(t)}\bigl[u(x)+(\omega(t)-\omega_*)\varphi_1(x)\bigr]\Bigr|\le\frac{C(X)}{(1+t)^2}\qquad\text{for every }X. \]
-Here $\varphi_1$ is a fixed function (Proposition~\ref{p:near}) that is not localised: $\varphi_1=a_1e^{-ik_*|x|}+(\text{exponentially decaying})$ with $a_1\ne0$. So $\psi$ approaches the radiationless pulse, but it radiates at all times.
+Here $\varphi_1$ is a fixed function (Proposition~\ref{p:near}) that is not localised: $\varphi_1=a_1e^{-ik_*|x|}+(\text{exponentially decaying})$ with $a_1\ne0$. So $\psi$ approaches the embedded soliton, but it radiates at all times. The bound $g\le\frac1{10}$ comes from the linear estimates in \cite{E} and is not a natural limit.
 \end{theorem}
 The formula for $C_*$ is \eqref{Cstar} below. It agrees with \cite{C}: there the rate of loss of mass is $\Gamma(\omega)=2|L'(k(\omega))||a(\omega)|^2$ with an amplitude $a$ that vanishes at $\omega_*$, and $M(\omega)=\|u_\omega\|^2$; since $|a'(\omega_*)|=|a_1|(1+O(\eps))$ and $M_1=\frac12M'(\omega_*)$ up to an exponentially small error, $C_*=\frac12\Gamma''(\omega_*)/M'(\omega_*)\cdot(1+O(\eps))$. It is exponentially small in $1/\eps$. So the law $1/(C_*t)$ sets in after an exponentially long time only.
 
@@ -331,12 +331,12 @@ Put $\omega=\omega_*+x$ with $x$ from \eqref{xode}; it has the stated asymptotic
 The proof gives more than the theorem states: by \eqref{fin}, $\psi$ is described on the whole line by $\Psi$, and the exponent $8$ can be replaced by any other number if $t_0$ is increased.
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statement and the proof, wrote and ran the programs, and drafted this manuscript. An earlier proof by the same AI, which described the radiation differently, had been checked several times by a separate session of the same AI, which had found no error that breaks it. While that proof was written out, a gap was found (a part of the radiation that does not decrease with time), and the proof was replaced by the present one. The reader should take this as a warning. The separate session has checked the present manuscript several times. It found no error that breaks the proof; it asked for a full proof of the matching (Lemma~\ref{l:match}) and for smaller additions, which have been made. The proof of Lemma~\ref{l:plus} was written last and was checked line by line only once. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proof, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statement and the proof, wrote and ran the programs, and drafted this manuscript. An earlier proof by the same AI, which described the radiation differently, had been checked several times by a separate session of the same AI, which had found no error that breaks it. While that proof was written out, a gap was found (a part of the radiation that does not decrease with time), and the proof was replaced by the present one. The reader should take this as a warning. The separate session has checked the present manuscript several times. It found no error that breaks the proof; it asked for a full proof of the matching (Lemma~\ref{l:match}) and for smaller additions, which have been made. The proof of Lemma~\ref{l:plus} was written last and was checked line by line only once. In a later revision the title, the abstract and the terms were changed, not the theorem and its proof. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proof, and takes responsibility for the content.
 
 \begin{thebibliography}{9}
 \bibitem{CMM} R. C\^ote, Y. Martel and F. Merle, Construction of multi-soliton solutions for the $L^2$-supercritical gKdV and NLS equations, \emph{Rev. Mat. Iberoam.} \textbf{27} (2011), 273--302. [Not read for this paper; cited for the method.]
-\bibitem{E} KAWABE Reona, Infinitely many solitary waves without ripples for general dispersion relations, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
-\bibitem{C} KAWABE Reona, A leaking solitary wave is slowed down by the next wave without ripples, version 2, \emph{ibid.} [Not refereed.]
+\bibitem{E} KAWABE Reona, Sequences of embedded solitons for even dispersion relations with one resonance, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{C} KAWABE Reona, Radiation damping towards an embedded soliton in finite time in a cubic--quintic Schr\"odinger equation, \emph{ibid.} [Not refereed.]
 \bibitem{MarK} Y. Martel, Asymptotic $N$-soliton-like solutions of the subcritical and critical generalized Korteweg--de Vries equations, \emph{Amer. J. Math.} \textbf{127} (2005), 1103--1140. [Not read for this paper; cited for the method.]
 \bibitem{Mer} F. Merle, Construction of solutions with exactly $k$ blow-up points for the Schr\"odinger equation with critical nonlinearity, \emph{Comm. Math. Phys.} \textbf{129} (1990), 223--240. [Not read for this paper; cited for the method.]
 \bibitem{PY} D. E. Pelinovsky and J. Yang, A normal form for nonlinear resonance of embedded solitons, \emph{Proc. R. Soc. Lond. A} \textbf{458} (2002), 1469. [Main statements and derivation read.]

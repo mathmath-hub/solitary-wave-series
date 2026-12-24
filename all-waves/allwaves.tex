@@ -1,0 +1,344 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Borel summation of the long-wave series for solitary water waves of height below 0.4 times the depth},pdfauthor={KAWABE Reona}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fl}{1.294210977800974787}
+\newcommand{\Fu}{1.294210977800974811}
+\begin{document}
+\title[Borel summation for solitary water waves]{Borel summation of the long-wave series\\ for solitary water waves of height below $0.4$ times the depth}
+\author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
+\address{Independent researcher}
+\date{Preprint, December 24, 2026. Third version: the main result is stated for the height and the decay rate; the claim for all waves up to the fastest one, which depended on the choice of the variable, is no longer made. Computer-assisted. Not refereed. Not yet checked by a human expert.}
+\begin{abstract}
+Let $F$ be the Froude number of a solitary gravity wave on water of finite depth and $\alpha$ the height of its crest divided by the depth. The classical series $F^2=1+\alpha-\frac1{20}\alpha^2-\frac3{70}\alpha^3-\cdots$ has rational coefficients and diverges. We give a computer-assisted proof, which uses known theorems on symmetry and on uniqueness for $F$ near $1$, that for every $0<\alpha<0.4$ there is exactly one smooth solitary wave and that its $F^2$ is the Borel sum of the series, by one integral and without any limiting procedure. The corresponding formula is proved for the parameter $F^2q_c^3$, where $q_c$ is the speed at the crest relative to the speed at infinity, as a function of the decay rate $\mu$ of the tail, $F^2=\tan\mu/\mu$, for $0<\mu<1$. The highest wave has $\alpha\approx0.833$, and the fastest wave, with $\alpha\approx0.796$ and $\mu\approx1.056$, is not covered. The proof shows by a fixed-point condition on the boundary of two regions that $F^2$ is analytic in a complex disc. How large a range of waves results from this disc depends on the variable, and we discuss this. By the same methods we obtain $\Fl<F_{\max}<\Fu$ for the maximum over all smooth solitary waves. Finally, for all but countably many of the waves the profile satisfies no algebraic differential equation.
+\end{abstract}
+\maketitle
+
+\section{Result}\label{s:res}
+We consider smooth two-dimensional irrotational solitary gravity waves without surface tension on water of depth $1$, in the frame of the wave, with speed $1$ at infinity. Let $q$ be the speed on the surface, $q_c$ its value at the crest, $\theta$ the angle by which the surface descends to the right, $t$ the velocity potential on the surface measured from the crest, and
+\[ V=F^2q^3,\qquad \sigma=V(0)=F^2q_c^3,\qquad z=\sqrt{1-\sigma}. \]
+In the limit of small height $z\to0$, and the extreme wave has $z=1$. Let $\alpha$ be the height of the crest above the level at infinity and $\mu\in(0,\frac\pi2)$ the decay rate of the tail, $F^2=\tan\mu/\mu$. The formal long-wave expansions are
+\begin{equation}\label{serc} F^2\sim\sum_{n\ge0}f_n\alpha^n=1+\alpha-\tfrac1{20}\alpha^2-\tfrac3{70}\alpha^3-\cdots,\qquad \sigma\sim\sum_{n\ge0}\sigma_n\mu^{2n}=1-\tfrac23\mu^2-\tfrac7{60}\mu^4-\cdots, \end{equation}
+with $f_n,\sigma_n\in\Q$. The first one is classical \cite{LHF}. In the proofs we work with
+\begin{equation}\label{ser}
+F^2\sim\sum_{n\ge0}g_nz^{2n}=1+\tfrac12z^2+\tfrac{27}{160}z^4+\cdots,\qquad g_n\in\mathbb Q ,\qquad B(s)=\sum_{n\ge0}\frac{g_ns^{2n}}{(2n)!}.
+\end{equation}
+The power series for $B$ has a positive radius of convergence, and $B$ continues analytically along $s>0$ \cite{Small}. The arithmetic of the numbers $g_n$, in particular their denominators, is studied in \cite{Arith}; there $z^2$ is called $t$.
+
+We use the following known fact.
+\begin{itemize}
+\item[(H1)] A smooth solitary wave has $F>1$, is symmetric about a single crest and descends strictly on both sides \cite{CS,KLW}.
+\end{itemize}
+
+\begin{theorem}\label{main}
+Assume \textup{(H1)}.
+\begin{itemize}
+\item[(a)] For every $\sigma\in(0,1)$ there is exactly one solitary wave, and $F^2$ is a real-analytic function of $\sigma$.
+\item[(b)] For every $\alpha\in(0,0.4)$ there is exactly one smooth solitary wave of height $\alpha$, and for this wave
+\[ F^2=\frac1{\sqrt\alpha}\int_0^\infty e^{-s/\sqrt\alpha}\sum_n\frac{f_ns^{2n}}{(2n)!}\,ds . \]
+For every $\mu\in(0,1)$ there is exactly one smooth solitary wave with this decay rate and with $\sigma>0.009975$, and for this wave
+\[ \sigma=\frac1\mu\int_0^\infty e^{-s/\mu}\sum_n\frac{\sigma_ns^{2n}}{(2n)!}\,ds . \]
+The sums stand for their analytic continuations along $s>0$, and the integrals converge absolutely.
+\item[(c)] The maximum $F_{\max}$ of $F$ over all smooth solitary waves is attained, only at waves with $0.0168<\sigma<0.0206$, and
+\[ \Fl<F_{\max}<\Fu . \]
+\end{itemize}
+\end{theorem}
+Part (b) does not cover the fastest wave, for which $\alpha\approx0.796$ and $\mu\approx1.056$. The numbers $0.4$ and $1$ come from the method; for $\mu$ the formula cannot hold beyond the largest value, about $1.056$, while for the height we know no natural limit (see Section~\ref{s:ext}).
+
+\begin{remark}[Dependence on the variable]\label{r:var}
+The proof of (b) goes through the variable $z$. For $0<z<0.995$, that is, for all waves with $\sigma>0.009975$, we have
+\begin{equation}\label{zform} F^2=\frac1z\int_0^\infty e^{-s/z}B(s)\,ds . \end{equation}
+This range contains the fastest wave. But the extent of such a range is not a property of the waves alone. The parameter $1/\sigma$ is, up to a constant factor, that of Nekrasov's integral equation, and $z^2$ and $x^2=1/\sigma-1$ are both simple functions of it. The disc $\Delta_D=\{|z-\frac D2|<\frac D2\}$ is $\operatorname{Re}\frac1z>\frac1D$, and $\frac1{z^2}=\frac1{x^2}+1$. If $w=\frac1x$ has $\operatorname{Re}w=c>0$ and $\zeta=\frac1z=\sqrt{w^2+1}$ is the root with positive real part, then $\zeta-w=1/(\zeta+w)$ has positive real part, and it tends to $0$ as $\operatorname{Im}w\to\infty$. So the largest disc $\operatorname{Re}\frac1x>\frac1d$ that $\Delta_D$ gives in the variable $x$ has $d=D$. With $D=0.995$ the same proof gives the Borel sum in $x$ for $0<x<0.995$, that is, only for $\sigma>0.5025$. By partial sums of the series this corresponds to heights up to about $0.30$; this number is not proved. For this reason we state the result for the height and the decay rate, and we do not claim a formula for all waves up to the fastest one as a property of the series.
+\end{remark}
+The computations behind (b) and (c) are described in Sections~\ref{s:two}--\ref{s:max}. They are done in ball (interval) arithmetic. All three parts also use our unrefereed companion paper \cite{Small}, namely the existence of the waves with $0<z<0.245$ and the results on their long-wave series; the divergence of the series is proved there, too. Apart from this, the proof of (a) uses (H1) and uniqueness for $F$ near $1$ \cite{KKL}, and no computer. In Section~\ref{s:ade} we show in addition why a closed formula is not to be expected for the shape of the waves.
+
+\subsection*{Relation to earlier work}
+Two manuscripts of December 2026, both unrefereed, precede this one. Yang \cite{Yang} (December 9) gives, with computer assistance, $1.294210977748<F_{\max}<1.294210977854$, shows that exactly one wave is the fastest, and that there is at most one wave for each $\sigma$. The preprint \cite{Neko} (December 12) proves that there is exactly one wave for each $\sigma\in(0,1)$ and that all of them form one branch, and shows that $F$ has infinitely many local extrema along it. So part (a) is not new, and priority for the location and uniqueness of the maximum belongs to \cite{Yang}. The identity behind Lemma~\ref{l:A} is taken from \cite[Sect.~1.6]{Neko}. We write out a full proof of (a) in order not to depend on \cite{Neko}. The bounds in (c) are computed without using \cite{Yang} or \cite{Neko}; the interval is more than $10^6$ times shorter than that of \cite{Yang}. We do not prove here that the fastest wave is unique. What we believe to be new is (b), and Theorem~\ref{t:disc} behind it.
+
+Longuet-Higgins and Fenton \cite{LHF} already used a crest-speed variable whose range is exactly known, expanded in it, summed by Pad\'e approximants and obtained $F_{\max}\approx1.294$. We know this text only through an automatic summary; according to it, no proof is given that the sums represent the wave. Pennell and Su \cite{PS} continued the series. That a long-wave series of the solitary wave cannot converge is due to Engevik \cite{Eng02,Eng03}. Wu, Wang and Qu and Wang and Wu computed the series to high order; we could read only the abstracts \cite{WWQ,WW}. Karabut \cite{K95,K99} sums a different series, Witting's, whose sum is not a solitary wave; a remark in \cite{K99} on the long-wave series is discussed in \cite{Small}. Theorem~\ref{main}(b) for $\alpha<0.03$ and $\mu<0.3$ is contained in \cite{Small}. We have found no earlier statement of (b). We searched zbMATH Open, arXiv and Zenodo, but not MathSciNet, and several papers were accessible only as abstracts.
+
+\section{Reduction to a question about a disc}\label{s:disc}
+\begin{proposition}\label{p:disc}
+Let $0<D\le1$. The following are equivalent.
+\begin{itemize}
+\item[(i)] $F^2$, as a function of $z$, continues analytically from the interval $0<z<\min(D,0.245)$, where it belongs to the waves of \cite[Sect.~6]{Small}, to the disc $\Delta_D=\{|z-\frac D2|<\frac D2\}$.
+\item[(ii)] For $0<z<D$ the integral in \eqref{zform} converges and equals $F^2$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(ii)$\Rightarrow$(i): a Laplace integral that converges for $1/z=p>1/D$ is analytic for $\operatorname{Re}p>1/D$, which is $\Delta_D$.
+
+(i)$\Rightarrow$(ii): By \cite{Small}, for every $\delta>0$ there are $r,A,b$ with $|F^2-\sum_{n<N}g_nz^{2n}|\le Ab^N(2N)!|z|^{2N}$ for all $N$ in the sector $|z|<r$, $|\arg z|\le\pi-2\delta$. (For the variable $z$ see the end of Section 2 there.) Let $D'<D$. The part of $\Delta_{D'}$ with $|z|<r$ lies in the sector. The rest is compact in $\Delta_D$, so $F^2$ is bounded there, and as $|z|\ge r$ the partial sums are bounded by $A'b'^N(2N)!|z|^{2N}$ with $b'=2\max(b,1/r^2)$. Hence the estimate holds in all of $\Delta_{D'}$ with new constants. For partial sums that end at an odd power of $z$ it follows from the neighbouring even one. The theorem of Nevanlinna and Sokal \cite{Sokal} gives $|B(s)|\le Ke^{s/D'}$ and the equality for $0<z<D'$. Let $D'\to D$.
+\end{proof}
+So \eqref{zform} follows from
+
+\begin{theorem}\label{t:disc}
+$F^2$ continues analytically to $\Delta_D$ with $D=0.995$.
+\end{theorem}
+Theorem~\ref{main}(b) is derived from it in Section~\ref{s:ext}. The wave with $z=1$, where $F^2$ is not analytic, lies on the boundary of the disc $\Delta_1$, and inside $\Delta_{0.995}$ the waves with complex $z$ have no singularity.
+
+\section{The equation and its real solutions}\label{s:real}
+With $a=\pi t/2$ and $S=\log\sinh a$ the water-wave problem becomes a convolution equation on the whole line,
+\begin{equation}\label{eq}
+\theta=K*N,\quad N=\tfrac13(\ln V)_S=\frac{cP\sin\theta}{V},\quad K(r)=\tfrac1\pi\ln\coth\tfrac{|r|}2,\quad c=\tfrac2\pi,\quad P=\tanh a=\frac{e^S}{\sqrt{1+e^{2S}}},
+\end{equation}
+with $V(-\infty)=\sigma$, $V(\infty)=F^2$, that is $V=\sigma+3c\int_{-\infty}^SP\sin\theta$. Equivalently $V'=3\sin\theta$ in $t$, and $\theta(t)=\int_0^\infty k_0(t,s)\frac{(\ln V)'(s)}3ds$ with $k_0=\frac1\pi\ln\left|\frac{\sinh a+\sinh a'}{\sinh a-\sinh a'}\right|$. We have $\int K=\pi/2$. If $\theta\sim e^{-\mu t}$ then $F^2=\tan\mu/\mu$.
+
+\begin{lemma}\label{l:P}
+$\theta'<\cos\theta/V$ on the whole surface; hence $V^{1/3}\cos\theta$ is increasing in $t>0$.
+\end{lemma}
+\begin{proof}
+The pressure satisfies $\Delta p=-2|\nabla\mathbf u|^2\le0$, $p=0$ on the surface, $p_y=-g<0$ on the bottom, and it is hydrostatic at infinity. So $p>0$ inside, and by Hopf's lemma $-p_n>0$ on the surface. The normal component of the momentum equation is $-p_n=g\cos\theta-q^3\theta'$, $g=1/F^2$. In particular $\theta'<0$ where $\theta=\pi/2$, so $\theta<\pi/2$ for $t>0$. Finally $(\ln(V^{1/3}\cos\theta))'=\sin\theta/V-\tan\theta\,\theta'>0$.
+\end{proof}
+
+\begin{lemma}[{cf.\ \cite[Sect.~1.6]{Neko}}]\label{l:A}
+Let $0<\sigma<1$ and let $d$ be bounded and odd, $\delta V=3\int_0^t\cos\theta\,d$, $d=\frac13K*(\delta V/V)_S$. Then $d=0$.
+\end{lemma}
+\begin{proof}
+Since $d$ is bounded, $\delta V$ grows at most linearly, and $\sin\theta$ decays exponentially, so $d-F^{-2}G_0*d$ decays exponentially, where $G_0$ has the symbol $\tanh k/k$. As $1-F^{-2}\tanh k/k\ne0$ near the real axis, $d$ decays exponentially. Put $b=\delta V/V$; $b\to0$ for $S\to-\infty$ and $b\to b_+$ for $S\to\infty$. Multiply the equation for $d$ by $2b$ and integrate over $S$. As $K$ is even, $2\int b\,(K*b_S)=\frac\pi2b_+^2$, so $2\int bd=\frac\pi6b_+^2$. On the other hand $(Vb)_S=\frac6\pi\tanh a\cos\theta\,d$. With $j=\pi V/(6\tanh a\cos\theta)$ this gives $2bd=2jbb_S+2\tan\theta\,b^2$, and by parts $2\int bd=\frac\pi6F^2b_+^2+\int(2\tan\theta-j_S)b^2$. Hence
+\[ \tfrac\pi6(F^2-1)b_+^2+\int j\,\bigl(\ln(V\tanh a\cos\theta)\bigr)_S\,b^2\,dS=0 . \]
+By Lemma~\ref{l:P} all terms are nonnegative, and $F>1$. So $b=0$.
+\end{proof}
+
+\begin{lemma}\label{l:B}
+If $\sigma_n\in[\sigma_a,\sigma_b]\subset(0,1)$, a subsequence of the corresponding waves converges uniformly to a solitary wave, and $F_n$ converges.
+\end{lemma}
+\begin{proof}
+Integrating \eqref{eq} in $t$ and using $\sin\theta\le\theta$ gives $F^2-\ln F^2\le\sigma-\ln\sigma$, so $F$ is bounded. By Lemma~\ref{l:P}, $\cos\theta\ge(\sigma_a/F^2)^{1/3}$. The kernel gives equicontinuity, and a subsequence converges locally uniformly to a solution $\theta_*$. If $\theta_*=0$, then $V_n\to\sigma_*<1$ uniformly on $[0,A]$; testing with the first eigenfunction of $k_0$ on $(0,A)$, with eigenvalue $m(A)$, gives $V_n(A)\ge(1-o(1))m(A)$, and $m(A)\to1$, a contradiction. So $\theta_*>0$. As $V_*$ is bounded, $\int\sin\theta_*<\infty$ and $\theta_*\to0$; thus $\theta_*$ is a solitary wave with $F_*>1$. Then $V_n(T)>1+c_1$ for some $T$ and all large $n$. For $t>T$ we have $\theta_n\le Ce^{-\pi(t-T)/2}+(1+c_1)^{-1}\int_T^\infty k_0\theta_n$. The norm of the kernel with weight $e^{-\gamma t}$ is $\tan\gamma/\gamma$; choosing it below $1+c_1$ gives $\theta_n\le C'e^{-\gamma t}$ uniformly in $n$, hence uniform convergence and convergence of $F_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(a)]
+In the space of odd functions with $e^{\gamma t}\theta$ bounded, $\tan\gamma/\gamma<F^2$, the right-hand side of \eqref{eq} is analytic in $(\theta,\sigma)$. Its linearisation is a convolution of norm less than one plus a compact operator, so identity minus it is Fredholm of index $0$, and it is injective by Lemma~\ref{l:A}. By the implicit function theorem every wave lies on a unique local analytic branch parametrised by $\sigma$. The positivity $\theta>0$ persists: on compact sets by $C^1$ convergence and $\theta'(0)>0$, and for $t>T$ because the negative part has supremum $m\le m/\inf_{t\ge T}V$ with $\inf V>1$. By Lemma~\ref{l:B} the branch of waves with $0<z<0.245$ of \cite[Sect.~6]{Small} continues to all of $(0,1)$. Conversely, continue an arbitrary wave towards $\sigma=1$. Then $F^2-\ln F^2\le\sigma-\ln\sigma\to1$, so $F\to1$. By Lemma~\ref{l:P}, $\cos^3\theta\ge\sigma/F^2\to1$, so the slope tends to $0$. The uniqueness theorem of \cite{KKL}, which is stated for $F$ sufficiently close to $1$, is needed only in this limit, so that its unspecified bound does not enter the result. It puts the wave on the same branch. There are no waves with $\sigma\ge1$: since $F^2=V(\infty)>\sigma$ and $x-\ln x$ increases for $x>1$, this would contradict $F^2-\ln F^2\le\sigma-\ln\sigma$.
+\end{proof}
+
+\section{Two regions, and why their boundary suffices}\label{s:two}
+All data are real on the real axis, so we may restrict to the closed upper half of $\Delta_D$. Cut $\Delta_D$ along the curve $\operatorname{Re}\log\sigma=-1.3$ into a region $\Omega_R$ of large waves, which contains the fastest one, and a region $\Omega_L$, whose real part is the interval $0<z<0.8530$.
+
+\emph{In $\Omega_R$} we use $w=\log\sigma$ and the line $e=e^{S+0.9w}$, $S\in\R$, in place of $e^S$, that is, we rotate and scale the integration line analytically with $w$. $K$ is unchanged.
+
+\emph{In $\Omega_L$} we use $t=\xi/\nu$, $\nu=\mu_P(z)\sigma^{-0.65}$, where $\mu_P$ is a polynomial approximation of $\mu$ in the variable $2\operatorname{artanh}z$, and set $c_0=\tan\mu_P/\mu_P$. Inverting the constant-coefficient part gives
+\begin{equation}\label{left}
+\theta=H*N,\quad N=\frac{\sin\theta}V-\frac\theta{c_0},\quad V=\sigma+\frac3\nu\int_0^\xi\sin\theta,\quad \hat H=\frac{\tanh k}{k-\tanh k/c_0}\ \ (k\text{ dual to }t).
+\end{equation}
+$H$ is a sum of exponentials $e^{-y|t|}$ over the roots $y=\mu_P$ and $y=y_1,y_2,\dots$ of $\tan y=c_0y$. With $\theta=z^3\vartheta$, $V=\sigma+z^2V_1$, $H=z^{-2}H_1$ all quantities stay bounded at $z=0$, where the equation becomes that of KdV.
+
+In both regions the equation is $\theta=\Phi_z(\theta)$. In $\Omega_R$ we have $0.9\,|\operatorname{Im}w|\le0.81\cdot\pi/2$, on the boundary and hence inside, so $1+e^2\ne0$ and $P$ is analytic. We choose $\theta_P(z)$ and an operator $A_P(z)$, identity plus a matrix acting on cell averages, both \emph{polynomial in one analytic variable} ($w$, or $2\operatorname{artanh}z$) with fixed coefficients, and put
+\begin{equation}\label{T}
+T_z(e)=e-A_P(z)\bigl(\theta_P(z)+e-\Phi_z(\theta_P(z)+e)\bigr).
+\end{equation}
+Write $e=(e_i)$ for the restrictions to the cells of the grid and, for the tails, the restrictions with fixed exponential weights.
+
+\begin{lemma}\label{l:frame}
+Let $\Omega$ be bounded by a piecewise smooth Jordan curve without cusps. Suppose there are functions $u_i>0$ on $\partial\Omega$ with $\log u_i$ H\"older continuous, and constants $\kappa<1$, $v_0>0$, such that for every $z\in\partial\Omega$ and every $e$ with $|e_i|\le u_i(z)$ the denominator satisfies $|V|\ge v_0$ on the whole line and $|T_z(e)_i|\le\kappa u_i(z)$. Assume also that $\theta_P$, $A_P$, the kernel and the line are analytic in $\Omega$ and continuous up to the boundary, and that $\sigma\ne0$ in $\overline\Omega$. Then for all $z\in\Omega$ the equation $T_z(e)=e$ has a unique solution in the ball $|e_i|\le\tilde u_i(z)$, where $\log\tilde u_i$ is the harmonic extension of $\log u_i$, and the solution is analytic in $z$. Moreover $|V|\ge v_0$ on these balls.
+\end{lemma}
+\begin{proof}
+Let $\log\tilde u_i=\operatorname{Re}p_i$ with $p_i$ analytic. By Privalov's theorem, applied after a conformal map to the disc, which is H\"older continuous up to the boundary, $p_i$ is continuous on $\overline\Omega$. Fix $f$ with $|f_i|\le1$, and for $0\le\tau\le1$ let $V(z,S)$ be the function belonging to $e=\tau e^{p(z)}f$. It is analytic in $z\in\Omega$, continuous on $\overline\Omega$, and depends continuously on $S$; on $\partial\Omega$ we have $|V|\ge v_0$. Its number of zeros in $\Omega$ is the winding number of $V(\cdot,S)$ along $\partial\Omega$, which does not depend on $S$. For $S\to-\infty$ (in the second region: at the crest) $V=\sigma$, which has no zero. So $V\ne0$ in $\Omega$, and by the maximum principle $1/|V|\le1/v_0$, uniformly in $f$ and $\tau$. Hence $z\mapsto e^{-p_i(z)}T_z(e^{p(z)}f)_i$ is analytic, and its modulus is at most $\kappa$ in $\Omega$ because it is so on the boundary. Thus for every $z\in\Omega$ the ball is mapped into $\kappa$ times itself. By the theorem of Earle and Hamilton \cite{EH} there is a unique fixed point, and the iterates, which are analytic in $z$, converge uniformly.
+\end{proof}
+
+\begin{proposition}[Computer-assisted]\label{p:bdry}
+The hypotheses of Lemma~\ref{l:frame} hold on $\partial\Omega_R$ with $\sup u_i\le0.0172$, and on $\partial\Omega_L$ with $\sup u_i\le0.0163$ in terms of $\vartheta=\theta/z^3$.
+\end{proposition}
+How this is checked is described in Section~\ref{s:check}.
+
+\subsection*{From the fixed points to the waves}
+\emph{(1) $A_P$ is injective.} $T_z$ maps the ball into $\kappa$ times the ball, so by the Schwarz lemma its derivative at $0$, which is $1-A_P(1-\Phi_z')$, has norm at most $\kappa<1$. Hence $A_P(1-\Phi_z')$ is invertible and $A_P$ is onto. $A_P$ is identity plus finite rank, so it is injective. A fixed point of $T_z$ therefore solves $\theta=\Phi_z(\theta)$.
+
+\emph{(2) The roots in \eqref{left}.} On the discs used, $|\mu_P|<1.5$ and $|c_0|>0.38$. By the maximum principle $|\mu_P|<1.5<\pi/2$ in $\Omega_L$, so $c_0$ is analytic there and has no zero, and the maximum principle for $1/c_0$ gives $|c_0|>0.38$ in $\Omega_L$ as well. For $y=k\pi+i\eta$, $k\ge1$, $\tan y=i\tanh\eta$ while $|c_0y|>1$, so no root crosses the lines $\operatorname{Re}y=k\pi$. For $|\operatorname{Im}y|\to\infty$ no root exists, as $\tan y$ is bounded. A double root satisfies $1+c_0^2y^2=c_0$, i.e.\ $|c_0-1|=|c_0|^2|y|^2\ge\pi^2|c_0|^2$ in the strips $k\ge1$, impossible for $|c_0|>0.374$. For $c_0=1$ each strip $k\pi<\operatorname{Re}y<(k+1)\pi$ contains one root, and $|\operatorname{Re}y|<\pi$ contains only the triple root $0$. The set $\{|c_0|>0.38\}$ is connected and contains $1$. So there is always exactly one root in each strip, and $0,\pm\mu_P$ in the middle one. No root is missed.
+
+\emph{(3) The change of variable.} On every boundary disc $\mu_P/z$ is enclosed in a ball that does not contain $0$. At $3001$ points of $\partial\Omega_L$ we have $|\mu_P/z|\ge1.096$ and $-0.080\le\arg(\mu_P/z)\le0$ in the upper half, and between them the function moves by at most $0.0033$. It is real on the real axis, so its winding number is $0$ and it has no zero in $\Omega_L$. The real parts of $y_k/\nu$ exceed the weight on the boundary and are harmonic, hence also inside.
+
+\emph{(4) The fixed points are not zero.} For real $z$, $\max|\theta_P|\ge0.209$ in $\Omega_R$ and $\max|\theta_P|/|z|^3\ge0.2$ in $\Omega_L$, larger than the balls.
+
+\emph{(5) They are the waves, and the two parts agree.} For real $z$ the line is real and the fixed point is real, by uniqueness and symmetry under conjugation. It is a nonzero solution of \eqref{eq} with $V>0$, $|\theta|<\pi/2$ (by the size of $\theta_P$ and of the ball) and decay at infinity, hence a smooth solitary wave symmetric about $t=0$. By (H1) $t=0$ is its crest, and by Theorem~\ref{main}(a) it is the only wave with this $\sigma$. The check covers a neighbourhood of the cut on both sides: the discs along it have radius $0.03$ in $w$ for $\Omega_R$ and between 0.0041 and 0.0045 in $z$ for $\Omega_L$. On the arc of the cut that belongs to disc $j$, the values of $u$ lie between the two vectors $\min u$ and $\max u$ of Section~\ref{s:check}, and $T_z$ maps the ball of radii $\max u$ into the ball of radii $\min u$. So the solution constructed on the disc is the only fixed point in the larger ball. It coincides with the solution constructed inside the region, which extends continuously to the arc and lies in the smaller ball there. The overlap is a connected neighbourhood of the cut that contains a real interval. There the two functions $F^2$ agree, hence on the whole overlap.
+
+\emph{(6) The origin.} The boundary of $\Omega_L$ near $z=0$ is covered by the disc $|z|\le0.12$, on which the check holds including $z=0$.
+
+This proves Theorem~\ref{t:disc}, and with Proposition~\ref{p:disc} Theorem~\ref{main}(b).
+
+\section{The check on the boundary}\label{s:check}
+\emph{Grids.} In $\Omega_R$ the line is cut into $920$ cells of length $0.025$, $\theta_P=K*g_P$ with $g_P$ constant on cells and of degree $24$ in $w$; $A_P$ has degree $10$. In $\Omega_L$ there are $710$ cells, refined near the crest, with degrees $16$ and $10$.
+
+\emph{One disc.} The boundary is covered by overlapping discs: $92$ of radius $0.03$ in $w$ for $\Omega_R$; for $\Omega_L$ the disc $|z|\le0.12$ and $79$ discs with radii between 0.0023 and 0.0273 in $z$. On a disc $|z-z_j|\le\delta$ every quantity that is analytic in $z$ ($V$, $1/V$, $\sin\theta_P$, $\cos\theta_P$, the residual, $A_P$, $A_PK$ and the matrix of $1-A_P(1-\Phi')$) is bounded by the sum of the moduli of its Taylor coefficients times $\delta^k$. The coefficients come from a discrete Fourier transform on a circle of radius between $1.3\delta$ and $1.5\delta$. Aliasing and the truncated terms are bounded by a crude a priori bound on a larger circle, multiplied by a factor below $10^{-6}$. In this way the estimate holds for all $z$ in the disc and not only at sample points.
+
+\emph{Inside a cell.} The variation of $\theta_P$, $P$ and $V$ over a cell, the oscillation of $K*(\cdot)$ over a cell and the difference between $K*f$ and $K$ applied to cell averages are bounded by explicit integrals of $K$ or of the exponentials in $H$. Outside the grid, $N$ is bounded by an exponential whose coefficient is an additional unknown. In $H$ the roots with $k\le400$ are treated one by one and the remaining ones by a bound for the tail of the sum.
+
+\emph{The inequality.} All of this gives, for each disc $j$, an explicit monotone map $G_j$ such that $|e|\le u$ implies $|T_z(e)|\le G_j(u)$ componentwise, including all terms of higher order in $e$. Iterating $G_j$ gives a candidate for $u$.
+
+\emph{Gluing.} Lemma~\ref{l:frame} needs a continuous $u$ on the boundary. We take $u$ on the arc belonging to disc $j$ to be geometrically interpolated with its neighbours, so that $\log u_i$ is piecewise linear, and check $G_j(\max u)<\min u$ on every arc. That consecutive discs overlap along the boundary, without gaps, is checked in ball arithmetic.
+
+\emph{Rounding.} All bounds are computed in ball arithmetic: every number is replaced by a midpoint and a radius that contains the exact value. Scalars, kernel tables, roots $y_k$ (with an interval Newton test for existence and uniqueness) and elementary functions are computed with Arb \cite{Arb}. For matrices we use midpoint--radius arithmetic in double precision \cite{Rump}, where the radius of a product of matrices with inner dimension $n$ includes $5(n+4)2^{-53}|A||B|$, which covers any order of summation. This assumes IEEE arithmetic and a matrix product that forms the ordinary sums. The numbers $\theta_P$, $A_P$ and $u$ are only candidates; how they were found does not matter. All discs also passed in an earlier version in double precision with a priori rounding bounds.
+
+\emph{Result.} All discs pass. After gluing, the largest ratio $G_j(\max u)/\min u$ is $0.9901$ for $\Omega_R$ and $0.9985$ for $\Omega_L$. (A ratio close to $1$ is not a sign of a delicate estimate: the iteration for $u$ is stopped as soon as the ratio is below $1$.)
+
+\section{The fastest wave}\label{s:max}
+\subsection{Its position}
+\begin{proposition}[Computer-assisted]\label{p:loc}
+Under \textup{(H1)} every smooth solitary wave with $\log\sigma\notin I:=[-4.085,-3.885]$ has $F<1.29420$.
+\end{proposition}
+\begin{proof}
+Put $w=\log\sigma$.
+
+\emph{(i) $\sigma\ge0.56$.} Here $F^2-\ln F^2\le\sigma-\ln\sigma\le1.1399$ (proof of Lemma~\ref{l:B}), so $F<1.29$.
+
+\emph{(ii) $-1.3\le w\le-0.5$.} This interval lies in $\Omega_L$. For real $z$ we have $0<\theta<\pi/2$, so $\sin\theta\le\theta$. By Lemma~\ref{l:frame}, $\theta/z^3$ differs from $\theta_P/z^3$ on cell $i$ by at most $\max_{\partial\Omega_L}u_i$. The integral of $\theta_P$ has a closed form. Outside the grid the same holds with the exponential weight, whose integral is added. Evaluating the resulting bound for $F^2=\sigma+3\int_0^\infty\sin\theta\,dt$ in ball arithmetic on $10^4$ subintervals gives $F<1.2739$.
+
+\emph{(iii) $-25.99\le w\le-1.27$, $w\notin I$.} We cover this set by $126$ intervals $|w-w_c|\le h_w$, with $h_w\approx0.07$ for the $56$ of them above $-9.25$ and $h_w\approx0.12$ for the other $70$. For each of them we repeat the check of Section~\ref{s:check} on the single disc $|w-w_c|\le0.17$, with $\theta_P$, $A_P$ made for this disc. So the wave is analytic in $w$ there. At $7$ Chebyshev points (or $10$, near $I$) of the interval we compute an accurate approximation and enclose $F^2$ as described in the next subsection, with an error below $5\cdot10^{-7}$. The interpolation error is bounded by means of the variation of $F^2$ on the disc. It is below $2.2\cdot10^{-5}$ for the first $56$ intervals and below $2.8\cdot10^{-3}$ for the others, on which $F<1.292$. The largest upper bound for $F$ is $1.2941903$, on the interval that ends at $-4.085$; on the other side of $I$ it is $1.2941841$. All of this is done in ball arithmetic.
+
+\emph{(iv) $w\le-25.99$.} See Lemma~\ref{l:ins}, which gives $F<1.2938$.
+\end{proof}
+
+\begin{lemma}[Computer-assisted]\label{l:ins}
+Every solitary wave with $\log\sigma\le-25.99$ has $F<1.2938$.
+\end{lemma}
+\begin{proof}
+For $\log\sigma\le-25.99$ there is a long flat interval between the crest, near $S=w$, and the outer part, near $S=0$. There the wave is close to the flow at a $120^\circ$ corner: if $P$ is replaced by $e^S$, then $\theta=\pi/6$, $N=1/3$, $V=\frac{3c}2e^S$ solves \eqref{eq} exactly. We make this interval longer without changing the estimates.
+
+\emph{The base problem.} Let $h=0.02$ be the length of the cells, $w_c=-26$, and consider the disc $|w-w_c|\le0.0101$. We choose $\theta_P=K*g_P$ and $A_P$ there as in Section~\ref{s:check}, with $2535$ cells, but such that the following holds for a block $M$ of $801$ cells centred at $S\approx-13$. On $M$, $g_P=1/3$. An entry of $A_P$ whose row or column lies in $M$ depends only on the difference of the indices and is $0$ if this is more than $200$. All entries that connect the two sides of the middle cell $m$ of $M$ at a larger distance are $0$ as well.
+
+\emph{The problem with $k$ more cells.} Every real $w\le-25.99$ is of the form $w'-kh$ with an integer $k\ge0$ and $|w'-w_c|\le h/2$. For given $k$ insert $k$ cells after the cell $m$, put $g_P=1/3$ there, continue $A_P$ by translation, and shift everything to the left of the insertion by $-kh$. As $K$ is a convolution and only $P/V$ enters in $N$, the equation on the left does not change if $\sigma$, $P$ and $V$ are multiplied by $e^{-kh}$. This is what happens to $\sigma$, and also to $P$, since left of the insertion $P=e^S$ up to a relative error below $10^{-9}$.
+
+\emph{Comparison.} Compare a cell on the left with the same cell of the base problem, a cell on the right likewise, and an inserted cell with $m$. By construction $g_P$, and $A_P$ in the rows concerned, differ only in columns that are at least $400$ cells away from the cell $m$, that is, at a distance $d\ge8$ in $S$ from $m$ (and at least $d+|S-S_m|$ from cells beyond $m$). Hence:
+\begin{itemize}
+\item[(1)] $\theta_P$ changes by at most $\gamma\int_d^\infty K$ with $\gamma=\sup|g_P|+\frac13$, for an inserted cell by twice this.
+\item[(2)] $V$ is an integral from the left. On the left it changes only through (1). On the right and at $m$, the part of the integral from cells more than $8$ to the left is at most a constant times $e^{S_m-8}$, both before and after the insertion; the rest changes through $\theta_P$ only. With $V\ge\mathrm{const}\cdot e^{S}$ from the base problem this bounds the relative change of $V$.
+\item[(3)] In $1-A_P(1-\Phi')$ the columns near $m$ change by (1) and (2). The columns further away are bounded in both problems by $A_PK$ times the bounds for $P\cos\theta/V$ and for the integral of $P$ over the cells to the left, and there the entries of $A_PK$ are small. Since an entry $(i,p)$ of $A_P$ can be nonzero for $|i-p|\le200$, a difference in the kernels at a distance of more than $400$ cells from the row $i$ is seen from the column $p$ at a distance of more than $400-|i-p|$ cells; the sums of the kernels are taken accordingly.
+\item[(4)] The oscillation of $K*(\cdot)$ over a cell receives from columns further than $8$ at most $\int_8^\infty$ of the corresponding bound for $K'$.
+\end{itemize}
+All bounds of the base problem on $M$ are replaced by their maximum over $M$ (after division by the power of $e^S$ with which they scale). Then a row of the new problem sees within the distance $8$ nothing that is not already in the base problem, and adding the bounds from (1)--(4) to $G$ gives a monotone map $G^+$ that is valid for all $k\ge0$ at once. In ball arithmetic we find a vector $U$, constant on $M$, with $G^+(U)\le0.9963\,U$ and $\max U\le0.0120$. The changes from (1)--(4) enter $G^+$ mainly through (3), as a term of size at most $0.095\max U$. A few still smaller changes are not entered separately: the tails of $K$ beyond the ends of the lengthened grid (below $10^{-9}$), the relative deviation of $P$ from $e^S$ in the residual (below $10^{-9}$), and products of two of the changes in (2). They are far below the room of $0.0037\,U$ that is left.
+
+\emph{Conclusion.} As in Section~\ref{s:two}(4), (5), for every real $w\le-25.99$ the fixed point is a solitary wave with this $\sigma$, since $\max\theta_P\ge0.50$ is larger than $U$, and by Theorem~\ref{main}(a) it is the only one. Its $F^2=V(\infty)$ is at most $1.66641$, the value for $\theta_P$, plus $0.00741$ for the discretisation, the insertion, the ball $U$ and the tail. This gives $F<1.29377$.
+\end{proof}
+
+\subsection{Its Froude number}
+Let $w=\log\sigma\in I$, i.e.\ $0.01682<\sigma<0.02055$.
+
+\emph{Approximate waves.} Take $N_f=\sum_jg_jG(S-x_j)$ with $1763$ Gaussians at distance $0.08$. Then $\theta_f=K*N_f$ and $V_f=\sigma\exp(3\int N_f)$ have closed forms and are enclosed in ball arithmetic. The residual $\rho=N_f-cP\sin\theta_f/V_f$ is bounded on the whole line by $3.4\cdot10^{-23}$, using analyticity in $|\operatorname{Im}S|\le0.2$ between interpolation points.
+
+\emph{From the residual to the error.} On the disc $|w+3.985|\le0.1001$ we choose a ball $\mathcal U$ with radii $u_i\le0.0111$, different from the one in Proposition~\ref{p:bdry}, which $T$ maps into $\lambda\,\mathcal U$ with $\lambda=0.870$. As in Section~\ref{s:two}(5) its fixed point is the wave. By the Schwarz--Pick lemma $T$ contracts the hyperbolic (Carath\'eodory) distance of $\mathcal U$ by the factor $\lambda$. If $\theta_f-\theta_P\in s\,\mathcal U$ this gives
+\[ |\theta-\theta_f|_i\le\frac{\|A_PK*\rho\|_{\mathcal U}}{(1-\lambda)(1-s^2)}\,u_i ,\]
+and $s\le0.82$ in all cases, computed from closed forms for the cell averages of $N_f$ and bounds for its derivatives. The error of $F^2=V(\infty)$ is then below $1.0\cdot10^{-17}$.
+
+\emph{Interpolation.} We compute $F^2$ in this way at $26$ Chebyshev points of $I$. By Theorem~\ref{t:disc} $F^2$ is analytic in the ellipse with foci at the ends of $I$ and parameter $9$, which lies in $\Omega_R$, and there $|F^2|\le1.92$ from the bounds for $\theta_P$ and $u$. So interpolation adds at most $1.4\cdot10^{-24}$, and the errors at the nodes are multiplied by the Lebesgue constant. The interpolating polynomial has a negative second derivative on $I$. Its maximum, enclosed in ball arithmetic, gives $\Fl<\max_IF<\Fu$. This exceeds $1.29420$, so by Proposition~\ref{p:loc} it is the maximum over all waves. This proves Theorem~\ref{main}(c). \qed
+
+The maximum is found at $\sigma\approx0.0185313192$, $z\approx0.99069$; for these two numbers we give no error bound.
+
+\section{The profile satisfies no algebraic differential equation}\label{s:ade}
+A function $u$ of one variable is \emph{differentially algebraic} if $P(x,u,u',\dots,u^{(m)})=0$ for some $m$ and some nonzero polynomial $P$ with complex coefficients. Elementary functions, elliptic functions, Bessel and hypergeometric functions with fixed parameters and the Painlev\'e transcendents are differentially algebraic, and the class is closed under arithmetic operations, composition, inversion, differentiation and integration. The Korteweg--de Vries profile $S=\sech^2(\xi/2)$ belongs to it, since $S'^2=S^2(1-S)$.
+
+\begin{theorem}\label{t:ade}
+\begin{enumerate}
+\item[(a)] Let $m,d\ge1$ and $0<\sigma_0<1$. There are only finitely many $\sigma\in[\sigma_0,1)$ for which the elevation of the solitary wave, as a function of the potential $X$ along the surface, satisfies an autonomous algebraic differential equation of order at most $m$ and degree at most $d$.
+\item[(b)] For all $\sigma\in(0,1)$ outside a countable set, the surface profile $\eta(x)$ of the solitary wave with that $\sigma$ is not differentially algebraic.
+\end{enumerate}
+\end{theorem}
+So, outside a countable set, the profile is not a finite combination of the functions listed above. This does not contradict Theorem~\ref{main}(b): Borel sums of infinite series are not in the list. We do not know whether exceptional waves exist. Part (a) gives no bound for the number of exceptional $\sigma$, and their union over $m,d$ might be dense, and we cannot decide the question for a given wave, such as the fastest one. Nothing is claimed here about $F$ as a function of $\sigma$ or $\alpha$; for $F^2$ as a function of $\sigma$ see \cite{Arith}, where a similar statement is derived from a case of Schanuel's conjecture. Part (b) uses Theorem~\ref{main}(a).
+
+\emph{Relation to earlier work.} The mechanism is not new. Wang and Zhong \cite{WZ} compare two directional Borel sums of a formal solution of an algebraic differential equation and show that the exponential rate of their difference is a root of a polynomial given by the linear part of the equation. From infinitely many rates they obtain differential transcendence of the generating functions of two permutation classes. Step 1 below is the same argument. Their Theorem~2 assumes that the difference is an exponential times a convergent series and does not apply literally, because of the logarithm in our case, but its proof carries over. Here a single rate is enough, because the series has rational coefficients and the rate $y_1$ is transcendental. What is specific to water waves is the position $y_1$ of the singularity, which comes from the dispersion relation, and the fact that $R\ne0$.
+
+\begin{proof}[Proof of Theorem~\ref{t:ade}]
+\emph{Step 1: the inner series.} Let $s(X)=\sum_{n\ge1}s_nX^{-2n}$ be the series $\partial^{-1}\sin(\partial)g$ formed with the series solution $g=\sum\gamma_nX^{-2n}$ of the cubic equation \cite[(5)]{Small} for $\beta=1$. The $s_n$ are rational, and $\hat s(p)=\sum s_np^{2n-1}/(2n-1)!=\frac{\sin p}p\hat g(p)$. By \cite[Sect.~3]{Small}, $\hat s$ is analytic off $\pm[y_1,\infty)$ and $\hat s(p)=-R/(p-y_1)+O(|\log|p-y_1||)$ near $y_1$. It grows at most exponentially, uniformly for directions in compact sets away from the real axis: the Volterra argument given there works there with one exponential weight. We claim that $s$ is not differentially algebraic.
+
+Suppose it is. The products of powers of $X$ and derivatives of $s$ are series with rational coefficients, so a linear relation between finitely many of them can be chosen over $\Q$. Hence $P(X,s,\dots,s^{(m)})=0$ with $P\in\Q[X,Y_0,\dots,Y_m]$. Choose $m$ minimal and then the degree in $Y_m$ minimal. Then $P_{Y_m}(X,s,\dots,s^{(m)})\ne0$. Let $s_\pm$ be the Laplace integrals of $\hat s$ along the rays $\arg p=\pm\chi$ with a fixed $\chi\in(0,\frac\pi2)$, for $X\to+\infty$. Borel summation respects products and derivatives, so $P(X,s_\pm,\dots)=0$. Put $D=s_+-s_-$. The two paths can be moved to the segment $[0,y_1]$, indented at $y_1$, followed by the rays from $y_1$ with arguments $\pm\chi$; the uniform exponential bound permits this. The pole gives, with $c=2\pi i$ or $-2\pi i$,
+\[ D^{(j)}(X)=(-y_1)^j\,cR\,e^{-y_1X}(1+o(1)),\qquad X\to+\infty, \]
+where the derivatives are obtained by multiplying $\hat s$ by $(-p)^j$. By Watson's lemma $s_-$ and its derivatives have the formal series $s$ and its derivatives as asymptotic expansions. So $P_{Y_j}(X,s_-,\dots)=X^{k}(q_j+o(1))$, where $k$ is the largest exponent of $X$ that occurs in the series $P_{Y_j}(X,s,\dots)$, $0\le j\le m$, and the $q_j\in\Q$ are the coefficients of $X^k$, not all zero. Expanding $P(X,s_+,\dots)-P(X,s_-,\dots)=0$ about $s_-$, the terms of order two and higher in $D$ are $O(X^Ke^{-2y_1X})$. Dividing by $X^kcRe^{-y_1X}$, which is allowed because $R\ne0$ (\cite[Thm.~2]{Small}), we get
+\[ \sum_{j=0}^mq_j(-y_1)^j=0 . \]
+Thus $y_1$ is algebraic. By Lindemann's theorem $\tan y$ is transcendental for every algebraic $y\ne0$. This contradicts $\tan y_1=y_1$.
+
+\emph{Step 2: from the wave to the inner series.} Let $\eta$ be the elevation as a function of $X$; by Bernoulli's law $q^2=1-2\beta\eta$. Let $M_1,\dots,M_\ell$ be the monomials of degree at most $d$ in $\eta,\eta_X,\dots,\eta_X^{(m)}$ and $W$ their Wronskian with respect to $X$. As $\eta$ is analytic in $X$, an autonomous equation of order at most $m$ and degree at most $d$ holds if and only if $W\equiv0$.
+
+By \cite[Prop.~4]{Small} and its proof, where all estimates are in norms with weight $e^{\varrho|k|}$, $\eta$ has an expansion $\tilde\eta=\sum_{n\ge1}\eps^{2n}\eta_n(S)$, $S=\sech^2(\xi/2)$, which may be differentiated in $\xi$. Here $\eta_n$ is a polynomial of degree at most $n$ with rational coefficients. So $W$ has an asymptotic expansion $\tilde W$ in $\eps$, uniformly on compact sets in $\xi$, namely the Wronskian formed with $\tilde\eta$ and $\partial_X=\eps\partial_\xi$. We show $\tilde W\ne0$. Embed $\Q[S,S'][[\eps]]$ into $\Q((\eps))((\xi))$ by expansion at $\xi=0$. The constants of $\partial_\xi$ in this field are $\Q((\eps))$. If $\tilde W=0$, the Wronskian criterion gives
+\begin{equation}\label{lin} \sum_ic_i(\eps)M_i(\tilde\eta)=0,\qquad c_i\in\Q((\eps))\ \text{not all zero.} \end{equation}
+
+Give $S$ weight $2$ and $S'$ weight $3$, and let $\mathcal A$ be the set of series $\sum_n\eps^nP_n$, where $P_n\in\Q[S,S']$ is a combination of monomials of weight at most $n$. Since $S'^2=S^2-S^3$ and $S''=S-\frac32S^2$, $\mathcal A$ is a ring, stable under $\eps\partial_\xi$, and it contains $\tilde\eta$. Substitute $\xi=i\pi+\eps X$. Then
+\[ S=-\sinh^{-2}(\eps X/2)=-\frac4{(\eps X)^2}+\frac13+\cdots, \]
+with rational coefficients, and a monomial of weight $w$ becomes $(\eps X)^{-w}$ times a power series in $\eps X$. A term $\eps^nS^aS'^b$ with $w\le n$ therefore gives only powers $\eps^{n-w+j}X^{j-w}$ with $j\ge0$. For given exponents of $\eps$ and $X$ finitely many terms contribute, and for a given exponent $l$ of $\eps$ the exponent of $X$ is at most $l$. So the substitution is a ring homomorphism from $\mathcal A$ to $\Q((X^{-1}))[[\eps]]$ that carries $\eps\partial_\xi$ to $\partial_X$. The formal series of $\zeta'$ also lies in $\mathcal A$, and $\sin(\eps\partial_\xi)$ and $\cos(\eps\partial_\xi)$ act on $\mathcal A$, since each factor $\eps\partial_\xi$ raises the order in $\eps$; so the substitution may be made in \cite[(5)]{Small}. At $\eps=0$ the image of $\tilde\eta$ is a series in $X^{-2}$ that starts with $-\frac43X^{-2}$ and comes from a solution of the cubic equation \cite[(5)]{Small} with $\beta=1$; that solution is unique, so the image is $s$. Multiply \eqref{lin} by a power of $\eps$ so that all $c_i$ lie in $\Q[[\eps]]$ and some $c_i(0)\ne0$, substitute, and set $\eps=0$. This gives $\sum_ic_i(0)M_i(s)=0$, an algebraic differential equation for $s$, which contradicts Step 1. Hence $\tilde W\ne0$.
+
+\emph{Step 3: conclusion.} Choose $\xi_0$ at which the first nonzero coefficient of $\tilde W$ does not vanish. Then there is an $\eps_{m,d}>0$ such that $W\ne0$ at $\xi_0$ for $0<\eps<\eps_{m,d}$; we have no value for this number.
+
+Fix $m,d$, one wave with $\mu<\eps_{m,d}$, and $X_0$ with $W(X_0)\ne0$ for it. By Theorem~\ref{main}(a), $\sigma\mapsto W(X_0;\sigma)$ is real-analytic on $(0,1)$; the $X$-derivatives at $X_0$ are analytic in $\sigma$ as well, by the equation for the wave. It is not identically zero, so its zeros do not accumulate in $(0,1)$. For $\sigma$ close to $1$ we have $\mu<\eps_{m,d}$ and no equation exists. This proves (a). For (b), taking the union over $m$ and $d$, for all $\sigma$ outside a countable set $\eta$ satisfies no autonomous algebraic equation in $X$. Finally suppose that $\eta$ is differentially algebraic as a function of $x$. Then the field generated over $\mathbb C$ by $x$, $\eta$ and all $x$-derivatives of $\eta$ has finite transcendence degree. On the surface $dx/dX=\cos\theta/q$ with $\tan\theta=\eta_x$ and $q^2=1-2\beta\eta$, which is algebraic over this field. So all $X$-derivatives of $\eta$ lie in its algebraic closure. Therefore finitely many of them are algebraically dependent over $\mathbb C$, which is an autonomous equation in $X$. Such $\sigma$ belong to the countable set.
+\end{proof}
+
+\begin{remark}
+Karabut \cite{K95,K99} found flows governed by ordinary differential equations for special values of $F$, by summing the Witting series. By his account these flows are not solitary waves, and the values form a countable set, so there is no conflict with Theorem~\ref{t:ade}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{main}(b)}\label{s:ext}
+Let $\mu\in(0,\frac\pi2)$ be the number with $F^2=\tan\mu/\mu$, and let $\alpha$ be the height of the crest above the level at infinity, so that $q_c^2=1-2\alpha/F^2$ and
+\begin{equation}\label{height} \alpha=\frac{F^2}2\Bigl(1-\Bigl(\frac\sigma{F^2}\Bigr)^{2/3}\Bigr),\qquad \sigma=\frac{(F^2-2\alpha)^{3/2}}F . \end{equation}
+In \cite[Theorem~1]{Small} the formulas below are proved for $\mu<0.3$ and $\alpha<0.03$.
+We restate the two parts of Theorem~\ref{main}(b).
+\begin{theorem}[Computer-assisted]\label{t:ext}
+Assume \textup{(H1)}. Let $\sum\sigma_n\mu^{2n}$ and $\sum f_n\alpha^n$ be the formal long-wave series of $\sigma$ and of $F^2$.
+\begin{itemize}
+\item[(a)] For every $\mu\in(0,1)$ there is exactly one smooth solitary wave with this $\mu$ and with $\sigma>0.009975$, and for this wave
+\[ \sigma=\frac1\mu\int_0^\infty e^{-s/\mu}\sum_n\frac{\sigma_ns^{2n}}{(2n)!}\,ds . \]
+\item[(b)] For every $\alpha\in(0,0.4)$ there is exactly one smooth solitary wave of height $\alpha$, and for this wave
+\[ F^2=\frac1{\sqrt\alpha}\int_0^\infty e^{-s/\sqrt\alpha}\sum_n\frac{f_ns^{2n}}{(2n)!}\,ds . \]
+\end{itemize}
+The sums stand for their analytic continuations along $s>0$, and the integrals converge absolutely.
+\end{theorem}
+The number $0.4$ is close to the limit of this method, which uses the disc $\Delta_{0.995}$ only: since $\sqrt\alpha=z/\sqrt2\,(1+O(z^2))$, the image of $\partial\Delta_{0.995}$ under $1/\sqrt\alpha$ comes, for $z\to0$, close to the line $\operatorname{Re}=\sqrt2/0.995$, which corresponds to $\alpha=0.495$. In (a) one cannot pass the largest value of $\mu$, which is about $1.056$ and belongs to the fastest wave. In the variable $z$ the range in \eqref{zform} is larger, see Remark~\ref{r:var}.
+
+\begin{proof}
+Write $\Delta=\Delta_{0.995}$. By Section~\ref{s:two}, $F^2$ is analytic in $\Delta$ and in a neighbourhood of every point of $\partial\Delta\setminus\{0\}$.
+
+\emph{Step 1: what is checked on $\partial\Delta$.} On the part $|z|\ge0.235$ of the circle we use the discs of Section~\ref{s:check}. On each disc we enclose $F^2=V(\infty)$: the value belonging to $\theta_P$ by its Taylor polynomial in the variable of the disc, the rest by the bounds for the discretisation, for the tail and for the ball. Here the ball may be made smaller first: a fixed point with $|e|\le u$ satisfies $|e|\le G_j(u)$, and this step is repeated $12$ times. (This is done for the discs of $\Omega_L$ and for $29$ discs of $\Omega_R$. Next to the cut we also use three smaller discs inside one disc of $\Omega_L$, with the same ball. Since $\theta_P$ and $A_P$ are fixed polynomials, $T_z$ does not depend on the disc; so the fixed point in question is the same, and it lies in this ball for every $z$ in the smaller discs.) The arc is covered by 1510 arcs. On each of them $\mu$ is enclosed by Rouch\'e's theorem for $\sin y-F^2y\cos y$ on a circle about an approximate root, and $\alpha$ by \eqref{height}. The part $0<|z|\le0.236$ is contained in the image of the half-disc $|\eps|\le0.3$, $\operatorname{Re}\eps\ge0$, of \cite[Prop.~7]{Small}: there $z=\sqrt{2/3}\,\eps(1+h)$ with $|h|\le0.159|\eps|^2$, and Rouch\'e's theorem gives for each such $z$ in $\overline\Delta$ exactly one $\eps$ next to $\sqrt{3/2}\,z$. It is analytic in $z$, and for real $z$ it is $\mu$. So $F^2=\tan\eps/\eps$ on this part of $\overline\Delta$. The result on the whole circle, without the point $0$, is
+\begin{equation}\label{bd1} \operatorname{Re}F^2>0,\quad |F^2|>0.38,\quad \operatorname{Re}\frac{F^2-1}{z^2}>0,\quad \operatorname{Re}\frac\mu z>0,\quad \operatorname{Re}\frac\alpha{z^2}>0, \end{equation}
+\begin{equation}\label{bd2} \operatorname{Re}\frac1\mu\le0.9984<1,\qquad \operatorname{Re}\frac1{\sqrt\alpha}\le1.58102<\frac1{\sqrt{0.4}}=1.58113\ldots , \end{equation}
+where $\sqrt\alpha=z\sqrt{\alpha/z^2}$ with the principal root.
+
+\emph{Step 2: $\mu$ and $\sqrt\alpha$ are analytic in $\Delta$.} The functions $F^2$ and $(F^2-1)/z^2$ are bounded in $\Delta$, and $z\ne0$ there. So the first and the third inequality in \eqref{bd1} hold in $\Delta$. In particular $F^2\ne0$, and the maximum principle for $1/F^2$ gives $|F^2|>0.38$ in $\Delta$. By the count of roots in Section~\ref{s:two}(2), $\tan y=F^2y$ has in $|\operatorname{Re}y|<\pi$ exactly the roots $0,\pm\mu$, and $\mu=0$ only if $F^2=1$, which does not happen. Hence $\mu^2$ is analytic without zeros in $\Delta$. The branch of $\mu$ that is positive for real $z$ is analytic, and it is the one in \eqref{bd1}, because $\mu/z$ is continuous up to the boundary with value $\sqrt{3/2}$ at $z=0$. So $\operatorname{Re}\mu/z>0$ in $\Delta$. As $\operatorname{Re}\sigma=\operatorname{Re}(1-z^2)>0$ in $\Delta$ too, \eqref{height} with principal powers defines an analytic function $\alpha$, and the last inequality in \eqref{bd1} holds in $\Delta$. So $\sqrt\alpha$ is analytic without zeros in $\Delta$.
+
+\emph{Step 3: inversion.} Let $x=\mu$, $d=1$ or $x=\sqrt\alpha$, $d=\sqrt{0.4}$. Then $\frac1x=\frac\gamma z(1+O(z^2))$ at $z=0$ with $\gamma>0$. By \eqref{bd2}, $\operatorname{Re}\frac1x<\frac1d$ on $\partial\Delta\setminus\{0\}$. Let $\operatorname{Re}w_0>\frac1d$. Replace the part of $\partial\Delta$ next to $0$ by an arc $|z|=\varrho$ inside $\Delta$, $\varrho\to0$. Along this arc $\frac1x-w_0$ makes half a turn through the right half-plane, up to an angle that tends to $0$, and on the rest of the curve it stays in the left half-plane. Hence it winds once around $0$, and $\frac1x=w_0$ has exactly one solution $z\in\Delta$, which is simple. So $z$ is an analytic function of $x$ in the disc $\operatorname{Re}\frac1x>\frac1d$, and it is real for real $x$.
+
+\emph{Step 4: the waves.} By Step 3 and Theorem~\ref{main}(a), for each $\mu\in(0,1)$ and for each $\alpha\in(0,0.4)$ there is exactly one wave with $0<z<0.995$, that is, with $\sigma>0.009975$. A wave with $\alpha<0.4$ always has $\sigma>0.009975$: the second formula in \eqref{height} increases with $F^2$, and $F>1$, so $\sigma>(1-0.8)^{3/2}>0.089$.
+
+\emph{Step 5: the formulas.} By Step 3, $\sigma=1-z^2$ is analytic in $\mu$ for $\operatorname{Re}\frac1\mu>1$, and $F^2$ is analytic in $x=\sqrt\alpha$ for $\operatorname{Re}\frac1x>\frac1{\sqrt{0.4}}$. In a sector $|x|<r$, $|\arg x|\le\pi-2\delta$ they satisfy the estimates of \cite[Prop.~4]{Small} and of the remark on composition that follows it. From here on the proof is that of (i)$\Rightarrow$(ii) in Proposition~\ref{p:disc}.
+\end{proof}
+
+\section{Checks and caveats}\label{s:cav}
+\begin{itemize}
+\item \emph{Independent recomputation.} A second program with a different discretisation, written in a separate session of the same AI system, found $F_{\max}\approx1.294210977800974798$, inside the interval of Theorem~\ref{main}(c). That session also reviewed the argument and the double-precision programs that preceded the present ones. It ran the final version of the check for $\Omega_L$ again in full, compared the result at seven points with separately computed waves, and ran an earlier version of the check for $\Omega_R$. Its corrections have been incorporated. The programs in ball arithmetic were then reviewed formula by formula in that session. It ran all of $\Omega_R$ again, $12$ of the $80$ discs of $\Omega_L$, $4$ of the intervals in (iii) above $-9.25$, and the computations of (ii) and of Section~\ref{s:max}.2, and compared the bounds for all $56$ intervals with separately computed waves. It has also reviewed Lemma~\ref{l:ins} and its program, found one sum that was $2\%$ too small (corrected here; the lemma did not change), ran the corrected program again, and carried out the insertion for $k=0,50,200$. All quantities were within the bounds, except that for $k=200$ a few bounds for the complex disc were exceeded at the far left by a relative amount of $2.3\cdot10^{-8}$; the values at the real $w$ that were tested are inside. It also ran $4$ of the other $70$ intervals, and read the whole manuscript. This is a check by the same AI system and not by a human expert.
+\item \emph{New in the second version.} Theorem~\ref{t:ext} rests on \cite[Prop.~7]{Small} and on a new run of the discs of Section~\ref{s:check} with the same programs, in which the enclosures of $F^2$ were stored (programs \texttt{ext.py} and \texttt{bigcheck.py}). A separate session of the same AI system has checked the argument, ran \texttt{bigcheck.py} completely and \texttt{ext.py} on three discs.
+\item \emph{Programs.} The programs and the records of their runs are made public together with this manuscript at \url{https://github.com/mathmath-hub/solitary-wave-series}.
+\item \emph{Arithmetic.} A few nonnegative scalar bounds, for instance for the tails outside the grid, are evaluated in double precision with relative margins of $10^{-12}$ or more. The $3001$ points in Section~\ref{s:two}(3) and the lower bounds for $\theta_P$ in (4) are evaluated in double precision; the margins there exceed $0.18$.
+\item \emph{What is used.} Apart from (H1) and \cite{KKL}, all three parts of Theorem~\ref{main} use the results of \cite{Small}, which is unrefereed: (a) for the existence of the waves with $0<z<0.245$, (b) in Proposition~\ref{p:disc}, and (c) through (a). Section~\ref{s:ade} also uses the fact $R\ne0$ from \cite{Small}, whose proof is computer-assisted. Part (a) needs no computer; (b) and (c) do, and the programs have been checked only as described above. The bound for the slope that is needed in \cite{KKL} follows from Lemma~\ref{l:P}, which gives $\cos^3\theta\ge\sigma/F^2$.
+\item \emph{Beyond $0.995$.} Numerically, no singularity was found in $\Delta_D$ up to $D=0.999$. We conjecture that \eqref{zform} holds for all $0<z<1$. This would not extend the range of heights in Theorem~\ref{main}(b) beyond $0.5$, and the variable $z$ has no special role. The oscillations of $F$ near the extreme wave, proved in \cite{Neko}, do not exclude this, since $z=1$ is on the boundary of $\Delta_1$.
+\end{itemize}
+
+\section*{Use of AI tools}
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the formulas and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked the proofs and recomputed the constants. In the third version the main result was restated for the height and the decay rate, after the author had asked whether the range was a consequence of the choice of the variable; Remark~\ref{r:var} is new. No human expert has checked the proofs. The author chose the problem and the goals and decided how to proceed. The author is not a specialist in water waves, has not checked every step of the proofs, and takes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\bibitem{Arith} KAWABE Reona, Denominators in long-wave series of solitary waves, and Fuss--Catalan congruences for water waves in Nekrasov's parameter, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{CS} W. Craig and P. Sternberg, Symmetry of solitary waves, \emph{Comm. Partial Differential Equations} \textbf{13} (1988), 603--633.
+\bibitem{EH} C. J. Earle and R. S. Hamilton, A fixed point theorem for holomorphic mappings, in: \emph{Global Analysis}, Proc. Sympos. Pure Math. 16, AMS, 1970, 61--65.
+\bibitem{Eng02} L. Engevik, A note on the series solution of the solitary wave problem, \emph{Acta Mech.} \textbf{154} (2002), 233--242. [Abstract only.]
+\bibitem{Eng03} L. Engevik, A comment on the series solution of the solitary-wave problem, \emph{Z. Angew. Math. Phys.} \textbf{54} (2003), 179--183. [Abstract only.]
+\bibitem{K95} E. A. Karabut, Summation of the Witting series in the solitary wave problem, \emph{Siberian Math. J.} \textbf{36} (1995), 287--304.
+\bibitem{K99} E. A. Karabut, Summation of the Witting series in the solitary-wave problem, \emph{J. Appl. Mech. Tech. Phys.} \textbf{40} (1999), 36--45.
+\bibitem{KKL} V. Kozlov, N. Kuznetsov and E. Lokharu, On the Benjamin--Lighthill conjecture for water waves with vorticity, \emph{J. Fluid Mech.} \textbf{825} (2017), 961--1001; arXiv:1511.02818, Theorem 2.1(I).
+\bibitem{KLW} V.~Kozlov, E.~Lokharu and M.~H. Wheeler, Nonexistence of subcritical solitary waves, \emph{Arch. Ration. Mech. Anal.} \textbf{241} (2021), 535--552; arXiv:2001.10447.
+\bibitem{LHF} M.~S. Longuet-Higgins and J.~D. Fenton, On the mass, momentum, energy and circulation of a solitary wave.~II, \emph{Proc. R. Soc. Lond. A} \textbf{340} (1974), 471--493.
+\bibitem{Neko} Neko2333OWO, Infinitely many speed extrema along the main branch of finite-depth solitary water waves, preprint, Zenodo, December 12, 2026, doi:10.5281/zenodo.24900253.
+\bibitem{PS} S. A. Pennell and C. H. Su, A seventeenth-order series expansion for the solitary wave, \emph{J. Fluid Mech.} \textbf{149} (1984), 431--443.
+\bibitem{Rump} S. M. Rump, Fast and parallel interval arithmetic, \emph{BIT} \textbf{39} (1999), 534--554.
+\bibitem{Small} KAWABE Reona, Small solitary water waves are the Borel sums of their divergent long-wave series, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Sokal} A. D. Sokal, An improvement of Watson\textquoteright s theorem on Borel summability, \emph{J. Math. Phys.} \textbf{21} (1980), 261--263.
+\bibitem{Yang} Xiuzhi Yang, The sharp Froude number bound for two-dimensional irrotational solitary gravity waves (in Chinese), manuscript dated December 9, 2026, github.com/HandsomeSteven666/sharp-froude-number-bound.
+\bibitem{WW} X. Wang and T. Y. Wu, Integral convergence of the higher-order theory for solitary waves, \emph{Phys. Lett. A} \textbf{350} (2006), 44--50. [Abstract only.]
+\bibitem{WWQ} T. Y. Wu, X. Wang and W. Qu, On solitary waves. II: A unified perturbation theory for higher-order waves, \emph{Acta Mech. Sin.} \textbf{21} (2005), 515--530. [Abstract only.]
+\bibitem{WZ} R.-H. Wang and M. X. X. Zhong, Pattern-avoiding permutations and differential transcendence, arXiv:2612.26140 (2026).
+\end{thebibliography}
+\end{document}

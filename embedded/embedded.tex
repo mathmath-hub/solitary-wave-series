@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={Infinitely many solitary waves without ripples for general dispersion relations},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Sequences of embedded solitons for even dispersion relations with one resonance},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -17,12 +17,12 @@
 \newcommand{\arcosh}{\operatorname{arcosh}}
 \newcommand{\cS}{\mathcal S}
 \begin{document}
-\title[Solitary waves without ripples]{Infinitely many solitary waves without ripples\\ for general dispersion relations}
+\title[Sequences of embedded solitons]{Sequences of embedded solitons\\ for even dispersion relations with one resonance}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 24, 2026. Not yet checked by a human expert.}
+\date{Preprint, December 24, 2026. Title, abstract and terms revised; the theorems are unchanged. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-When a short linear wave is in resonance with a solitary wave, the solitary wave usually carries exponentially small ripples. Alfimov, Medvedeva and Pelinovsky conjectured in 2013 that the ripples vanish for infinitely many values of the small parameter if the singularities of the limiting wave nearest to the real axis form a quadruplet $\pm\alpha\pm i\beta$ with $\alpha>0$. Baldom\'a, Guardia and Pelinovsky proved this for one fourth-order differential equation. We prove it for two nonlinearities, quadratic--cubic and cubic--quintic, and for all even dispersion relations that are analytic near the real axis, grow regularly and have exactly one resonance, including nonlocal ones. The second nonlinearity occurs for standing light pulses in media with fourth-order dispersion. The leading constant is shown to be nonzero by a sign argument, so no numerical hypothesis is needed. As a first step towards the lifetime of the other waves we prove, for the cubic--quintic equation, that a wave started from the localised profile loses mass at a rate that is proportional to the square of the ripple amplitude. For fourth-order dispersion and a quintic coefficient up to $\frac1{10}$ this holds up to the times $e^{c/\eps}$, $c<\frac\pi8$, so the wave survives at least that long. The lifetime itself is not determined.
+A solitary wave in resonance with a short linear wave usually has an exponentially small oscillatory tail. An embedded soliton is a localised solitary wave that exists in spite of the resonance. Alfimov, Medvedeva and Pelinovsky conjectured in 2013 that embedded solitons exist for a sequence $\eps_n\to0$ of the small parameter if the singularities of the limiting wave nearest to the real axis form a quadruplet $\pm\alpha\pm i\beta$ with $\alpha>0$. Baldom\'a, Guardia and Pelinovsky proved this for one fourth-order differential equation. We prove it for two nonlinearities, quadratic--cubic and cubic--quintic, and for all even dispersion relations that are analytic near the real axis, grow regularly and have exactly one resonance, including nonlocal ones. An example is the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and weak fourth-order dispersion. The leading constant is shown to be nonzero by a sign argument, so no numerical hypothesis is needed. No bound is given for the $\eps$ from which on the statement holds. The paper also contains first estimates of the oscillatory tail and of the loss of mass by radiation for the other values of $\eps$; they were first steps towards a later paper, which treats all times for suitable initial values.
 \end{abstract}
 \maketitle
 
@@ -35,9 +35,9 @@ Statement of the problem and results are in Section~\ref{s:res}; we first say wh
 
 \emph{Other mechanisms.} For fifth-order KdV equations with a second parameter, solitary waves appear at simple zeros of a Stokes constant \cite{TP}, and infinitely many zeros are found in \cite{BGLP}, after the numerical study \cite{CG} and formal work \cite{Berg}. Infinite families in second-harmonic generation were found formally in \cite{MWCP}. A survey of such ``embedded solitons'' is \cite{CMYK}.
 
-\emph{Ripples.} Formal computations of the amplitude go back to the 1980s; see \cite{FFM} and its references. Grimshaw \cite{Gri} computed it for a nonlinear Schr\"odinger equation with third-order dispersion by Borel summation. For small breathers of Klein--Gordon equations the leading term is proved in \cite{GGSZ}.
+\emph{Oscillatory tails.} Formal computations of the amplitude go back to the 1980s; see \cite{FFM} and its references. Grimshaw \cite{Gri} computed it for a nonlinear Schr\"odinger equation with third-order dispersion by Borel summation. For small breathers of Klein--Gordon equations the leading term is proved in \cite{GGSZ}.
 
-\emph{Leaking.} The formal balance of energy for the decay of a radiating solitary wave is due to Karpman \cite{Kar} and to Benilov, Grimshaw and Kuznetsova \cite{BGK}. For a linear model Wright \cite{Wri} has proved the decay law. That a radiating wave may be captured at the exceptional values, where the rate vanishes to second order, was described formally and numerically for fifth-order KdV equations by Tan, Yang and Pelinovsky \cite{TYP}, and for lattices by Oxtoby and Barashenkov \cite{OB}. We found no proof of a leaking rate for a nonlinear equation of the present kind. Asymptotic stability for the limit equation, without radiation of this type, is due to Martel \cite{Mar} and Rialland \cite{Ria}, whose tools we use. The argument in Section~\ref{s:leak} is close to a proof of Fermi's golden rule for short times.
+\emph{Radiation.} The formal balance of energy for the decay of a radiating solitary wave is due to Karpman \cite{Kar} and to Benilov, Grimshaw and Kuznetsova \cite{BGK}. For a linear model Wright \cite{Wri} has proved the decay law. That a radiating wave may be captured at the exceptional values, where the rate vanishes to second order, was described formally and numerically for fifth-order KdV equations by Tan, Yang and Pelinovsky \cite{TYP}, and for lattices by Oxtoby and Barashenkov \cite{OB}. We found no proof of a rate of radiation for a nonlinear equation of the present kind. Asymptotic stability for the limit equation, without radiation of this type, is due to Martel \cite{Mar} and Rialland \cite{Ria}, whose tools we use. The argument in Section~\ref{s:leak} is close to a proof of Fermi's golden rule for short times.
 
 \section{Results}\label{s:res}
 \subsection*{The equation}
@@ -63,8 +63,8 @@ degree $p$&$3$&$5$
 \end{tabular}\end{center}
 Other coefficients are reduced to these by scaling: for $qu^2-gu^3$, $q\ne0$, the condition is $0<g<\frac29q^2$.
 
-\subsection*{Waves without ripples}
-A \emph{true solitary wave near $u_0$} is an even solution $u$ whose transform is analytic in a strip $|\im k|<\delta$ with
+\subsection*{Embedded solitons}
+By an embedded soliton, or \emph{true solitary wave}, \emph{near $u_0$} we mean an even solution $u$ whose transform is analytic in a strip $|\im k|<\delta$ with
 \begin{equation}\label{near}\sup_{|\im k|<\delta}|\hat u-\hat u_0|\,e^{b_0|\re k|}(1+|k|)^4(1+|\eps k|)^s\le\varrho ,\end{equation}
 where $\delta,b_0,\varrho>0$ are fixed small numbers. It decays exponentially.
 
@@ -80,19 +80,20 @@ A true solitary wave exists if and only if $\lambda(\eps)=0$.
 There is a number $\Lambda>0$, depending on $f$ and $D$, such that
 \begin{equation}\label{lam}\lambda(\eps)=\eps^{-1-a}e^{-\beta k_0}\Bigl(2\Lambda\cos\bigl(\alpha k_0-\tfrac{a\pi}2\bigr)+o(1)\Bigr)\qquad(\eps\to0).\end{equation}
 \end{theorem}
-\subsection*{Ripples}
+\subsection*{The oscillatory tail}
+The next three theorems were first steps. For the equation \eqref{NLS} with $P=(\eps^2+z^2)(1-z^2)$ the later paper \cite{Later} contains results for all times, for suitable initial values. The time ranges below come from the method and have no meaning for the waves.
 \begin{theorem}\label{t:rip}
 Let $A(\eps)=-4\pi\eps\lambda(\eps)/\partial_zP(\eps^2,z_0)$. For small $\eps$ there is a bounded real function $w$ with $w\to0$ exponentially as $\xi\to-\infty$ and
 \[ w=A(1+O(\eps))\sin(k_0\xi+O(\eps))+\text{(exponentially decaying)}\qquad(\xi\to+\infty), \]
 such that $u_*+w$ satisfies \eqref{E} up to an error whose supremum norm is at most $C|A|e^{-c/\eps}$.
 \end{theorem}
-We do not claim an exact solution with a ripple on one side only.
-\subsection*{Steps towards the lifetime}
+We do not claim an exact solution with an oscillatory tail on one side only.
+\subsection*{Loss of mass by radiation}
 In case (C), \eqref{E} is the equation for standing waves $\psi=e^{it}u(x)$ of
 \begin{equation}\label{NLS} i\psi_t=\eps^{-2}P(\eps^2,\eps\partial_x)\psi-\psi-f(\psi),\qquad f(\psi)=|\psi|^2\psi-g|\psi|^4\psi , \end{equation}
 where $P(\eps^2,\eps\partial_x)$ denotes the multiplier $P(\eps^2,\eps k)$. For $P=(\eps^2+z^2)(1-z^2)$ this is
 \[ i\psi_t+(1-\eps^2)\psi_{xx}+\eps^2\psi_{xxxx}+|\psi|^2\psi-g|\psi|^4\psi=0 , \]
-a model for light in a medium with cubic--quintic response and fourth-order dispersion.
+the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity (CQNLS) and fourth-order dispersion.
 \begin{theorem}\label{t:leak}
 Let $\psi(0)=u_*$ and
 \[ \Gamma=\frac{8\pi^2\eps\,\lambda(\eps)^2}{|\partial_zP(\eps^2,z_0)|}=\frac{|\partial_zP(\eps^2,z_0)|}{2\eps}A(\eps)^2 . \]
@@ -100,7 +101,7 @@ There is $c>0$ such that, as $\eps\to0$ with $\lambda(\eps)\ne0$,
 \[ \|\psi(t)-e^{it}u_*\|_{L^2}^2=\Gamma t\,(1+o(1))\qquad\text{uniformly for }\ \eps\log\tfrac1\eps\le t\le c\log\tfrac1\eps . \]
 Let $|u_*|\le Ce^{-\delta|x|}$ with $\delta$ independent of $\eps$, and let $K$ be fixed with $e^{-\delta K/\eps}\le\eps^2|\lambda(\eps)|$; if $K>\pi z_1/(2\delta)$, this holds except when $\eps$ is exponentially close to a zero of $\lambda$. Then the mass $\int_{|x|<K/\eps}|\psi|^2dx$ has decreased at time $t$ by $\Gamma t(1+o(1))$ when $t\to\infty$ with $t\le c\log\frac1\eps$.
 \end{theorem}
-With Theorem~\ref{t:lam}, $\Gamma=32\pi^2|D'(z_1)|^{-1}\eps^{-2}e^{-\pi z_0/\eps}\bigl(\Lambda^2\cos^2(\alpha z_0/\eps-\frac\pi4)+o(1)\bigr)$. At the values of Theorem~\ref{t:inf} nothing leaks.
+With Theorem~\ref{t:lam}, $\Gamma=32\pi^2|D'(z_1)|^{-1}\eps^{-2}e^{-\pi z_0/\eps}\bigl(\Lambda^2\cos^2(\alpha z_0/\eps-\frac\pi4)+o(1)\bigr)$. At the values of Theorem~\ref{t:inf} there is no radiation.
 
 For the model equation with fourth-order dispersion the law holds for exponentially long times.
 \begin{theorem}\label{t:long}
@@ -329,9 +330,10 @@ $0.1143$&$0.940$&$0.988$&$1.005$&$1.013$
 \end{tabular}\end{center}
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes that contain the first four theorems and their proofs. It found no error in Theorems~\ref{t:inf}, \ref{t:lam} and \ref{t:leak}, asked for four explanations in the last of these, and found five gaps in a first version of the proof of Theorem~\ref{t:rip}, which were repaired and checked again. It then checked a draft of this manuscript, derived the common form of the two cases again, and asked for corrections of wording and for two additions to the arguments, which have been made. Theorem~\ref{t:long} was added afterwards; the same session checked a Japanese version of its proof twice and found three gaps in the first version, which have been filled. It also checked the English version. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked every step of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes that contain the first four theorems and their proofs. It found no error in Theorems~\ref{t:inf}, \ref{t:lam} and \ref{t:leak}, asked for four explanations in the last of these, and found five gaps in a first version of the proof of Theorem~\ref{t:rip}, which were repaired and checked again. It then checked a draft of this manuscript, derived the common form of the two cases again, and asked for corrections of wording and for two additions to the arguments, which have been made. Theorem~\ref{t:long} was added afterwards; the same session checked a Japanese version of its proof twice and found three gaps in the first version, which have been filled. It also checked the English version. In a later revision the title, the abstract and the terms were changed, not the theorems and proofs. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked every step of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{99}
+\bibitem{Later} KAWABE Reona, Embedded solitons and radiation damping in a cubic--quintic Schr\"odinger equation with weak fourth-order dispersion, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{AMP} G. L. Alfimov, E. V. Medvedeva and D. E. Pelinovsky, Wave systems with an infinite number of localized traveling waves, \emph{Phys. Rev. Lett.} \textbf{112} (2014), 054103; arXiv:1309.0183.
 \bibitem{BGP} I. Baldom\'a, M. Guardia and D. E. Pelinovsky, On a countable sequence of homoclinic orbits arising near a saddle--center point, arXiv:2412.01563. [Read in part.]
 \bibitem{BGLP} R. Barrio, V. Gelfreich, J. T. L\'azaro and J. R. Pacha, Singularly embedded solitons and Stokes phenomenon in the fifth order KdV equation, arXiv:2611.18102. [Read in part.]
@@ -344,7 +346,7 @@ This work was carried out with Claude (Anthropic), a large language model. The A
 \bibitem{GGSZ} O. M. L. Gomide, M. Guardia, T. M. Seara and C. Zeng, On small breathers of nonlinear Klein--Gordon equations via exponentially small homoclinic splitting, \emph{Invent. Math.} (2025); arXiv:2107.14566. [Read in part.]
 \bibitem{Gri} R. Grimshaw, Weakly nonlocal solitary waves in a singularly perturbed nonlinear Schr\"odinger equation, \emph{Stud. Appl. Math.} (1995). [Summary only.]
 \bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
-\bibitem{Crit} KAWABE Reona, When is a small solitary wave the Borel sum of its divergent long-wave series?, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{Crit} KAWABE Reona, A sufficient condition for Borel summability of long-wave series of small solitary waves, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{Lom} E. Lombardi, \emph{Oscillatory Integrals and Phenomena Beyond all Algebraic Orders}, Lecture Notes in Math. 1741, Springer, 2000. [Table of contents only.]
 \bibitem{Mar} Y. Martel, Asymptotic stability of solitary waves for the 1D cubic-quintic Schr\"odinger equation with no internal mode, \emph{Probab. Math. Phys.} \textbf{3} (2022), 839--867; arXiv:2110.01492. [Read in part.]
 \bibitem{MWCP} B. A. Malomed, T. Wagenknecht, A. R. Champneys and M. J. Pearce, Accumulation of embedded solitons in systems with quadratic nonlinearity, doi:10.1063/1.1938433; arXiv:nlin/0505012. [Read in part.]

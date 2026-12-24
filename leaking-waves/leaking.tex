@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={What becomes of a solitary wave that leaks ripples},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Embedded solitons and radiation damping in a cubic-quintic Schrödinger equation with weak fourth-order dispersion},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -32,12 +32,12 @@
 \newcommand{\vk}{\varkappa}
 \newcommand{\loc}[1]{\|#1\|_{-}}
 \begin{document}
-\title[A solitary wave that leaks ripples]{What becomes of a solitary wave that leaks ripples}
+\title[Embedded solitons and radiation damping]{Embedded solitons and radiation damping in a cubic--quintic\\ Schr\"odinger equation with weak fourth-order dispersion}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Draft, December 24, 2026. Not yet checked by a human expert.}
+\date{December 24, 2026. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-A solitary wave in resonance with a short linear wave usually loses mass by exponentially weak radiation. We ask what becomes of it. For standing pulses of a nonlinear Schr\"odinger equation with cubic--quintic nonlinearity and small fourth-order dispersion $\eps^2$ we prove four statements. (A) The frequencies of the pulses that do not radiate (``clean'' pulses) form a finite sequence with gaps of order $\eps$, and each is a simple zero of the amplitude of the radiation. (B) A pulse that radiates descends to the next lower clean frequency $\omega_*$. In a time $T$ of the order of the inverse square of the amplitude it comes within $C\eps^3$ of $\omega_*$, and it does not pass it. (C) For every clean frequency there is a pulse that radiates at all times and stays near the clean pulse for ever, with $\omega(t)-\omega_*\sim1/(C_*t)$. (D) From every frequency in a gap between two clean ones, not too close to its ends, starts such a solution: the pulse descends through the gap, slows down at its lower end, and stays there for ever while it radiates. The static part is proved for a general class of equations with one resonance. The complex singularities of the limiting wave and one constant $\Lambda$ decide there: if two singularities are nearest to the real axis and $\Lambda\ne0$, there is no clean wave near the limiting wave when $\eps$ is small; if there are four and $\Lambda\neq0$, there are infinitely many as $\eps\to0$. For water waves with Bond number between $0$ and $\frac13$ we show $\Lambda>0$, which excludes small solitary waves without ripples near the Korteweg--de Vries soliton. That a radiating pulse is slowed down by a clean one, and that this happens from one side only, is known from formal and numerical work; new, as far as we know, are the proofs. Statement (D) gives one solution for each initial frequency; it does not say that all pulses that start nearby stay. No human expert has checked the proofs.
+A solitary wave in resonance with a linear wave usually loses mass by exponentially weak radiation. We consider standing pulses of the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity (CQNLS), $i\psi_t+\psi_{xx}+\gamma\psi_{xxxx}+|\psi|^2\psi-g|\psi|^4\psi=0$, in the limit of weak fourth-order dispersion $\gamma\to0^+$, for frequencies $\omega$ in a compact interval with $0<g\omega\le\frac1{10}$. (A) The frequencies of the pulses that do not radiate, the embedded solitons, form a finite sequence with gaps of order $\sqrt\gamma$, and each is a simple zero of the amplitude of the radiation. (B) For the frequency $\omega_*$ of every embedded soliton there is at least one solution that radiates at all times and converges locally to the embedded soliton, with $\omega(t)-\omega_*\sim1/(C_*t)$. (C) For every frequency between two consecutive ones, except for an interval of length $\delta\eps$ with any fixed $\delta>0$ at the upper end, where $\eps\approx\sqrt\gamma$, and an exponentially small one at the lower end, there is at least one such solution that starts near the pulse with this frequency and descends to the next lower embedded soliton. The solutions are constructed and contain a small amount of radiation at the initial time; nothing is said about all other solutions nearby, and (B) and (C) are not stability results. (D) The static part is proved for two classes of equations with one resonance, a class of KdV type and a class with a fixed polynomial nonlinearity, which contains the standing waves of nonlinear Schr\"odinger equations. There the complex singularities of the limiting solitary wave decide, provided that a Stokes constant $\Lambda$ does not vanish. For water waves with Bond number between $0$ and $\frac13$ we show $\Lambda>0$, which excludes small solitary waves near the Korteweg--de Vries soliton with a localised profile. In all statements the small parameter has to be below a bound for which no number is given. That a radiating pulse is slowed down by an embedded soliton, and that this happens from one side only, is known from formal and numerical work; new, as far as we know, are the proofs. No human expert has checked the proofs.
 \end{abstract}
 \maketitle
 
@@ -45,44 +45,36 @@ A solitary wave in resonance with a short linear wave usually loses mass by expo
 \subsection{The equation}
 For most of the paper we consider even solutions $\psi(t,x)$ of
 \begin{equation}\label{NLS} i\psi_t+(1-\eps^2)\psi_{xx}+\eps^2\psi_{xxxx}+f(\psi)=0,\quad f(\psi)=|\psi|^2\psi-g|\psi|^4\psi,\quad 0<g\le\tfrac1{10},\ 0<\eps\ll1 , \end{equation}
-a model for light in a medium with cubic--quintic response and weak fourth-order dispersion. With $L(k)=(1+k^2)(1-\eps^2k^2)-1$ it reads $i\psi_t=L\psi-f(\psi)$, $L=L(-i\partial_x)$. A standing wave $\psi=e^{i\omega t}u(x)$ satisfies $(L+\omega)u=f(u)$. The equation $L(k)=-\omega$ has exactly one positive root $k(\omega)$, of order $1/\eps$. This is the \emph{resonance}: a pulse of frequency $\omega$ can emit the wave $e^{i\omega t-ik(\omega)|x|}$.
+the nonlinear Schr\"odinger equation with cubic--quintic nonlinearity (CQNLS) and weak fourth-order dispersion, a model for light pulses. The factor $1-\eps^2$ is a matter of convenience: with $\gamma=\eps^2/(1-\eps^2)^2$ and $x\mapsto\sqrt{1-\eps^2}\,x$ it is the standard form
+\begin{equation}\label{NLSstd} i\psi_t+\psi_{xx}+\gamma\psi_{xxxx}+|\psi|^2\psi-g|\psi|^4\psi=0 . \end{equation}
+As $\eps=\sqrt\gamma\,(1+O(\gamma))$ and the change of $x$ multiplies $L^2$ norms by $1+O(\gamma)$, all theorems below hold for \eqref{NLSstd} with $\eps=\sqrt\gamma$. With $L(k)=(1+k^2)(1-\eps^2k^2)-1$ it reads $i\psi_t=L\psi-f(\psi)$, $L=L(-i\partial_x)$. A standing wave $\psi=e^{i\omega t}u(x)$ satisfies $(L+\omega)u=f(u)$. The equation $L(k)=-\omega$ has exactly one positive root $k(\omega)$, of order $1/\eps$. This is the \emph{resonance}: a pulse of frequency $\omega$ can emit the wave $e^{i\omega t-ik(\omega)|x|}$.
 
 For every $\omega$ in a fixed interval and small $\eps$ there is a localised even function $u_\omega$, close to the solitary wave of the equation without the resonant term, that solves the equation up to one real number $\lambda(\omega)$:
 \begin{equation}\label{modw}(L+\omega)u_\omega-f(u_\omega)=-\lambda(\omega)\check\chi_\omega ,\end{equation}
-where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$ (Sections~\ref{s:mod} and~\ref{s:freq}). If $\lambda(\omega)=0$, $u_\omega$ is a true standing wave. We call it, and its frequency, \emph{clean}. Otherwise the pulse $u_\omega$ emits a wave whose amplitude we call $a(\omega)$; $|a|$ is proportional to $|\lambda|$ up to a factor $1+O(\eps)$, and it is of the order $e^{-\pi/(2\eps\sqrt\omega)}$ up to powers of $\eps$. The mass $M(\omega)=\|u_\omega\|_{L^2}^2$ increases with $\omega$, and the flux of mass is
+where $\check\chi_\omega$ is a Gaussian times $\cos k(\omega)x$, chosen by us (Sections~\ref{s:mod} and~\ref{s:freq}). If $\lambda(\omega)=0$, $u_\omega$ is a localised standing wave although $-\omega$ lies in the continuous spectrum, an \emph{embedded soliton} \cite{CMYK}. The number $\lambda(\omega)$ depends on the choice of $\check\chi_\omega$, but whether it vanishes does not (Lemma~\ref{l:mod}). Otherwise the pulse $u_\omega$ emits a wave whose amplitude we call $a(\omega)$; $|a|$ is proportional to $|\lambda|$ up to a factor $1+O(\eps)$, and it is of the order $e^{-\pi/(2\eps\sqrt\omega)}$ up to powers of $\eps$. The mass $M(\omega)=\|u_\omega\|_{L^2}^2$ increases with $\omega$, and the flux of mass is
 \begin{equation}\label{Gam}\Gamma(\omega)=2|L'(k(\omega))|\,|a(\omega)|^2 .\end{equation}
 One expects $M'(\omega)\dot\omega=-\Gamma(\omega)$. As $\Gamma$ has a double zero at a simple zero $\omega_*$ of $\lambda$, a pulse above $\omega_*$ should approach it like $1/t$, and a pulse below should leave it.
 
 \subsection{Main theorems}
-Fix $g\in(0,\frac1{10}]$ and $\om\in(0,1)$. All frequencies are taken in $[\om,1]$. ``Small $\eps$'' means $0<\eps\le\eps_0$ with $\eps_0$ depending on $g$, $\om$ and, in Theorem~\ref{T:B}, on $\kappa$ and, in Theorem~\ref{T:D}, on $\delta$. We have no numerical value for $\eps_0$.
+Fix $g\in(0,\frac1{10}]$ and $\om\in(0,1)$. All frequencies are taken in $[\om,1]$. ``Small $\eps$'' means $0<\eps\le\eps_0$ with $\eps_0$ depending on $g$, $\om$ and, in Theorem~\ref{T:D}, on $\delta$. We have no numerical value for $\eps_0$. For $\eps=0$ pulses exist for $0<g\omega<\frac3{16}$. The smaller range $g\omega\le\frac1{10}$ is used in the linear estimates for Theorems~\ref{T:C} and~\ref{T:D} (Lemma~\ref{l:S}); it comes from the proof and is not a natural limit.
 
-\begin{mainthm}[Clean frequencies]\label{T:A}
+\begin{mainthm}[Embedded solitons]\label{T:A}
 Let $\alpha(h)=\frac12\arcosh(1-\frac{16}3h)^{-1/2}$. The function
 \[ \Phi(\omega)=\frac{\alpha(g\omega)}{\eps\sqrt\omega}-\frac\pi4 \]
-increases on $[\om,1]$ with $c/\eps\le\Phi'\le C/\eps$. For small $\eps$ there is within $o(\eps)$ of every zero of $\cos\Phi$ in $[\om,1]$ exactly one zero of $\lambda$, and there are no others in $[\om,1]$ except possibly within $o(\eps)$ of its ends. All these zeros are simple. So the clean frequencies in $[\om,1]$ have gaps between $c\eps$ and $C\eps$, and their number is $(\Phi(1)-\Phi(\om))/\pi+O(1)$.
+increases on $[\om,1]$ with $c/\eps\le\Phi'\le C/\eps$. For small $\eps$ there is within $o(\eps)$ of every zero of $\cos\Phi$ in $[\om,1]$ exactly one zero of $\lambda$, and there are no others in $[\om,1]$ except possibly within $o(\eps)$ of its ends. All these zeros are simple. So the frequencies of embedded solitons in $[\om,1]$ have gaps between $c\eps$ and $C\eps$, and their number is $(\Phi(1)-\Phi(\om))/\pi+O(1)$.
 \end{mainthm}
-
-\begin{mainthm}[Descent to the next clean frequency]\label{T:B}
-There are $\kappa_0,C>0$ and, for $0<\kappa\le\kappa_0$, a number $C(\kappa)$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be two consecutive clean frequencies, $\omega_*\ge\om$. Let $\omega_0\le1$, let $A_0$ be the maximum of $|a|$ over an interval of length $O(\eps)$ around $\omega_0$ given in Section~\ref{s:descent}, and let
-\[ \omega_*+A_0^{1/16}\le\omega_0\le\omega^*-C(\kappa)\eps^3,\qquad T=\kappa A_0^{-2}. \]
-There is an even solution of \eqref{NLS} on $[0,T]$ and $C^1$ functions $\omega,\theta$ with $\omega(0)=\omega_0$,
-\[ \bigl\|\psi(0)-u_{\omega_0}\bigr\|_{L^2}\le\varrho,\qquad \psi=e^{i\theta(t)}u_{\omega(t)}+(\text{emitted wave})+e,\qquad \|e(t)\|_{L^2}\le\varrho , \]
-where $\varrho$ and the maximum of the emitted wave are bounded by a positive power of $A_0$. Its frequency stays above $\omega_*$ on $[0,T]$, and
-\begin{equation}\label{desc} 0<\omega(T)-\omega_*\le\frac{C\eps^3}\kappa . \end{equation}
-\end{mainthm}
-The gap $\omega^*-\omega_*$ is of order $\eps$. So the pulse passes through almost the whole gap and slows down at its lower end. It does not fade away in this time. The initial value contains, besides $u_{\omega_0}$, radiation that the pulse would have emitted shortly before $t=0$.
 
 \begin{mainthm}[A pulse that stays]\label{T:C}
-For small $\eps$ and every clean $\omega_*\in[\om,1]$ there are an even solution $\psi\in C([0,\infty);H^2)$ of \eqref{NLS}, a $C^1$ function $\omega(t)>\omega_*$ and a constant $C_*>0$ with
+For small $\eps$ and every frequency $\omega_*\in[\om,1]$ of an embedded soliton there are an even solution $\psi\in C([0,\infty);H^2)$ of \eqref{NLS}, a $C^1$ function $\omega(t)>\omega_*$ and a constant $C_*>0$ with
 \[ \omega(t)-\omega_*=\frac1{C_*t}\Bigl(1+O\Bigl(\frac{\log t}t\Bigr)\Bigr)\qquad(t\to\infty) \]
 and, with $\dot\theta=\omega$, for every $X$
 \[ \sup_{|x|\le X}\Bigl|\psi(t,x)-e^{i\theta(t)}\bigl[u_{\omega_*}(x)+(\omega(t)-\omega_*)\varphi_1(x)\bigr]\Bigr|\le\frac{C(X)}{(1+t)^2}. \]
-Here $\varphi_1=a_1e^{-ik(\omega_*)|x|}+(\text{exponentially decaying})$ with $a_1\ne0$. So $\psi$ approaches the clean pulse, but radiates at all times. Moreover $C_*=\Gamma''(\omega_*)/(2M'(\omega_*))\,(1+O(\eps))$.
+Here $\varphi_1=a_1e^{-ik(\omega_*)|x|}+(\text{exponentially decaying})$ with $a_1\ne0$. So $\psi$ approaches the embedded soliton, but radiates at all times. Moreover $C_*=\Gamma''(\omega_*)/(2M'(\omega_*))\,(1+O(\eps))$.
 \end{mainthm}
 The implied constants in Theorem~\ref{T:C} depend on $\eps$. Since $C_*$ is exponentially small in $1/\eps$, the law $1/(C_*t)$ sets in after an exponentially long time only.
 
-\begin{mainthm}[From a distance, for ever]\label{T:D}
-Let $\delta>0$. There is $C>0$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be two consecutive clean frequencies, $\omega_*\ge\om$; $\omega^*$ may exceed $1$. Let $\omega_0\le1$, let $A_0$ be as in Theorem~\ref{T:B}, and let
+\begin{mainthm}[Descent to the next embedded soliton]\label{T:D}
+Let $\delta>0$. There is $C>0$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be the frequencies of two consecutive embedded solitons, $\omega_*\ge\om$; $\omega^*$ may exceed $1$. Let $\omega_0\le1$, let $A_0$ be the maximum of $|a|$ over an interval of length $O(\eps)$ around $\omega_0$ given in \eqref{win}, and let
 \[ \omega_*+A_0^{1/16}\le\omega_0\le\omega^*-\delta\eps . \]
 There are an even solution $\psi\in C([0,\infty);H^2)$ of \eqref{NLS} and $C^1$ functions $\omega,\theta$ on $[0,\infty)$, $\omega$ decreasing, with $\omega(0)=\omega_0$,
 \[ \|\psi(0)-u_{\omega_0}\|_{L^2}\le A_0^{1/4}\eps^{-C},\qquad \omega(t)-\omega_*=\frac{1+o(1)}{C_*t}\quad(t\to\infty), \]
@@ -91,49 +83,56 @@ with $C_*$ as in Theorem~\ref{T:C}, and for every $X>0$ and all $t\ge0$
 The solution radiates at all times.
 \end{mainthm}
 Here ``small $\eps$'' means $\eps\le\eps_0(\delta,g,\om)$, and $C$, $C(X)$ depend on $\delta$, $g$, $\om$ only.
-So one and the same pulse descends through a gap, as in Theorem~\ref{T:B}, and then stays for ever, as in Theorem~\ref{T:C}. Theorem~\ref{T:B} is not contained in this statement. It is proved forwards in time from a prepared initial value, allows $\omega_0$ closer to $\omega^*$, and says how far the pulse has come at the explicit time $T$.
+The distance between two consecutive frequencies is of order $\eps$, so the pulse passes through almost the whole gap and slows down at its lower end. The excluded intervals at the two ends come from the proof. At the upper end something has to be excluded, because the pulse with the frequency $\omega^*$ itself does not radiate. A version for a finite time, with an estimate at an explicit time, is Theorem~\ref{T:B}.
 
-\subsection{Clean waves in general}
-Theorem~\ref{T:A} rests on the asymptotics of $\lambda$, which we prove for a class of equations $P(\eps^2,-i\partial_X)y=F(y)$ that contains \eqref{NLS} for standing waves and the equations of water waves. The class and the constant $\Lambda$ are defined in Section~\ref{s:mod}. The limit wave $u_0$ has its complex singularities nearest to the real axis at $\pm i\beta$ (case \textup{(2)}) or at $\pm\alpha\pm i\beta$, $\alpha>0$ (case \textup{(4)}).
-\begin{mainthm}[Clean waves near the limit wave]\label{T:S}
-For an equation of the class of Section~\ref{s:mod} and small $\eps$:
+\subsection{Localised waves in general}
+Theorem~\ref{T:A} rests on the asymptotics of $\lambda$, which we prove for two classes of equations $P(\eps^2,-i\partial_X)y=F(y)$. In both, $P$ is even and analytic near the real axis, with (H1) and (H2) in Section~\ref{s:mod}. ``No resonance'' and ``one resonance'' refer to the real zeros of $P(0,\cdot)$ and are defined there.
 \begin{itemize}
-\item[\textup{(i)}] If there is no resonance, there is exactly one clean wave near $u_0$, up to translation.
-\item[\textup{(ii)}] If there is one resonance, in case \textup{(2)} with $\Lambda\ne0$, there is no clean wave near $u_0$.
-\item[\textup{(iii)}] If there is one resonance, in case \textup{(4)} with $\Lambda_1\ne0$, there are clean waves near $u_0$ for a sequence $\eps_n\to0$. With $k_0$ the resonant wave number, $\alpha k_0(\eps_n)=\arg\Lambda_1+\frac\pi2+n\pi+o(1)$ for all large $n$, and $\cos(\alpha k_0-\arg\Lambda_1)\to0$ along every sequence $\eps\to0$ for which clean waves near $u_0$ exist.
+\item \emph{KdV type.} $F$ is a convergent power series that begins with a quadratic term and may contain Fourier multipliers ((H3) with $p=2$). The limit wave $u_0$ is a multiple of $\sech^2(\xi/2)$. Water waves, Whitham's equation and KdV-type equations of higher order belong to this class.
+\item \emph{polynomial type.} $\eps^{-2}P(\eps^2,\eps k)\hat u=[f(u)]^\wedge$ with a fixed real polynomial $f$ without constant and linear terms, for which $u''=u-f(u)$ has an even decaying solution $u_0$. Standing waves of \eqref{NLS} belong to this class; $f$ need not be odd, so it is larger than the class of standing waves of Schr\"odinger equations.
+\end{itemize}
+For the proof the two are treated together in Section~\ref{s:mod}. We assume that $u_0$ has on the line $\im\xi=-\beta$, where its first singularities in the lower half-plane lie, either one singularity, at $-i\beta$, or two, at $\pm\alpha-i\beta$ with $\alpha>0$. The Stokes constant $\Lambda$ is defined in Section~\ref{s:asy}.
+\begin{mainthm}[Localised waves near the limit wave]\label{T:S}
+Let $\eps$ be small.
+\begin{itemize}
+\item[\textup{(i)}] In both classes, if there is no resonance, there is exactly one localised wave near $u_0$, up to translation.
+\item[\textup{(ii)}] KdV type, one resonance: if $\Lambda\ne0$, there is no localised wave near $u_0$.
+\item[\textup{(iii)}] polynomial type, one resonance, one singularity $-i\beta$: there is no localised wave near $u_0$.
+\item[\textup{(iv)}] polynomial type, one resonance, two singularities $\pm\alpha-i\beta$: there are localised waves near $u_0$ for a sequence $\eps_n\to0$. With $k_0$ the resonant wave number and $\Lambda_1$ the constant at $\alpha-i\beta$, $\alpha k_0(\eps_n)=\arg\Lambda_1+\frac\pi2+n\pi+o(1)$ for all large $n$, and $\cos(\alpha k_0-\arg\Lambda_1)\to0$ along every sequence $\eps\to0$ for which localised waves near $u_0$ exist.
 \end{itemize}
 \end{mainthm}
-The condition $\Lambda\ne0$ cannot be omitted: Proposition~\ref{p:ex} gives an equation with two singularities that has a clean wave for every $\eps$. We show that it holds for all pure nonlinearities (Lemma~\ref{l:sign}) and for water.
+For polynomial type the Stokes constants never vanish (Lemma~\ref{l:sign}). In (ii) the condition $\Lambda\ne0$ cannot be omitted: Proposition~\ref{p:ex} gives an equation of KdV type, constructed for this purpose, that has a localised wave for every $\eps$. For water we show $\Lambda>0$.
 \begin{corollary}\label{c:water}
-Let $0<B<\frac13$. For steady waves on water of finite depth with Bond number $B$ there is $r(B)>0$ such that for $0<\eps<r(B)$ the Euler equations have no solitary wave near the Korteweg--de Vries soliton of decay rate $\eps$ that decays without ripples, symmetric or not.
+Let $0<B<\frac13$. For steady waves on water of finite depth with Bond number $B$ there is $r(B)>0$ such that for $0<\eps<r(B)$ the Euler equations have no solitary wave, symmetric or not, that is near the Korteweg--de Vries soliton of decay rate $\eps$ in the norm of Section~\ref{s:mod}. Waves near the soliton in this norm decay exponentially.
 \end{corollary}
 
 \subsection{What was known}\label{s:known}
-\emph{Clean waves.} For equations $L_\eps u=F(u)$ Alfimov, Medvedeva and Pelinovsky \cite{AMP} stated the law $k_0(\eps_n)\sim(n\pi+\varphi_0)/\alpha$ for four singularities, with a heuristic argument and numerical examples. Baldom\'a, Guardia and Pelinovsky \cite{BGP} proved it for the equation $\eps^2u''''+(1-\eps^2)u''-u+u^2+2\gamma u^3=0$, $-\frac19<\gamma<0$, which belongs to our class, so for it Theorem~\ref{T:S}(iii) is not new. For fifth-order KdV equations with a second parameter, solitary waves appear at simple zeros of a Stokes constant \cite{TP,BGLP}. A survey of ``embedded solitons'' is \cite{CMYK}. In case (2) non-existence for the fifth-order KdV equation is due to Amick and McLeod \cite{AM}. The strategy of studying the equation near the complex singularity, whose Borel transform gives a convolution equation, and of finding a nonzero constant there is standard \cite{TP,BGLP,Lom}.
+\emph{Embedded solitons.} For equations $L_\eps u=F(u)$ Alfimov, Medvedeva and Pelinovsky \cite{AMP} stated the law $k_0(\eps_n)\sim(n\pi+\varphi_0)/\alpha$ for four singularities, with a heuristic argument and numerical examples. Baldom\'a, Guardia and Pelinovsky \cite{BGP} proved it for the equation $\eps^2u''''+(1-\eps^2)u''-u+u^2+2\gamma u^3=0$, $-\frac19<\gamma<0$, which belongs to our class, so for it Theorem~\ref{T:S}(iv) is not new. For fifth-order KdV equations with a second parameter, solitary waves appear at simple zeros of a Stokes constant \cite{TP,BGLP}. A survey of ``embedded solitons'' is \cite{CMYK}. Non-existence for the fifth-order KdV equation is due to Amick and McLeod \cite{AM}. The strategy of studying the equation near the complex singularity, whose Borel transform gives a convolution equation, and of finding a nonzero constant there is standard \cite{TP,BGLP,Lom}.
 
 \emph{Water.} The first non-existence theorem for the Euler equations is due to Sun \cite{Sun99}. \textbf{We could not obtain its text.} According to \cite{SunOWR,JBL} it concerns $B$ close to $\frac13$, and \cite{JBL} says that for other $B$ ``the problem remains fully open''; Faver \cite{Fav} mentions the theorem without a restriction. We believe that Corollary~\ref{c:water} is new for $B$ not close to $\frac13$. Waves with several humps are not excluded and may exist: see the formal construction for a model in \cite{CA}.
 
-\emph{Radiating pulses.} Formal arguments of the kind $M'\dot\omega=-\Gamma$ go back to Karpman \cite{Kar}. One-sided stability of clean pulses, with convergence like $1/t$ from one side, was found by Yang \cite{Yan01} for perturbations of an integrable fifth-order KdV equation, by Pelinovsky and Yang \cite{PY} for second-harmonic generation, and by Tan, Yang and Pelinovsky \cite{TYP} for general fifth-order KdV equations; see also \cite{Yan}. Some of these papers call the result a proof or a rigorous justification. The derivations in \cite{PY,TYP}, as far as we have read them, and in \cite{Yan01}, which we know through an automatic summary only, are expansions to leading order without estimates of the error; \cite{PY} itself calls its derivation formal. Oxtoby and Barashenkov \cite{OB} describe how a lattice soliton locks onto a velocity without radiation. So the scenario of Theorems~\ref{T:B}--\ref{T:D} is not new. For a linear model Wright \cite{Wri} proved the decay law.
+\emph{Radiating pulses.} Formal arguments of the kind $M'\dot\omega=-\Gamma$ go back to Karpman \cite{Kar}. One-sided stability of embedded solitons, with convergence like $1/t$ from one side, was found by Yang \cite{Yan01} for perturbations of an integrable fifth-order KdV equation, by Pelinovsky and Yang \cite{PY} for second-harmonic generation, and by Tan, Yang and Pelinovsky \cite{TYP} for general fifth-order KdV equations; see also \cite{Yan}. Some of these papers call the result a proof or a rigorous justification. The derivations in \cite{PY,TYP}, as far as we have read them, and in \cite{Yan01}, which we know through an automatic summary only, are expansions to leading order without estimates of the error; \cite{PY} itself calls its derivation formal. Oxtoby and Barashenkov \cite{OB} describe how a lattice soliton locks onto a velocity without radiation. So the scenario of Theorems~\ref{T:C}, \ref{T:D} and~\ref{T:B} is not new. For a linear model Wright \cite{Wri} proved the decay law.
 
-\emph{Tools.} Radiation damping in nonlinear Schr\"odinger equations was treated rigorously by Soffer and Weinstein \cite{SW} and in many later papers; there the emission is algebraically and not exponentially weak. The limit equation has no internal modes and no resonances. Rialland \cite{Ria} proved this for small $g$, without a number, and Martel \cite{Mar} states it in the abstract for a range that contains ours; we give a short proof with their transformation (Lemma~\ref{l:S}). The construction of solutions backwards from $t=\infty$ is a classical method \cite{Mer,MarK,CMM}, and so is the logarithmic phase of solutions of the cubic equation at infinity. New, as far as we know, are the proofs of Theorems~\ref{T:A}--\ref{T:D}, for a pulse whose radiation is exponentially weak and vanishes at some frequencies, and Theorem~\ref{T:S} in this generality. We searched arXiv, the web, Zenodo, GitHub and, in part, zbMATH Open, but not MathSciNet, and may have missed work.
+\emph{Tools.} Radiation damping in nonlinear Schr\"odinger equations was treated rigorously by Soffer and Weinstein \cite{SW} and in many later papers; there the emission is algebraically and not exponentially weak. The limit equation has no internal modes and no resonances. Rialland \cite{Ria} proved this for small $g$, without a number, and Martel \cite{Mar} states it in the abstract for a range that contains ours; we give a short proof with their transformation (Lemma~\ref{l:S}). The construction of solutions backwards from $t=\infty$ is a classical method \cite{Mer,MarK,CMM}, and so is the logarithmic phase of solutions of the cubic equation at infinity. New, as far as we know, are the proofs of Theorems~\ref{T:A}, \ref{T:C}, \ref{T:D} and~\ref{T:B}, for a pulse whose radiation is exponentially weak and vanishes at some frequencies, and Theorem~\ref{T:S} in this generality. We searched arXiv, the web, Zenodo, GitHub and, in part, zbMATH Open, but not MathSciNet, and may have missed work.
 
 \emph{Earlier versions.} This paper replaces and unifies parts of preprints in \cite{Series}, where the statements were proved separately and in smaller ranges.
 
 \subsection{What is not claimed}\label{s:not}
 \begin{itemize}
 \item Theorem~\ref{T:D} gives one solution for each $\omega_0$, found by solving backwards in time. It does not say what the other solutions near $u_{\omega_0}$ do.
-\item None of Theorems~\ref{T:B}--\ref{T:D} is a stability result. As $\omega(t)-\omega_*$ tends to zero, an arbitrarily small perturbation may push the pulse below $\omega_*$, after which it leaves. So convergence for all time can be expected only for suitable initial values.
-\item In Theorem~\ref{T:B} the initial value $u_{\omega_0}$ itself is not covered. For it we have the law of radiation only up to times $e^{c/\eps}$ (Theorem~\ref{t:long}). Two small sets of $\omega_0$ in each gap are excluded: an interval of length $C(\kappa)\eps^3$ at the upper end, where we do not show that the pulse gets away from $\omega^*$ within the time $T$, and an exponentially small one at the lower end.
+\item Theorems~\ref{T:C}, \ref{T:D} and~\ref{T:B} are not stability results. As $\omega(t)-\omega_*$ tends to zero, an arbitrarily small perturbation may push the pulse below $\omega_*$, after which it leaves. So convergence for all time can be expected only for suitable initial values.
+\item The initial value $u_{\omega_0}$ itself is not covered. For it we have the law of radiation only up to times $e^{c/\eps}$ (Proposition~\ref{t:long}); the bound for $c$ there comes from a rough estimate. In each gap two sets of $\omega_0$ are excluded in Theorem~\ref{T:D}: an interval of length $\delta\eps$ at the upper end and an exponentially small one at the lower end.
 \item No numbers are given for the size of $\eps$, for $\kappa_0$ or for $r(B)$, and no rates for $o(1)$.
-\item Theorem~\ref{T:S} concerns waves near $u_0$, with one hump. Case (4) gives infinitely many clean waves only as $\eps\to0$, not for a fixed equation.
+\item Theorem~\ref{T:S} concerns waves near $u_0$, with one hump. In (iv) the localised waves are infinitely many only as $\eps\to0$, not for a fixed equation. Three or more singularities on the line $\im\xi=-\beta$ are not treated.
 \end{itemize}
 
 \subsection{Plan and conventions}
-Section~\ref{s:mod} introduces the class of equations and $\lambda$; Section~\ref{s:asy} gives its asymptotics and proves Theorem~\ref{T:S}; Section~\ref{s:signs} treats the sign of $\Lambda$, including water. From Section~\ref{s:freq} on we consider \eqref{NLS} only. Theorem~\ref{T:A} is proved in Section~\ref{s:freq}, linear estimates are in Section~\ref{s:lin}, Theorem~\ref{T:B} is proved in Section~\ref{s:descent}, Theorem~\ref{T:C} in Section~\ref{s:stay} and Theorem~\ref{T:D} in Section~\ref{s:far}. Appendix~\ref{s:move} treats moving pulses and Appendix~\ref{s:num} numerical illustrations.
+Section~\ref{s:mod} introduces the class of equations and $\lambda$; Section~\ref{s:asy} gives its asymptotics and proves Theorem~\ref{T:S}; Section~\ref{s:signs} treats the sign of $\Lambda$, including water. From Section~\ref{s:freq} on we consider \eqref{NLS} only. Theorem~\ref{T:A} is proved in Section~\ref{s:freq}, linear estimates are in Section~\ref{s:lin}, the descent in a finite time is in Section~\ref{s:descent}, and Theorem~\ref{T:C} is proved in Section~\ref{s:stay} and Theorem~\ref{T:D} in Section~\ref{s:far}. Appendix~\ref{s:move} treats moving pulses and Appendix~\ref{s:num} numerical illustrations.
 
 $C$ and $c$ denote positive constants that may change from line to line; what they depend on is said in each section. We write $u(\xi)=\int\hat u(k)e^{ik\xi}dk$, so that products correspond to convolutions. ``Real'' for a Fourier multiplier means that it maps real functions to real functions. A few letters have different meanings in different sections: $\sigma$ is $1/C_*$ in Sections~\ref{s:stay} and~\ref{s:far}, while $\sigma_1$, $\sigma_2$ are the components in Section~\ref{s:lin}, and $p$, $q$, $\mu$ are local.
 \section{The class of equations and the obstruction \texorpdfstring{$\lambda$}{lambda}}\label{s:mod}
 \subsection{Hypotheses}
+The following hypotheses contain the KdV type, for $p=2$, and the polynomial type, where $p$ is the degree of $f$. They are formulated for the proof.
 Let $p\ge2$ be an integer and $\nu=2/(p-1)$. We consider
 \begin{equation}\label{E} P(\eps^2,z)\,\hat y=\bigl[F(\eps;\cM_1y,\dots,\cM_my)\bigr]^\wedge,\qquad y=\eps^\nu u(\eps X), \end{equation}
 where $z$ is the Fourier variable of $X$, and $P$, $\cM_i$ are real Fourier multipliers. Put $D(z)=P(0,z)$. We assume, for some $\delta_0>0$, $s\ge0$:
@@ -159,7 +158,7 @@ Then $D>0$ on $(0,z_1)$, $D'(z_1)<0$, and for small $\eps$, $P(\eps^2,\cdot)$ ha
 \subsection{The modified equation}
 Let $\cS=\{|\im k|<\delta\}$ with a small $\delta$, and let $\mathcal Z$ be the space of functions analytic in $\cS$ with
 \begin{equation}\label{near}\|v\|_{\mathcal Z}=\sup_{\cS}|v|\,e^{b_0|\re k|}(1+|k|)^4(1+|\eps k|)^s<\infty ,\end{equation}
-where $b_0>0$ is small and fixed. We say that $u$ is \emph{near} $u_0$ if $\|\hat u-\hat u_0\|_{\mathcal Z}\le\varrho$, with a small fixed $\varrho$, and call solutions of \eqref{Eu} near a translate of $u_0$ \emph{clean waves near $u_0$}. They decay exponentially. In case (R) let
+where $b_0>0$ is small and fixed. We say that $u$ is \emph{near} $u_0$ if $\|\hat u-\hat u_0\|_{\mathcal Z}\le\varrho$, with a small fixed $\varrho$, and call solutions of \eqref{Eu} near a translate of $u_0$ \emph{localised waves near $u_0$}. They decay exponentially. In case (R) let
 \[ \chi_\pm=\frac{e^{-(k\mp k_0)^2}-e^{-4k_0^2}e^{-(k\pm k_0)^2}}{1-e^{-8k_0^2}},\qquad \chi=\chi_++\chi_-, \]
 so that $\chi_\pm(\pm k_0)=1$, $\chi_\pm(\mp k_0)=0$. The \emph{modified equation} is
 \begin{equation}\label{mod}\hat u=\eps^2\,\frac{N_u-N_u(k_0)\chi_+-N_u(-k_0)\chi_-}{P(\eps^2,\eps k)} . \end{equation}
@@ -169,14 +168,14 @@ Let $\delta,b_0,\varrho$ and then $\eps$ be small.
 
 \textup{(a)} Equation \eqref{mod} has exactly one even solution $\hat u_*$ near $\hat u_0$. It is real on $\R$ and depends continuously on $\eps$ and on parameters on which the equation depends continuously. So does the real number $\lambda:=N_{u_*}(k_0)$, and $u_*$ satisfies \eqref{Eu} up to the term $-\lambda\chi$ on the right side.
 
-\textup{(b)} Every clean wave near $u_0$ is a translate of $u_*$. In case \textup{(R)} there is a clean wave near $u_0$ if and only if $\lambda=0$. Without resonance $u_*$ is always clean.
+\textup{(b)} Every localised wave near $u_0$ is a translate of $u_*$. In case \textup{(R)} there is a localised wave near $u_0$ if and only if $\lambda=0$. Without resonance $u_*$ is always a localised wave.
 \end{lemma}
 \begin{proof}
 (a) $\mathcal Z$ is mapped into itself by the convolutions, taken over real $k'$, because $|\cM_i(\eps k)|\le C(1+|\eps k|)^s$; the factors $C^l\eps^{\nu(l-p)}$ make the power series converge. For $|\eps k|\ge c_0$ the map $h\mapsto\eps^2(h-h(k_0)\chi_+-h(-k_0)\chi_-)/P$ gains a factor $O(\eps)$: outside the discs of radius $\delta/2$ about $\pm k_0$ we have $|P|\ge c\eps(1+|\eps k|)^s$, and inside one uses the maximum principle. For $|\eps k|\le c_0$, $\eps^2/P=(1+k^2)^{-1}H^{-1}$, where $H^{-1}-1=O(\eps^2+|\eps k|^2)$ and $\cM_i(\eps k)-\cM_i(0)=O(|\eps k|)$; the powers of $k$ are absorbed by $(1+k^2)^{-1}$. So the right side of \eqref{mod} differs by $O(\eps)$, also in the Lipschitz norm, from $\hat u\mapsto[f(u)]^\wedge/(1+k^2)$. Its linearisation $K_0v=[f'(u_0)v]^\wedge/(1+k^2)$ is compact. A fixed vector of $K_0$ is the transform of a decaying solution of $v''=v-f'(u_0)v$, hence a multiple of $u_0'$, which is odd. So $1-K_0$ is invertible on even functions, and the contraction principle gives the first statements.
 
 (b) Now we do not assume evenness. We identify functions of $\xi$ with their transforms and put $\ell(v)=\int v\,u_0'\,d\xi$. The equation $(1-K_0)v=h$ means $(1-\partial_\xi^2-f'(u_0))v=(1-\partial_\xi^2)h$. The operator on the left is symmetric with kernel $\R u_0'$, so it is solvable exactly if $\int(1-\partial_\xi^2)h\,u_0'=0$, which fails for $h=u_0'$, where the integral is $\int u_0'^2+u_0''^2>0$. Hence
 \[ (v,\sigma)\mapsto\bigl((1-K_0)v-\sigma u_0',\ \ell(v)\bigr) \]
-is invertible on $\mathcal Z\times\mathbb C$. The estimates in (a) did not use parity. So for small $\eps$ the system consisting of \eqref{mod} with the additional term $\sigma\widehat{u_0'}$ on the right side, and of $\ell(u-u_0)=0$, has exactly one solution $(u,\sigma)$ near $(u_0,0)$. The pair $(u_*,0)$ is a solution: $N_{u_*}$ is even, so $u_*$ solves \eqref{mod}, and $\ell$ vanishes on even functions. Let $u$ be a clean wave near $u_0$. The function $\tau\mapsto\ell(u(\cdot+\tau)-u_0)$ is close in $C^1$ to the one with $u_0$ in place of $u$, whose derivative at $0$ is $\int u_0'^2>0$. So after a small translation $\ell(u-u_0)=0$. As $\eps^{-2}P\hat u=N_u$ in $\cS$, $N_u(\pm k_0)=0$, and $u$ solves the system with $\sigma=0$. Hence $u=u_*$ and $\lambda=0$. Conversely, if $\lambda=0$, \eqref{mod} is \eqref{Eu}.
+is invertible on $\mathcal Z\times\mathbb C$. The estimates in (a) did not use parity. So for small $\eps$ the system consisting of \eqref{mod} with the additional term $\sigma\widehat{u_0'}$ on the right side, and of $\ell(u-u_0)=0$, has exactly one solution $(u,\sigma)$ near $(u_0,0)$. The pair $(u_*,0)$ is a solution: $N_{u_*}$ is even, so $u_*$ solves \eqref{mod}, and $\ell$ vanishes on even functions. Let $u$ be a localised wave near $u_0$. The function $\tau\mapsto\ell(u(\cdot+\tau)-u_0)$ is close in $C^1$ to the one with $u_0$ in place of $u$, whose derivative at $0$ is $\int u_0'^2>0$. So after a small translation $\ell(u-u_0)=0$. As $\eps^{-2}P\hat u=N_u$ in $\cS$, $N_u(\pm k_0)=0$, and $u$ solves the system with $\sigma=0$. Hence $u=u_*$ and $\lambda=0$. Conversely, if $\lambda=0$, \eqref{mod} is \eqref{Eu}.
 \end{proof}
 Theorem~\ref{T:S}(i) is contained in Lemma~\ref{l:mod}.
 
@@ -217,7 +216,7 @@ As $\eps\to0$,
 So the bracket is $\Lambda+o(1)$ in case \textup{(2)} and $2|\Lambda_1|\cos(\alpha k_0-\arg\Lambda_1)+o(1)$ in case \textup{(4)}.
 \end{theorem}
 \begin{proof}[Proof of Theorem~\ref{T:S} from Theorem~\ref{t:lam}]
-(ii) $\lambda\ne0$ for small $\eps$, and Lemma~\ref{l:mod}(b) applies. (iii) $k_0(\eps)$ is continuous and tends to infinity as $\eps\to0$. Fix a small $\theta>0$. When $\alpha k_0-\arg\Lambda_1$ passes from $n\pi+\frac\pi2-\theta$ to $n\pi+\frac\pi2+\theta$, the main term changes sign and has modulus $2|\Lambda_1|\sin\theta$ at both ends. For large $n$ the real continuous function $\lambda$ has a zero in between, and Lemma~\ref{l:mod}(b) gives a clean wave. As $\theta$ is arbitrary, the law follows. Conversely, a clean wave has $\lambda=0$, so the cosine is $o(1)$.
+(ii), (iii): for KdV type $u_0$ is a multiple of $\sech^2(\xi/2)$, which is case (2); for polynomial type $\Lambda\neq0$ by Lemma~\ref{l:sign}. So $\lambda\ne0$ for small $\eps$, and Lemma~\ref{l:mod}(b) applies. (iv) $\Lambda_1\ne0$ by Lemma~\ref{l:sign}, and $k_0(\eps)$ is continuous and tends to infinity as $\eps\to0$. Fix a small $\theta>0$. When $\alpha k_0-\arg\Lambda_1$ passes from $n\pi+\frac\pi2-\theta$ to $n\pi+\frac\pi2+\theta$, the main term changes sign and has modulus $2|\Lambda_1|\sin\theta$ at both ends. For large $n$ the real continuous function $\lambda$ has a zero in between, and Lemma~\ref{l:mod}(b) gives a localised wave. As $\theta$ is arbitrary, the law follows. Conversely, a localised wave has $\lambda=0$, so the cosine is $o(1)$.
 \end{proof}
 The rest of the section is the proof of Theorem~\ref{t:lam}. It uses even functions only. $x=|\re k|$ and $z=\eps k$; constants do not depend on $\eps$.
 
@@ -305,7 +304,7 @@ Suppose that $F(0;\,\cdot\,)=c_py^p$, without multipliers. Let $W$ be the soluti
 By Lemma~\ref{l:sing} $\zeta_j^{p-1}=|c_p|/c_p$, so $c_p(\zeta_jW)^{*p}=\zeta_j|c_p|W^{*p}$, and $\zeta_jW$ solves \eqref{W}. $W$ is positive near $0$. If $z_*<z_1$ were its first zero, then $0=D(z_*)W(z_*)=|c_p|W^{*p}(z_*)>0$. So $W>0$, and $W^{*p}(z_1)>0$ as an integral of a positive function.
 \end{proof}
 \begin{corollary}\label{c:pure}
-Let $P$ satisfy \textup{(H1), (H2), (R)}, and consider $\eps^{-2}P(\eps^2,\eps k)\hat u=[u^m-gu^{2m-1}]^\wedge$ with an integer $m\ge2$ and $g<m/(m+1)^2$. If $0<g<m/(m+1)^2$, there are clean waves near $u_0$ for a sequence $\eps_n\to0$. If $g\le0$, there are none for small $\eps$.
+Let $P$ satisfy \textup{(H1), (H2), (R)}, and consider $\eps^{-2}P(\eps^2,\eps k)\hat u=[u^m-gu^{2m-1}]^\wedge$ with an integer $m\ge2$ and $g<m/(m+1)^2$. If $0<g<m/(m+1)^2$, there are localised waves near $u_0$ for a sequence $\eps_n\to0$. If $g\le0$, there are none for small $\eps$.
 \end{corollary}
 \begin{proof}
 The function $w=u_0^{-(m-1)}$ satisfies $w'^2=(m-1)^2(w^2-\frac{2w}{m+1}+\frac gm)$. Hence
@@ -317,7 +316,7 @@ The singularities are the zeros of the denominator. If $g>0$, then $0<b<1$ and t
 
 \subsection{An example with \texorpdfstring{$\Lambda=0$}{Lambda=0}}
 \begin{proposition}\label{p:ex}
-Let $P=(\eps^2+z^2)(1+\eps^2-z^2)$ and $F=(1+5\eps^2)y^2-\frac{10}3y^3$. This equation belongs to the class, with one resonance and case \textup{(2)}, and $y=\frac32\eps^2\sech^2(\eps X/2)$ is a clean wave for every $\eps>0$.
+Let $P=(\eps^2+z^2)(1+\eps^2-z^2)$ and $F=(1+5\eps^2)y^2-\frac{10}3y^3$. This equation belongs to the class, with one resonance and case \textup{(2)}, and $y=\frac32\eps^2\sech^2(\eps X/2)$ is a localised wave for every $\eps>0$.
 \end{proposition}
 \begin{proof}
 Let $\sigma=\sech^2(\xi/2)$. Then $\sigma''=\sigma-\frac32\sigma^2$ and $(\sigma^2)''=4\sigma^2-5\sigma^3$. So $(1-\partial_\xi^2)\sigma=\frac32\sigma^2$, and $(1+\eps^2+\eps^2\partial_\xi^2)\frac32\sigma^2=\frac32(1+5\eps^2)\sigma^2-\frac{15}2\eps^2\sigma^3$. With $y=\frac32\eps^2\sigma$ this times $\frac32\eps^4$ is $(1+5\eps^2)y^2-\frac{10}3y^3$. (H3) holds with $p=2$.
@@ -366,7 +365,7 @@ Finally $D(z)\ge0$ for $z\le z_1$ gives $Bz^2\le z\coth z-1\le z$, hence $B\zeta
 \emph{Conclusion.} If $\hat s>0$ on $(0,z)$, $z\le z_1$, then $M(z)>0$. By \eqref{yhat} and $W\sim4(\frac13-B)z$ we have $\hat s\sim(\frac13-B)z>0$ near $0$. If $z_*<z_1$ were the first zero of $\hat s$, then $0=\varsigma D\hat s=M(z_*)>0$, a contradiction. So $\hat s>0$ on $(0,z_1)$ and $M(z_1)>0$. Near $z_1$ the poles of $W$ and $2\varsigma\hat s$ agree by \eqref{yhat}, the difference being at most logarithmic. Comparing their coefficients gives $\Lambda=2M(z_1)>0$.
 \end{proof}
 The same holds for $F=y^2$ and every $P$ with one resonance, by Lemma~\ref{l:sign}: for the fifth-order KdV equation, where it is known \cite{AM}, and for Whitham's equation with the symbol $m(z)=\sqrt{(1+Bz^2)\tanh z/z}$, $0<B<\frac13$. There $P$ is a positive multiple of $m(i\eps)-m(z)$, which is analytic for $|\im z|<\frac\pi2$ and grows like $|z|^{1/2}$. For real $z\neq0$, $m(z)=1$ is equivalent to $z\coth z-1-Bz^2=0$. So (H1), (H2) and (R) hold with the same $z_1$ as for water.
-\section{The clean frequencies}\label{s:freq}
+\section{The frequencies of embedded solitons}\label{s:freq}
 From now on we consider \eqref{NLS}. Now $C,c$ may depend on $g$ and $\om$.
 \subsection{Change of scale}
 \begin{lemma}\label{l:scale}
@@ -409,11 +408,11 @@ We go through the proof of Theorem~\ref{t:lam}. Let $c_0\le\delta/8$.
 \emph{Complex $\omega$.} By \eqref{scale}, $1/\eps'$ is as before, up to a real factor, and in addition $\im g'=O(c_0\eps)$. The singularities of the limit wave are at $\pm\alpha'\pm\frac{i\pi}2$ with $\im\alpha'=O(c_0\eps)$. So $|e^{\pm i\alpha'k}|\le e^{Cc_0\eps|\re k|}$. For $|\re k|\le2/\eps$ this is at most $e^{2Cc_0}$; for larger $|\re k|$ it is absorbed by the difference between $e^{-\pi|\re k|/2}$ and the slower decay of the weights. The rates \eqref{rate} and \eqref{rate2}, which for $\nu=\frac12$ are $0.546$ and $0.796$, change by $Cc_0$ and stay below one. In the limit problem the phases $e^{\pm i\alpha'k}$ are kept with the complex $\alpha'$: products of equal phases combine exactly, and unequal ones oscillate with the frequency $2\re\alpha'$ and bounded amplitude. The limit function depends continuously on $g'$. The choice of $c_0$ depends only on $\delta$ and on the distance of the rates from $1$, so it is uniform.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{T:A}]
-Divide $\lambda$ by $\omega^{3/2}\eps'^{-3/2}e^{-\pi/(2\eps')}$, which has no zeros. By Lemma~\ref{l:cplx} the quotient $q(s)$ differs from $2\Lambda\cos\Phi(\omega_0+\eps s)$ by $o(1)$ for $|s|\le c_0$, uniformly in $\omega_0$, and by Cauchy's estimate the same holds for the derivatives in $|s|\le c_0/2$. At the zeros of $\cos\Phi$ the derivative of the cosine in $s$ is bounded below in modulus, since $\eps\Phi'\ge c$. Let $\omega_0$ be such a zero. By Rouch\'e's theorem $q$ has for every small fixed $\theta$ exactly one zero in $|s|\le\theta$ if $\eps$ is small. It is simple, and real because $\lambda$ is real for real $\omega$. Away from these zeros $|\cos\Phi|$ is bounded below, so there are no other zeros of $\lambda$; near an end point of $[\om,1]$ the zero may lie outside. The gaps between consecutive zeros of $\cos\Phi$ are $\pi/\Phi'$ at an intermediate point. The rest follows. That $u_\omega$ is the only candidate for a clean wave of frequency $\omega$ near the limit wave is Lemma~\ref{l:mod}(b).
+Divide $\lambda$ by $\omega^{3/2}\eps'^{-3/2}e^{-\pi/(2\eps')}$, which has no zeros. By Lemma~\ref{l:cplx} the quotient $q(s)$ differs from $2\Lambda\cos\Phi(\omega_0+\eps s)$ by $o(1)$ for $|s|\le c_0$, uniformly in $\omega_0$, and by Cauchy's estimate the same holds for the derivatives in $|s|\le c_0/2$. At the zeros of $\cos\Phi$ the derivative of the cosine in $s$ is bounded below in modulus, since $\eps\Phi'\ge c$. Let $\omega_0$ be such a zero. By Rouch\'e's theorem $q$ has for every small fixed $\theta$ exactly one zero in $|s|\le\theta$ if $\eps$ is small. It is simple, and real because $\lambda$ is real for real $\omega$. Away from these zeros $|\cos\Phi|$ is bounded below, so there are no other zeros of $\lambda$; near an end point of $[\om,1]$ the zero may lie outside. The gaps between consecutive zeros of $\cos\Phi$ are $\pi/\Phi'$ at an intermediate point. The rest follows. That $u_\omega$ is the only candidate for a localised wave of frequency $\omega$ near the limit wave is Lemma~\ref{l:mod}(b).
 \end{proof}
 In the same way, for fixed $g$ and $\omega=1$ there is for every large integer $n$ exactly one zero $\eps_n$ of $\lambda$ with $\alpha(g)/\eps_n=n\pi+\frac{3\pi}4+o(1)$, and it is simple.
 
-For later use we note that for a clean $\omega_*$, with $\eps'$ belonging to $\omega_*$,
+For later use we note that for the frequency $\omega_*$ of an embedded soliton, with $\eps'$ belonging to $\omega_*$,
 \begin{equation}\label{lamprime} c\,\eps^{-5/2}e^{-\pi/(2\eps')}\le|\lambda'(\omega_*)|\le C\eps^{-5/2}e^{-\pi/(2\eps')} . \end{equation}
 \section{Linear estimates}\label{s:lin}
 By Lemma~\ref{l:scale} we consider \eqref{NLS} for frequencies $\omega$ near $1$ and $g\in J$. Put
@@ -514,11 +513,11 @@ which gives the bound for $\sup\|e\|$.
 \end{proof}
 
 \subsection{Starting from the pulse itself}
-The following theorem is not used later. It is the only statement of this paper about the initial value $u_\omega$ without additional radiation.
-\begin{theorem}\label{t:long}
+The following proposition is not used later. It is the only statement of this paper about the initial value $u_\omega$ without additional radiation.
+\begin{proposition}\label{t:long}
 Let $0<g\le\frac1{10}$, $0<c<\frac\pi8$, $\psi(0)=u_1$ and $\Gamma_0=4\pi^2\eps\lambda(1)^2/(1+\eps^2)$. Then, as $\eps\to0$ with $\lambda(1)\ne0$,
 \[ \|\psi(t)-e^{it}u_1\|_{L^2}^2=\Gamma_0t\,(1+o(1))\qquad\text{uniformly for }\ \eps\log\tfrac1\eps\le t\le e^{c/\eps}. \]
-\end{theorem}
+\end{proposition}
 So the pulse survives at least up to the time $e^{c/\eps}$ with an exponentially small loss.
 \begin{lemma}\label{l:time}
 Let $ir_t=\Omega r-V_1r+F$ with $r(0)=0$, $\sigma_1=(\re r,u_1)$, $\sigma_2=(\im r,w_1)$. With $C$ independent of $T$ and $\eps$,
@@ -527,7 +526,7 @@ Let $ir_t=\Omega r-V_1r+F$ with $r(0)=0$, $\sigma_1=(\re r,u_1)$, $\sigma_2=(\im
 \begin{proof}
 Write the equation with $\cL_1=\Omega-V_1+B_1$ and put $B_1r$ into $F$, using \eqref{c:B}; the part with $\loc r$ has an exponentially small factor. The first estimate and the bound of the supremum follow as in Lemma~\ref{c:l:slow}(i), here with constant frequency.
 \end{proof}
-\begin{proof}[Proof of Theorem~\ref{t:long}]
+\begin{proof}[Proof of Proposition~\ref{t:long}]
 Write $\lambda=\lambda(1)$, $\check\chi=\check\chi_1$, $\psi=e^{it}(u_1+r)$, $T_\eps=e^{c/\eps}$. Then
 \[ ir_t=\Omega r-\lambda\check\chi-V_1r-\mathcal Q(r),\qquad r(0)=0, \]
 with $\mathcal Q$ of order at least two in $r$.
@@ -547,7 +546,19 @@ All terms on the right contain a product of two exponentially small factors $e^{
 This is $o(|\lambda|(\eps t)^{1/2})$ if $|\lambda|t^4\eps^{-C}\to0$, which holds for $t\le T_\eps$ because $4c<\pi/2$.
 \end{proof}
 
-\section{Descent to the next clean frequency}\label{s:descent}
+\section{Descent in a finite time}\label{s:descent}
+We prove a result for finite times, from which we use parts in Section~\ref{s:far}.
+\begin{theorem}[Descent in a finite time]\label{T:B}
+There are $\kappa_0,C>0$ and, for $0<\kappa\le\kappa_0$, a number $C(\kappa)$ such that the following holds for small $\eps$. Let $\omega_*<\omega^*$ be two consecutive frequencies of embedded solitons, $\omega_*\ge\om$. Let $\omega_0\le1$, let $A_0$ be the maximum of $|a|$ over an interval of length $O(\eps)$ around $\omega_0$ given in \eqref{win}, and let
+\[ \omega_*+A_0^{1/16}\le\omega_0\le\omega^*-C(\kappa)\eps^3,\qquad T=\kappa A_0^{-2}. \]
+There is an even solution of \eqref{NLS} on $[0,T]$ and $C^1$ functions $\omega,\theta$ with $\omega(0)=\omega_0$,
+\[ \bigl\|\psi(0)-u_{\omega_0}\bigr\|_{L^2}\le\varrho,\qquad \psi=e^{i\theta(t)}u_{\omega(t)}+(\text{emitted wave})+e,\qquad \|e(t)\|_{L^2}\le\varrho , \]
+where $\varrho$ and the maximum of the emitted wave are bounded by a positive power of $A_0$. Its frequency stays above $\omega_*$ on $[0,T]$, and
+\begin{equation}\label{desc} 0<\omega(T)-\omega_*\le\frac{C\eps^3}\kappa . \end{equation}
+\end{theorem}
+The time $T$ and the distances from the two ends are chosen for the proof. For initial frequencies that satisfy the hypothesis of Theorem~\ref{T:D}, that theorem says more about the final state. What the present theorem adds is the estimate \eqref{desc} at an explicit time and the larger range of $\omega_0$ near $\omega^*$. The initial value contains, besides $u_{\omega_0}$, radiation that the pulse would have emitted shortly before $t=0$.
+
+\subsection{Reduction and notation}
 By Lemma~\ref{l:scale} and \eqref{tr} we may assume $\omega_0=1$ and $g\in J$; all constants are uniform for $g\in J$. Let $I=[1-K\eps,1+\eps]$ be the interval \eqref{win} and
 \[ A_0=\max_I|a|,\qquad c\,\eps^{-1/2}e^{-\pi/(2\eps)}\le A_0\le C\eps^{-1/2}e^{-\pi/(2\eps)}, \]
 where the bounds follow from Lemma~\ref{l:unif} and \eqref{c:G} below. In the original variables $I$ becomes $\omega_0I$, with $\eps'$ in place of $\eps$. As $A_0$ is exponentially small, every fixed positive power of $A_0$ times $\eps^{-C}$ tends to $0$.
@@ -672,7 +683,7 @@ For $E\le A_0^{9/8}$ we have $A_0^{-1/2}E\le A_0^{5/8}$, $TA_0E\le A_0^{1/8}$ an
 \[ \int_0^T|m|\,dt\le\eps^{-C}\bigl(A_0T^{1/2}E+E^2+A_0^5T\bigr)\le A_0\eps^{-C}. \]
 Together with $\dot\omega=-G+m$ and \eqref{c:G} this is \eqref{law}, after $m$ has been multiplied by $M'(\omega)$.\qed
 
-\subsection{Close to a clean frequency}
+\subsection{Close to the frequency of an embedded soliton}
 Let $\omega_*$ be a zero of $\lambda$ in $I$ and $\sx =\omega-\omega_*$. By Theorem~\ref{T:A} and its proof, Cauchy's estimate and \eqref{c:G},
 \begin{equation}\label{quad}\frac{\Gamma(\omega)}{M'(\omega)}=C_*\sx ^2\Bigl(1+O\bigl(\tfrac \sx \eps\bigr)+O(\eps)\Bigr)\ \ (|\sx |\le2c_1\eps),\qquad C_*=\frac{\Gamma''(\omega_*)}{2M'(\omega_*)},\quad cA_0^2\eps^{-3}\le C_*\le CA_0^2\eps^{-3}, \end{equation}
 with a small $c_1>0$; and $\Gamma\ge c(\theta)A_0^2/\eps$ at all points of $I$ whose distance from the zeros of $\lambda$ is at least $\theta\eps$.
@@ -987,9 +998,9 @@ Put $\omega=\omega_*+\sx $ with $\sx $ from \eqref{e:xode}; it has the stated as
 The proof gives more than the theorem states: by \eqref{e:fin}, $\psi$ is described on the whole line by $\Psi$, and the exponent $8$ can be replaced by any other number if $t_0$ is increased.
 
 \section{From a distance, for ever}\label{s:far}
-In this section we prove Theorem~\ref{T:D}. Theorem~\ref{T:B} describes a pulse that descends through a gap during a long finite time, Theorem~\ref{T:C} one that stays for ever but starts extremely near to $\omega_*$. Here both are joined.
+In this section we prove Theorem~\ref{T:D}. Theorem~\ref{T:B} describes a pulse that descends through a gap during a finite time, Theorem~\ref{T:C} one that stays for ever but starts extremely near to $\omega_*$. Here both are joined.
 
-\emph{Normalisation.} By Lemma~\ref{l:scale} and \eqref{tr} we may assume $\omega_0=1$ and $g\in J$, as in Section~\ref{s:descent}. The product $C_*t\,(\omega-\omega_*)$ does not change. Since $\omega_0\le1$, the condition $\omega_*+A_0^{1/16}\le\omega_0\le\omega^*-\delta\eps$ implies the same condition for the new quantities, if $\delta$ is replaced by $\delta/2$. The factors in the norms are bounded in terms of $\om$ and are contained in $\eps^{-C}$. By the choice of $K$ in \eqref{win}, $\omega_*$ lies in $I$. The next clean frequency $\omega^*$ need not lie in $I$; we use only frequencies in $[\omega_*,\,1+\frac\delta2\eps]$, and assume $\delta\le1$ without loss of generality. All constants are uniform for $g\in J$ and may depend on $\delta$ where this is said.
+\emph{Normalisation.} By Lemma~\ref{l:scale} and \eqref{tr} we may assume $\omega_0=1$ and $g\in J$, as in Section~\ref{s:descent}. The product $C_*t\,(\omega-\omega_*)$ does not change. Since $\omega_0\le1$, the condition $\omega_*+A_0^{1/16}\le\omega_0\le\omega^*-\delta\eps$ implies the same condition for the new quantities, if $\delta$ is replaced by $\delta/2$. The factors in the norms are bounded in terms of $\om$ and are contained in $\eps^{-C}$. By the choice of $K$ in \eqref{win}, $\omega_*$ lies in $I$. The next frequency of an embedded soliton $\omega^*$ need not lie in $I$; we use only frequencies in $[\omega_*,\,1+\frac\delta2\eps]$, and assume $\delta\le1$ without loss of generality. All constants are uniform for $g\in J$ and may depend on $\delta$ where this is said.
 
 \emph{Notation.} $u_\omega$, $a(\omega)$, $\rho_\omega$, $G$, $\Gamma$, $M(\omega)$, $A_0=\max_I|a|$ are those of Section~\ref{s:descent}, and $\sV$, $k_*$, $q$, $P$, $C_*$, $\mathsf K=\sV M_1/q\le C/\eps$ those of Section~\ref{s:stay}, taken at $\omega_*$, which is now a point of $I$ and not necessarily $1$. We write $a$ also for $|a|$. As before $\sigma=1/C_*$, so $c\,\eps^3A_0^{-2}\le\sigma\le C\eps^3A_0^{-2}$ by \eqref{quad}. All functions are even in $x$, and $y=|x|$. In contrast to Section~\ref{s:stay}, constants $C,c$ do not depend on $\eps$.
 
@@ -1194,11 +1205,11 @@ The method of Section~\ref{s:asy} also applies to pulses that move. We give the 
 \begin{equation}\label{mNLS} i\psi_t+\psi_{xx}+\eps^2\psi_{xxxx}+\mathcal F(|\psi|^2)\psi=0,\qquad \psi=e^{i\Omega t+icx}U(x-vt), \end{equation}
 where $|U|$ decays like $e^{-|x|}$; this fixes the width. For $\eps=0$ there are such solutions for every speed $v$, with $U=u_0$, $c=\frac v2$.
 \begin{theorem}\label{t:move}
-\textup{(i)} In case \textup{(4)}, for every integer $n_1$ and all sufficiently large $n$ there are $\eps_n>0$, $v_n$ with $\eps_n=\frac\alpha{n\pi}(1+o(1))$ and $v_n\to\frac{n_1\pi}{2\alpha}$ such that \eqref{mNLS} has a solution without ripples, and $U\to u_0$.
+\textup{(i)} In case \textup{(4)}, for every integer $n_1$ and all sufficiently large $n$ there are $\eps_n>0$, $v_n$ with $\eps_n=\frac\alpha{n\pi}(1+o(1))$ and $v_n\to\frac{n_1\pi}{2\alpha}$ such that \eqref{mNLS} has a solution with a localised $U$, and $U\to u_0$.
 
-\textup{(ii)} Conversely, let $\eps_n\to0$, let $v_n$ be bounded and let \eqref{mNLS} have solutions without ripples with $U_n$ near $u_0$, up to translations and phases, and $U_n\to u_0$. Then in case \textup{(4)} the distance of $2\alpha v_n/\pi$ to $\Z$ tends to $0$. In case \textup{(2)} there are no such sequences.
+\textup{(ii)} Conversely, let $\eps_n\to0$, let $v_n$ be bounded and let \eqref{mNLS} have solutions with localised $U_n$ near $u_0$, up to translations and phases, and $U_n\to u_0$. Then in case \textup{(4)} the distance of $2\alpha v_n/\pi$ to $\Z$ tends to $0$. In case \textup{(2)} there are no such sequences.
 \end{theorem}
-So weak fourth-order dispersion of this sign selects from the continuum of speeds an almost equally spaced sequence. That moving clean pulses are isolated was found numerically and explained by Champneys and Malomed \cite{CM}; for lattices see \cite{OB}. We did not find the law for the speeds or a proof elsewhere. The case of third-order dispersion and other details are in \cite{Mov}.
+For the cubic--quintic nonlinearity $\alpha=\alpha(g)$ is the function in Theorem~\ref{T:A}. In case \textup{(4)}, as $\eps\to0$, weak fourth-order dispersion of this sign selects from the continuum of bounded speeds an almost equally spaced sequence. That moving embedded solitons are isolated was found numerically and explained by Champneys and Malomed \cite{CM}; for lattices see \cite{OB}. We did not find the law for the speeds or a proof elsewhere. The case of third-order dispersion and other details are in \cite{Mov}.
 \begin{proof}
 \emph{Parameters.} The transform of \eqref{mNLS} is $[\Omega-vk+(c+k)^2-\eps^2(c+k)^4]\hat U=[\mathcal F(|U|^2)U]^\wedge$. By the choice of $c$ and of the width we may assume that the two non-real roots of the bracket are $\pm i$; for small $\eps$ the other two are real, $K_+>0$ and $-K_-<0$. So the bracket is
 \[ \mathsf M(1+k^2)\Bigl(1-\frac k{K_+}\Bigr)\Bigl(1+\frac k{K_-}\Bigr), \]
@@ -1206,7 +1217,7 @@ and comparison of coefficients gives, with $\Delta=K_+-K_-$,
 \[ c=-\tfrac\Delta4,\qquad\mathsf M=\eps^2K_+K_-=1+\eps^2(1-6c^2),\qquad v=2c(1+2\eps^2-2\eps^2c^2). \]
 From $\mathsf M>0$ we get $\eps^2c^2<\frac16(1+\eps^2)$, hence $|v|\ge2|c|(1-2\eps^2c^2)\ge|c|$. So if $v_n$ is bounded, so is $\Delta$.
 
-\emph{The modified equation.} Now $\hat U$ is taken real, that is $U(-\xi)=\bar U(\xi)$. In \eqref{mod} the terms with $\pm k_0$ are replaced by $N_U(K_+)\chi_+$ and $N_U(-K_-)\chi_-$, and $f$ by $f/\mathsf M$. The linearisation at $u_0$ acts on $v_1+iv_2$ by $L_+=1-\partial^2-f'(u_0)$ and $L_-=1-\partial^2-\mathcal F(u_0^2)$, with the kernels $\R u_0'$ and $\R u_0$. If the transform is real, $v_1$ is even and $v_2$ is odd, so the kernel is trivial, and there is exactly one solution $U_*$ near $u_0$ with a real transform, continuous in $(K_+,K_-)$. Put $\lambda_+=N_{U_*}(K_+)$, $\lambda_-=N_{U_*}(-K_-)$, two real numbers. As in Lemma~\ref{l:mod}(b), with two additional unknowns for the kernels $u_0'$, $iu_0$ and the two conditions $(\re U-u_0,u_0')=(\im U,u_0)=0$, one sees that every solution without ripples near $u_0$ is $U_*$ up to a translation and a phase, and that such a solution exists exactly if $\lambda_+=\lambda_-=0$.
+\emph{The modified equation.} Now $\hat U$ is taken real, that is $U(-\xi)=\bar U(\xi)$. In \eqref{mod} the terms with $\pm k_0$ are replaced by $N_U(K_+)\chi_+$ and $N_U(-K_-)\chi_-$, and $f$ by $f/\mathsf M$. The linearisation at $u_0$ acts on $v_1+iv_2$ by $L_+=1-\partial^2-f'(u_0)$ and $L_-=1-\partial^2-\mathcal F(u_0^2)$, with the kernels $\R u_0'$ and $\R u_0$. If the transform is real, $v_1$ is even and $v_2$ is odd, so the kernel is trivial, and there is exactly one solution $U_*$ near $u_0$ with a real transform, continuous in $(K_+,K_-)$. Put $\lambda_+=N_{U_*}(K_+)$, $\lambda_-=N_{U_*}(-K_-)$, two real numbers. As in Lemma~\ref{l:mod}(b), with two additional unknowns for the kernels $u_0'$, $iu_0$ and the two conditions $(\re U-u_0,u_0')=(\im U,u_0)=0$, one sees that every solution with localised $U$ near $u_0$ is $U_*$ up to a translation and a phase, and that such a solution exists exactly if $\lambda_+=\lambda_-=0$.
 
 \emph{Asymptotics.} We claim, uniformly for $|\Delta|\le C$, with $\bar\eps=(K_+K_-)^{-1/2}$ and $\Lambda_j$ as in Lemma~\ref{l:W} for $D=z^2(1-z^2)$,
 \begin{equation}\label{lampm}\lambda_\pm=\bar\eps^{-1-\nu}e^{-\beta K_\pm}\Bigl(\sum_j\Lambda_je^{-i\alpha_jK_\pm}+o(1)\Bigr). \end{equation}
@@ -1218,7 +1229,7 @@ The proof of Theorem~\ref{t:lam} carries over to the pair $\hat U_*(k)$, $\hat U
 \section{Numerical illustration}\label{s:num}
 The computations of this appendix are not part of the proofs. The programs are in \cite{Series}.
 
-\emph{Clean frequencies.} For $P=(\eps^2+z^2)(1-z^2)$ and $f=u^3-0.18u^5$ (outside the range of Theorem~\ref{T:A}, inside that of Theorem~\ref{T:S}), Newton's method for \eqref{mod} gives zeros of $\lambda$ at $\eps=0.201224$, $0.131794$, $0.097316$, $0.076967$, where $(\alpha k_0-\frac{3\pi}4)/\pi=1.063$, $2.018$, $2.999$, $3.990$. The size of $\lambda$ relative to \eqref{lamC}, with $\Lambda\approx2.453$, grows from $0.820$ at $\eps=0.086$ to $0.900$ at $\eps=0.044$. A second, independent program reproduced the zeros to six digits.
+\emph{Embedded solitons.} For $P=(\eps^2+z^2)(1-z^2)$ and $f=u^3-0.18u^5$ (outside the range assumed in Theorem~\ref{T:A}, inside that of Theorem~\ref{T:S}), Newton's method for \eqref{mod} gives zeros of $\lambda$ at $\eps=0.201224$, $0.131794$, $0.097316$, $0.076967$, where $(\alpha k_0-\frac{3\pi}4)/\pi=1.063$, $2.018$, $2.999$, $3.990$. The size of $\lambda$ relative to \eqref{lamC}, with $\Lambda\approx2.453$, grows from $0.820$ at $\eps=0.086$ to $0.900$ at $\eps=0.044$. A second, independent program reproduced the zeros to six digits.
 
 \emph{Descent.} We solved \eqref{NLS} from $\psi(0)=u_0$ with $g=0.18$, which has a stronger radiation than the values in the theorems; the initial value is not the prepared one either. We used a split-step method with an absorbing layer. The frequency was read from the mass in $|x|<10$ by comparison with $M(\omega)$. The rows ``law'' give the solution of $M'\dot\omega=-\Gamma$, with $\Gamma$ computed from $\lambda(\omega)$ without fitting.
 \begin{center}\begin{tabular}{llllllll}
@@ -1228,7 +1239,7 @@ $0.28$, $\ \omega_*=0.8786$&simulation&$0.9483$&$0.9243$&$0.9127$&$0.8981$&$0.88
 $0.25$, $\ \omega_*=0.7998$&simulation&$0.9827$&$0.9540$&$0.9286$&$0.8850$&$0.8526$&$0.8313$\\
 &law&$0.9864$&$0.9631$&$0.9410$&$0.8980$&$0.8629$&$0.8386$
 \end{tabular}\end{center}
-The pulse stays above the clean frequency and slows down as expected. To see the difference between the two sides we started, for $\eps=0.28$, from the clean wave multiplied by a constant factor:
+The pulse stays above the frequency of the embedded soliton and slows down as expected. To see the difference between the two sides we started, for $\eps=0.28$, from the localised wave multiplied by a constant factor:
 \begin{center}\begin{tabular}{llllll}
 factor&$t=0$&$200$&$400$&$600$&$800$\\\hline\rule{0pt}{13pt}
 $1.01$&$0.8860$&$0.8848$&$0.8839$&$0.8832$&$0.8827$\\
@@ -1241,7 +1252,7 @@ $0.99$&$0.8708$&$0.8689$&$0.8657$&$0.8596$&$0.8440$
 \emph{Moving pulses.} For $f=u^3-0.18u^5$, where $\pi/(2\alpha)=1.370$, common zeros of $\lambda_\pm$ were found at $(K_+,K_-)=(8.1984,5.1466)$ with $|v|=1.554$ and $(10.7430,7.6974)$ with $|v|=1.538$. The convergence is slow at these moderate values.
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. Separate sessions of the same AI checked the earlier papers on which this one is based and this manuscript. These checks are not a substitute for a human expert: twice they missed a gap that was found later. In the proof of the law of mass balance a second derivative had been overlooked, and an earlier proof of Theorem~\ref{T:C} had to be replaced. Both proofs are given here in the corrected form. The proof of Theorem~\ref{T:D} is the newest and longest chain of estimates, and has not appeared before. The reader should take this as a warning. One lemma (Lemma~\ref{l:S}) uses two inequalities in one variable that were verified by interval arithmetic; the rest of the proofs does not use a computer. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. Separate sessions of the same AI checked the earlier papers on which this one is based and this manuscript. These checks are not a substitute for a human expert: twice they missed a gap that was found later. In the proof of the law of mass balance a second derivative had been overlooked, and an earlier proof of Theorem~\ref{T:C} had to be replaced. Both proofs are given here in the corrected form. The proof of Theorem~\ref{T:D} is the newest and longest chain of estimates, and has not appeared before. The reader should take this as a warning. One lemma (Lemma~\ref{l:S}) uses two inequalities in one variable that were verified by interval arithmetic; the rest of the proofs does not use a computer. In a later revision the statements were rewritten in standard terms, after the author had asked for theorems without conditions or names made up by us; the proofs were not changed. No human expert has checked any of it. The author chose the problem and the goals and decided how to proceed. The author is not a specialist, has not checked the steps of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{CA} D. C. Calvo and T. R. Akylas, On the formation of bound states by interacting nonlocal solitary waves, \emph{Physica D} (1997). [Abstract only.]
@@ -1263,8 +1274,8 @@ This work was carried out with Claude (Anthropic), a large language model. The A
 \bibitem{Mer} F. Merle, Construction of solutions with exactly $k$ blow-up points for the Schr\"odinger equation with critical nonlinearity, \emph{Comm. Math. Phys.} \textbf{129} (1990), 223--240. [Not read for this paper; cited for the method.]
 \bibitem{TP} A. Tovbis and D. Pelinovsky, Exact conditions for existence of homoclinic orbits in the fifth-order KdV model, \emph{Nonlinearity} \textbf{19} (2006), 2277--2312. [Read through an automatic summary.]
 \bibitem{Series} KAWABE Reona, \emph{Long-wave series of solitary water waves}, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
-\bibitem{Mov} KAWABE Reona, Speeds at which a light pulse moves without ripples, and how singularities decide whether such pulses exist, in: \cite{Series}. [Not refereed.]
-\bibitem{Crit} KAWABE Reona, When is a small solitary wave the Borel sum of its divergent long-wave series?, in: \cite{Series}. [Not refereed.]
+\bibitem{Mov} KAWABE Reona, Embedded solitons for polynomial nonlinearities: singularities of the limiting pulse, and the speeds of moving pulses, in: \cite{Series}. [Not refereed.]
+\bibitem{Crit} KAWABE Reona, A sufficient condition for Borel summability of long-wave series of small solitary waves, in: \cite{Series}. [Not refereed.]
 \bibitem{Ria} G. Rialland, Asymptotic stability of solitary waves for the 1D near-cubic non-linear Schr\"odinger equation in the absence of internal modes, arXiv:2310.01019. [Read in part.]
 \bibitem{Sun99} S. M. Sun, Non-existence of truly solitary waves in water with small surface tension, \emph{Proc. R. Soc. Lond. A} \textbf{455} (1999), 2191--2228. [Summary only.]
 \bibitem{SunOWR} S. M. Sun, extended abstract in: Oberwolfach Report 32/2019, Mathematisches Forschungsinstitut Oberwolfach, 2019. [Read in part.]

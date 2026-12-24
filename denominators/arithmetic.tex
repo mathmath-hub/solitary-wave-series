@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={Denominators in long-wave series of solitary waves, and Fuss-Catalan congruences for water waves},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Denominators in long-wave series of solitary waves, and Fuss-Catalan congruences for water waves in Nekrasov's parameter},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -18,17 +18,17 @@
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 \newcommand{\LL}{\mathcal L}
 \begin{document}
-\title[Denominators in solitary wave series]{Denominators in long-wave series of solitary waves,\\ and Fuss--Catalan congruences for water waves}
+\title[Denominators in solitary wave series]{Denominators in long-wave series of solitary waves,\\ and Fuss--Catalan congruences for water waves\\ in Nekrasov's parameter}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 23, 2026. Third version: the range in which the Borel sum is the true wave is now stated with numbers. No theorem is changed. Not yet checked by a human expert.}
+\date{Preprint, December 24, 2026. Fourth version: hypotheses and variables are stated in standard terms. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-We study the prime factors of the denominators in formal long-wave expansions of solitary waves, for reversible equations of any order whose leading balance is that of the Korteweg--de Vries (KdV) equation. Suppose that the exponent of a prime $p\ge5$ in the denominator of each coefficient of the equation is at most $\kappa$ times the excess weight of the term. Then in the $n$-th term of the wave at its crest it is at most $2\kappa(n-1)+\lfloor(n-1)/(p-3)\rfloor$, and for $\kappa=0$ and $\kappa=1/(p-3)$ this is attained by suitable equations for infinitely many $n$. The second summand comes from one integration. It disappears if there is a Lagrangian whose coefficients satisfy the condition with $\kappa=1/(p-3)$, and then the bound holds for the whole phase curve $u'^2=P(u,\eps)$. If moreover only the dispersion term of order $p-1$ reaches the limit of the condition, the phase curve is, to leading $p$-adic order, that of the KdV $\sech^2$ wave. Water waves are an example. For the squared Froude number $F^2=\sum g_nt^n=1+\frac12t+\frac{27}{160}t^2+\cdots$, with $1-t=F^2q_c^3$ and $q_c$ the speed at the crest, we find the exponent of $2$ exactly, show that $3$ never occurs in a denominator, and show that the leading $p$-adic digits at the critical indices are given by Fuss--Catalan numbers, which are Catalan numbers for $p=5$. The last result is conditional: assuming a case of Schanuel's conjecture and results on true waves from two other unrefereed manuscripts of the author, $F^2$ satisfies no algebraic differential equation as a function of $t$.
+We study the prime factors of the denominators in formal long-wave expansions of solitary waves, for reversible Lagrangian equations of any order whose leading balance is that of the Korteweg--de Vries (KdV) equation. We assume that the coefficients of the Lagrangian have at most the denominators of the Taylor series of $\sin$, $\tan$ and similar functions. Then for every prime $p\ge5$ that does not divide the leading coefficients the exponent of $p$ in the denominator of the $n$-th term of the wave at its crest is at most $2(n-1)/(p-3)$, the same kind of bound holds for the whole phase curve $u'^2=P(u,\eps)$, and to leading $p$-adic order the phase curve is that of the KdV $\sech^2$ wave. For equations with $p$-integral coefficients, with or without a Lagrangian, the exponent is at most $\lfloor(n-1)/(p-3)\rfloor$. Water waves are an example. We expand the squared Froude number, $F^2=\sum g_nt^n=1+\frac12t+\frac{27}{160}t^2+\cdots$, where $1-t=F^2q_c^3$, with $q_c$ the speed at the crest, is up to a constant factor the reciprocal of the parameter in Nekrasov's integral equation. We find the exponent of $2$ exactly, show that $3$ never occurs in a denominator, and show that the leading $p$-adic digits at the critical indices are given by Fuss--Catalan numbers, which are Catalan numbers for $p=5$. The exponents of $2$ and the Fuss--Catalan numbers belong to this parameter; in the classical series in powers of the wave height the exponents of $2$ are different and the residues vanish from the second critical index on. That $1-t$ is this parameter follows from our own derivation and was not compared with the original papers. A last result is conditional: assuming a case of Schanuel's conjecture and results on true waves from two other unrefereed manuscripts of the author, the height of the solitary wave is not a differentially algebraic function of its speed.
 \end{abstract}
 \maketitle
 
 \section{Results}\label{s:res}
-\subsection{Equations without further structure}
+\subsection{Equations with integral coefficients}
 We write $v_p$ for the $p$-adic valuation. Give a function $u(X)$ the weight $2$, and $\partial=d/dX$ and a parameter $\eps$ the weight $1$. This is the scaling of the Korteweg--de Vries (KdV) equation. Consider
 \begin{equation}\label{eqn}
 u''=\eps^2u-\tfrac32u^2+\sum_Mc_MM ,\qquad c_M\in\Q ,
@@ -40,65 +40,64 @@ u=\sum_{n\ge1}\eps^{2n}u_n(\xi),\quad\xi=\eps X,\qquad u_1=S=\sech^2(\xi/2),
 where the $u_n$ are polynomials in $S$ without constant term. The crest is at $\xi=0$.
 
 \begin{theorem}\label{t:eq}
-Let $p\ge5$ be a prime and $\kappa\ge0$. If $v_p(c_M)\ge-\kappa\,e(M)$ for all $M$, then for all $n\ge1$, $j\ge0$
+Let $p\ge5$ be a prime. If all $c_M$ are $p$-integral, then for all $n\ge1$, $j\ge0$
 \begin{equation}\label{weak}
-v_p\bigl(u_n^{(j)}(0)\bigr)\ge-2\kappa(n-1)-\left\lfloor\frac{n-1}{p-3}\right\rfloor .
+v_p\bigl(u_n^{(j)}(0)\bigr)\ge-\left\lfloor\frac{n-1}{p-3}\right\rfloor .
 \end{equation}
-For $\kappa=0$ and for $\kappa=1/(p-3)$ the bound is sharp in the following sense: there is an equation for which equality holds, with $j=0$, for $n=1+k(p-3)$ and infinitely many $k$, among them all $k=p^i$, $i\ge0$.
+There is an equation for which equality holds, with $j=0$, for $n=1+k(p-3)$ and infinitely many $k$, among them all $k=p^i$, $i\ge0$.
 \end{theorem}
-For $\kappa=1/(p-3)$ such an equation is
+Such an equation, constructed for this purpose, is
 \begin{equation}\label{ce}
-u''=\eps^2u-\tfrac32u^2+\tfrac12p^{-2}u^{p-1} .
+u''=\eps^2u-\tfrac32u^2+\tfrac12u^{p-1} .
 \end{equation}
 
 The proof uses the phase curve. In Section~\ref{s:gen} we show that the wave satisfies
 \begin{equation}\label{curve}
 u'^2=\eps^2u^2-u^3+\sum_{q,a}P_{q,a}\,\eps^{2a}u^q,\qquad P_{q,a}\in\Q,\quad q\ge3,\ a\ge0,\ e=2(q+a)-6\ge2 ,
 \end{equation}
-where $e$ is again the excess of the term, now over the weight $6$. In the computation of $P$ the only division is the one in the integration of powers of $u$, and it gives the second summand in \eqref{weak}.
+where $e$ is again the excess of the term, now over the weight $6$. In the computation of $P$ the only division is the one in the integration of powers of $u$, and it gives the bound in \eqref{weak}.
 
 \subsection{Equations with a Lagrangian}
-This summand disappears if the denominators of a Lagrangian are controlled. Let
+If the denominators of a Lagrangian are controlled, this integration does not occur, and denominators can be allowed in the coefficients. Let
 \begin{equation}\label{Lag}
 \LL=\tfrac12u\bigl(D(\partial)-D(\eps)\bigr)u+\tfrac b3u^3+\sum_Mc_MM ,\qquad D(\eps)=\sum_{k\ge1}d_k\eps^{2k},
 \end{equation}
 with $d_k,b,c_M\in\Q$, $d_1b\ne0$, where now the $M$ are of degree at least $3$ in $u,u',\dots$ and of weight $6+e(M)$; otherwise the assumptions are as before. The Euler--Lagrange equation becomes \eqref{eqn} after division by $d_1$ and with $\frac{3d_1}{2b}u$ in place of $u$. In terms of the original $u$ we have $u_1=\frac{3d_1}{2b}S$, and the coefficient of $u^3$ in \eqref{curve} is $-\frac{2b}{3d_1}$.
 
 \begin{theorem}\label{t:var}
-Let $p\ge5$ be a prime with $v_p(d_1)=v_p(b)=0$, let $m=(p-1)/2$, and suppose
-\begin{equation}\label{cond}
-v_p(d_k)\ge-\frac{2(k-1)}{p-3}\quad(k\ge2),\qquad v_p(c_M)\ge-\frac{e(M)}{p-3}\quad\text{for all }M .
+Let $p\ge5$ be a prime with $v_p(d_1)=v_p(b)=0$, let $m=(p-1)/2$, and suppose that the coefficients have \emph{denominators of factorial type}, that is
+\begin{equation}\label{fac}
+v_p(d_k)\ge-\Bigl\lfloor\frac{2k}{p-1}\Bigr\rfloor\quad(k\ge1),\qquad v_p(c_M)\ge-\Bigl\lfloor\frac{e(M)}{p-1}\Bigr\rfloor\quad\text{for all }M .
 \end{equation}
 \begin{itemize}
 \item[(i)] All coefficients in \eqref{curve} satisfy $v_p(P_{q,a})\ge-\dfrac{e}{p-3}$. At the crest, $v_p\bigl(u_n^{(j)}(0)\bigr)\ge-\dfrac{2(n-1)}{p-3}$ for all $n\ge1$, $j\ge0$.
-\item[(ii)] If the inequalities \eqref{cond} are strict, except possibly the one for $d_m$, then the first inequality in \textup{(i)} is strict for all $q,a$, and the second for all $n\ge2$. Thus for $n=1+k(p-3)/2$, $k\ge1$,
+\item[(ii)] The first inequality in \textup{(i)} is strict for all $q,a$, and the second for all $n\ge2$. Thus for $n=1+k(p-3)/2$, $k\ge1$,
 \[ p^k\,u_n^{(j)}(0)\equiv0\pmod p . \]
 \end{itemize}
 \end{theorem}
-The term with $d_k$ has excess $2(k-1)$, so \eqref{cond} is one condition for all terms: it says that $\LL$ has integral coefficients after the scaling $\eps^2=\pi x$ with $\pi^{(p-3)/2}=p$. Part (ii) says that modulo $p$, in this scaling, the phase curve is that of the KdV wave. The nonlinearity enters only through its weight.
+By Legendre's formula $v_p((2k+1)!)\le\lfloor2k/(p-1)\rfloor$. So \eqref{fac} holds for the Taylor coefficients of $\sin z/z$ and $\cos z$. The power series in $z^2$ whose $k$-th coefficient has valuation at least $-\lfloor2k/(p-1)\rfloor$ form a ring, in which a series with constant term $1$ is invertible. So \eqref{fac} also holds for $z\cot z$ and $\tan z/z$.
 
-Every autonomous equation $u''=f(u)$ has a Lagrangian, and by \eqref{curve} each of our waves satisfies such an equation. So the hypothesis is not the existence of a Lagrangian, but the bound for its denominators. For instance, the Lagrangian of \eqref{ce} contains $u^p$ with a coefficient of valuation $-3$, below the limit $-2$ in \eqref{cond}. In this sense the condition is also necessary for the phase curve:
+Part (ii) says that modulo $p$, in the scaling $\eps^2=\pi x$ with $\pi^{(p-3)/2}=p$, the phase curve is that of the KdV wave. The nonlinearity enters only through its weight.
 
-\begin{corollary}\label{c:iff}
-Let $p\ge5$ be a prime. For an equation \eqref{eqn} the following are equivalent: all coefficients of the phase curve of its solitary wave satisfy $v_p(P_{q,a})\ge-e/(p-3)$; there exists a Lagrangian \eqref{Lag} satisfying \eqref{cond}, with $d_1=1$ and $b=\frac32$, whose equation has the same formal solitary wave.
-\end{corollary}
-The Lagrangian need not be one for \eqref{eqn} itself; the two equations only share the wave. For the bound at the crest alone, \eqref{cond} is not necessary, see Remark~\ref{r:crest}. Part (ii) also needs a condition on the Lagrangian: with $p^{-1}$ in place of $p^{-2}$ in \eqref{ce} the coefficients of the equation satisfy the strict inequality, but (ii) fails at $n=p-2$.
-
-Condition \eqref{cond} is satisfied when the coefficients have factorial denominators of the usual kind.
+The proof uses \eqref{fac} only through its consequence (Lemma~\ref{l:fac})
+\begin{equation}\label{cond}
+v_p(d_k)\ge-\frac{2(k-1)}{p-3}\quad(k\ge2),\qquad v_p(c_M)\ge-\frac{e(M)}{p-3}\quad\text{for all }M ,
+\end{equation}
+in which equality is possible for $k=m$ only. The theorem remains true if \eqref{cond} is assumed instead, in (ii) with strict inequalities for all terms except $d_m$. For part (i) this version has little content: with $\widehat P$ the right side of \eqref{curve}, $\frac12u'^2+\frac12\widehat P(u,\eps)$ is a Lagrangian for $u''=\frac12\partial_u\widehat P$, which has the same wave, and it satisfies \eqref{cond} if and only if the phase curve satisfies the bound in (i).
 
 \begin{corollary}\label{c:fac}
 Suppose $d_k=a_k/(2k+1)!$ and $c_M=a_M/(e(M)+1)!$ with integers $a_k,a_M$. Then \textup{(i)} and \textup{(ii)} of Theorem~\ref{t:var} hold for every prime $p\ge5$ that does not divide $a_1$ and for which $v_p(b)=0$.
 \end{corollary}
-For example, let $\LL=\frac12u(D(\partial)-D(\eps))u+\frac13u^3$ with $D(\eps)=\tan\eps/\eps-1$, an equation of Whitham type. The $a_k$ are the tangent numbers $2,16,272,\dots$, and the corollary applies to all $p\ge5$.
+For example, let $\LL=\frac12u(D(\partial)-D(\eps))u+\frac13u^3$ with $D(\eps)=\tan\eps/\eps-1$, an equation of Whitham type. Then $d_k=a_k/(2k+1)!$ with the tangent numbers $a_k=2,16,272,\dots$, and the corollary applies to all $p\ge5$.
 
-The results are not a sign of integrability. The theorems hold for arbitrary equations and Lagrangians with the stated conditions, and most of these equations are not integrable. What is used about the KdV wave is that it is a rational function of $e^\xi$; then $\partial_\xi^p=\partial_\xi$ modulo $p$, because $r^p\equiv r$.
+The results are not a sign of integrability. The theorems hold for all equations and Lagrangians with the stated conditions, and most of these equations are not integrable. What is used about the KdV wave is that it is a rational function of $e^\xi$; then $\partial_\xi^p=\partial_\xi$ modulo $p$, because $r^p\equiv r$.
 
 \subsection{Water waves}
-Consider a symmetric irrotational solitary gravity wave, without surface tension, on water of depth $1$, in the frame of the wave and with speed $1$ at infinity. Let $F$ be the Froude number, $q_c$ the speed at the crest, $\alpha$ the height of the crest above the level at infinity, and $t=1-F^2q_c^3$. The classical long-wave expansion gives a formal series
+Consider a symmetric irrotational solitary gravity wave, without surface tension, on water of depth $1$, in the frame of the wave and with speed $1$ at infinity. Let $F$ be the Froude number, $q_c$ the speed at the crest, $\alpha$ the height of the crest above the level at infinity, and $\sigma=F^2q_c^3$. In dimensional quantities $\sigma$ is the cube of the speed at the crest divided by $g$ and by the flux; up to a constant factor, $1/\sigma$ is the parameter of Nekrasov's integral equation for the solitary wave (see \cite{AT}; the factor follows from our own derivation, and we have not compared it with the text of \cite{AT}). Long waves have $\sigma\to1$ and the highest wave has $\sigma=0$. Put $t=1-\sigma$. The long-wave expansion gives a formal series
 \begin{equation}\label{ser}
 F^2=\sum_{n\ge0}g_nt^n=1+\frac12t+\frac{27}{160}t^2+\frac{2321}{44800}t^3+\frac{23861}{1433600}t^4+\cdots ,\qquad g_n\in\Q ,
 \end{equation}
-which, according to \cite{Small}, diverges, but whose Borel sum in the variable $\sqrt t$ equals $F^2$ of the true wave for all $0<t<0.990025$, that is $0<\sqrt t<0.995$ (\cite[Theorem~1(b)]{AllW}, computer-assisted; for $0<\sqrt t<0.245$ see also \cite[Section~6]{Small}). In our other manuscript \cite{AllW} the same numbers $g_n$ appear with the variable $z=\sqrt t$. Let $s$ be the height of the surface above its level at infinity, as a function of the velocity potential $X$ on the surface. In Section~\ref{s:ww} we show that $s$ solves an equation of the form \eqref{Lag}, a form of Babenko's equation \cite{Bab}, with $D(\partial)=\partial\cot\partial-1$, and that Theorem~\ref{t:var} applies for all $p\ge5$. 
+which, according to \cite{Small}, diverges, but whose Borel sum in the variable $\sqrt t$ equals $F^2$ of the true wave for $0<\sqrt t<0.245$ (\cite[Section~6]{Small}). Let $s$ be the height of the surface above its level at infinity, as a function of the velocity potential $X$ on the surface. In Section~\ref{s:ww} we show that $s$ solves an equation of the form \eqref{Lag}, a form of Babenko's equation \cite{Bab}, with $D(\partial)=\partial\cot\partial-1$, and that Theorem~\ref{t:var} applies for all $p\ge5$. 
 
 \emph{What is assumed.} Theorems~\ref{t:eq}--\ref{t:fc}, Corollary~\ref{c:sharp} and Proposition~\ref{p:padic} are statements about formal series and use no property of true waves. Only the divergence over $\C$ (Lemma~\ref{l:real}) and Section~\ref{s:sch} use results on true waves. These come from our manuscripts \cite{Small,AllW}, which are in the same public repository as this paper, but are unrefereed. Lemma~\ref{l:real} and Theorem~\ref{t:sch} should therefore be read as conditional on the results quoted there. The nonvanishing of the Stokes constant in \cite{Small} is computer-assisted. As in \cite{AllW}, Section~\ref{s:sch} also uses the following known fact.
 \begin{itemize}
@@ -124,10 +123,12 @@ p^k\,g_{1+k(p-3)/2}\equiv\frac32\left(-\leg{-6}{p}\right)^{k}A_k\pmod p .
 \end{theorem}
 For $p=5$ the $A_k$ are the Catalan numbers $1,2,5,14,\dots$ and $\leg{-6}{5}=1$. For example $5g_2=\frac{27}{32}\equiv1$, and $\frac32\cdot(-1)\equiv1\pmod 5$.
 
+\emph{Dependence on the variable.} Theorems~\ref{t:den} and~\ref{t:fc} remain true word for word if $F^2$ is expanded in powers of $1/\sigma-1$, that is, in the relative distance of Nekrasov's parameter itself from its critical value (Remark~\ref{r:nek}). They do not remain true for the classical series $F^2=1+\alpha-\frac1{20}\alpha^2-\cdots$ in powers of the wave height. There Theorem~\ref{t:den}(b),(c) holds, but the exponents of $2$ are different, and the residues in \eqref{fc} are $0$ for all $k\ge2$ (Remark~\ref{r:height}). So the Fuss--Catalan numbers belong to Nekrasov's parameter and are not a property of the wave alone.
+
 \begin{corollary}\label{c:sharp}
 Let $p\ge5$. Equality holds in Theorem~\ref{t:den}\textup{(c)} for $n=1+k(p-3)/2$ whenever $p\nmid A_k$, and this happens for infinitely many $k$. The series \eqref{ser} converges in $\C_p$ exactly for $|t|_p<p^{-2/(p-3)}$. In $\C_2$ it converges exactly for $|t|_2<2^{-4}$, and in $\C_3$ at least for $|t|_3<1$.
 \end{corollary}
-By contrast, \eqref{ser} diverges for every real or complex $t\ne0$ (Lemma~\ref{l:real}, conditional on \cite{Small}). So the radius of convergence is $0$ over $\C$ and positive at every prime. This phenomenon is well known, the standard example being Euler's series $\sum n!\,t^n$ \cite{MZ}, and every formal solution, with algebraic coefficients, of an algebraic differential equation has a positive $p$-adic radius of convergence for all $p$ by a theorem of Sibuya and Sperber \cite{SS}. New here is only that the solitary wave gives an example, with explicit radii. It does not seem to follow from \cite{SS}, since by Theorem~\ref{t:sch} $F^2$ is expected to satisfy no such equation. In Section~\ref{s:padic} we show that the wave profile near the crest also converges $p$-adically and solves the equation there. Our other manuscript \cite{AllW} concerns the real side: there the divergent series is summed by a Borel integral; here the same coefficients are summed at the primes.
+By contrast, \eqref{ser} diverges for every real or complex $t\ne0$ (Lemma~\ref{l:real}, conditional on \cite{Small}). So the radius of convergence is $0$ over $\C$ and positive at every prime. This phenomenon is well known, the standard example being Euler's series $\sum n!\,t^n$ \cite{MZ}, and every formal solution, with algebraic coefficients, of an algebraic differential equation has a positive $p$-adic radius of convergence for all $p$ by a theorem of Sibuya and Sperber \cite{SS}. New here is only that the solitary wave gives an example, with explicit radii. It does not seem to follow from \cite{SS}, since by Theorem~\ref{t:sch} $F^2$ is expected to satisfy no such equation. In Section~\ref{s:padic} we show that the wave profile near the crest also converges $p$-adically and solves the equation there. The manuscript \cite{Small} concerns the real side: there the divergent series is summed by a Borel integral; here the same coefficients are summed at the primes.
 
 \subsection*{Relation to earlier work}
 We found no earlier work on the denominators or residues of the coefficients of solitary-wave expansions. We searched the web, arXiv and, with a limited number of keyword combinations, zbMATH Open; three zbMATH queries (traveling wave with $p$-adic, solitary wave with Catalan, Korteweg with characteristic $p$) failed repeatedly for technical reasons. A search of README files and code on GitHub for a limited number of words (December 23, 2026) found nothing that overlaps. We did not search MathSciNet. The numerators and denominators of the $g_n$ are not in the OEIS (searched December 23, 2026). General upper bounds for denominators of Taylor coefficients of series that satisfy an algebraic differential equation are the subject of \cite{DA}; by Theorem~\ref{t:sch} below, \eqref{ser} is expected not to belong to that class. For separable equations $y^{\prime}=g(t)h(y)$ the loss of $p$-adic precision, which also comes from integration only, is analysed in \cite{LV}. Discrete integrable equations over finite fields and $p$-adic fields, among them the discrete KdV equation, are studied in \cite{Kanki}; there the time evolution is reduced modulo $p$, and good behaviour under reduction is also found for a non-integrable mapping. That work does not concern perturbation series. The divergence of long-wave series of the solitary wave is due to Engevik \cite{Eng02,Eng03}. A derivation of Babenko's equation for periodic waves on finite depth is given in \cite{KD}.
@@ -158,7 +159,7 @@ h(1+h)^2=\sum_{r\ge1}x^rP_r(1+h),
 which determines $h$ recursively without divisions. By \eqref{red} the even derivatives of $\Gamma$ at the crest are polynomials over $\Z[\frac12]$ in the $\partial_\Gamma^iP(\Gamma_*,x)$; the odd ones vanish. For a general leading coefficient replace $\Gamma$ by a constant multiple.
 
 \subsection{Proof of Theorem~\ref{t:eq}}
-It is enough to consider rational $\kappa$; for irrational $\kappa$ apply the result to rational $\kappa'>\kappa$ and let $\kappa'\to\kappa$. By scaling $x$ in an extension of $\Q_p$ we may assume $\kappa=0$; let $O$ be the ring of integers of the extension.
+Let $O=\Z_p$.
 
 \emph{Step 1.} $P_r$ is a combination of $\Gamma^q/q!$, $q\le r+3$, with coefficients in $O$. This follows by induction, because the set of all such series is closed under products, $d/d\Gamma$ and integration.
 
@@ -168,14 +169,21 @@ It is enough to consider rational $\kappa$; for irrational $\kappa$ apply the re
 
 \emph{Equality.} For $u''=\eps^2u-\frac32u^2+\frac12\gamma u^{p-1}$ we have $P=\Gamma^2-\Gamma^3+\frac\gamma px^{p-3}\Gamma^p$ and $\Gamma_*=1+\frac\gamma px^{p-3}\Gamma_*^{p-2}$. By Lagrange inversion
 \[ u_{1+k(p-3)}(0)=\left(\frac\gamma p\right)^kB_k,\qquad B_k=\frac1{(p-3)k+1}\binom{(p-2)k}k . \]
-We have $B_1=1$, and for $k=p^i$, $i\ge1$, Lucas' theorem gives $B_k\equiv-2\pmod p$. With $\gamma=1$ and $\gamma=p^{-2}$ we get equality in \eqref{weak} for $\kappa=0$ and $\kappa=1/(p-3)$ at $n=1+k(p-3)$. With $\gamma=p^{-1}$ we get $v_p(u_{p-2}(0))=-2$, as claimed after Corollary~\ref{c:iff}.\qed
+We have $B_1=1$, and for $k=p^i$, $i\ge1$, Lucas' theorem gives $B_k\equiv-2\pmod p$. With $\gamma=1$, which is \eqref{ce}, we get equality in \eqref{weak} at $n=1+k(p-3)$.\qed
 
 \subsection{Proof of Theorem~\ref{t:var}}
+\begin{lemma}\label{l:fac}
+\eqref{fac} and $v_p(d_1)=0$ imply \eqref{cond}, and all inequalities in \eqref{cond} are strict except possibly the one for $k=m$. Moreover $v_p((2k+1)!)\le\frac{k-1}{m-1}$ for $k\ge2$, with equality only for $k=m$.
+\end{lemma}
+\begin{proof}
+Let $k\ge2$ and $j=\lfloor k/m\rfloor=\lfloor2k/(p-1)\rfloor$. We claim $j\le\frac{k-1}{m-1}$, with equality only for $k=m$. This is clear for $j=0$. For $j\ge1$ write $k=jm+r$ with $0\le r<m$. Then $k-1-j(m-1)=j-1+r\ge0$, with equality only for $j=1$, $r=0$. This gives the statement for $d_k$, and, as $v_p((2k+1)!)\le j$ and both are $1$ for $k=m$, the last one. For a monomial with $e(M)=2k$ we get $\lfloor k/m\rfloor\le\frac{k-1}{m-1}<\frac k{m-1}$ if $k\ge2$, and $0<\frac1{m-1}$ if $k=1$.
+\end{proof}
+
 Let $m=(p-1)/2$, and choose $\pi$ in an extension of $\Q_p$ with $\pi^{m-1}=p$. Let $O=\Z_p[\pi]$; its residue field is $\F_p$. Now put $\eps^2=\pi x$ and $u=\pi x\,\Gamma(\xi)$. Dividing $\LL$ by $\eps^6$ and integrating by parts in the quadratic terms, we get up to total derivatives
 \begin{equation}\label{Lres}
 \LL_*=-\tfrac{d_1}2\bigl(\Gamma^2+\Gamma'^2\bigr)+\tfrac b3\Gamma^3+\sum_{r\ge1}x^r\LL_r ,
 \end{equation}
-where the $\LL_r$ are polynomials in the derivatives $\Gamma^{(i)}$, without terms of degree $0$ and $1$, and by \eqref{cond} their coefficients are in $O$.
+where the $\LL_r$ are polynomials in the derivatives $\Gamma^{(i)}$, without terms of degree $0$ and $1$, and by \eqref{cond}, which holds by Lemma~\ref{l:fac}, their coefficients are in $O$.
 
 \begin{proposition}\label{p:core}
 Let $\LL_*$ be as in \eqref{Lres} with $\LL_r$ over $O$, and let $d_1$ and $\frac{2b}3$ be units. Then the phase curve
@@ -202,16 +210,10 @@ $S=4E/(1+E)^2=4\sum_{r\ge1}(-1)^{r+1}rE^r$, and $\partial_\xi^{p-1}$ replaces $r
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:var}\textup{(ii)}]
-If \eqref{cond} is strict for a term, its coefficient in \eqref{Lres} is divisible by $\pi$. So modulo $\pi$ only the term with $d_m$ remains. With $\lambda=p\,d_m\bmod p$, $I=0$ becomes
+If \eqref{cond} is strict for a term, its coefficient in \eqref{Lres} is divisible by $\pi$. So by Lemma~\ref{l:fac} only the term with $d_m$ remains modulo $\pi$. With $\lambda=p\,d_m\bmod p$, $I=0$ becomes
 \[ d_1\cdot\tfrac12(\Gamma^2-\Gamma'^2)-\tfrac b3\Gamma^3+\lambda x^{m-1}\bigl(\tfrac12\Gamma^2-J[\Gamma]\bigr)\equiv0, \]
 where $J[\Gamma]$ is the expression $J$ with $\Gamma$ in place of $S$. By Lemma~\ref{l:S}, $\Gamma=\Gamma_1$ satisfies this. Since $S$ is transcendental over $\F_p$, it means that after elimination by \eqref{red} the polynomial $P=P_0=\Gamma^2-\frac{2b}{3d_1}\Gamma^3$ solves the reduced equation. The solution of the recursion is unique, also modulo $\pi$, so $P_r\equiv0\pmod\pi$ for all $r\ge1$. Then the value at the crest and the derivatives there are also those of $\Gamma_1$ modulo $\pi$.
 \end{proof}
-
-\begin{proof}[Proof of Corollary~\ref{c:iff}]
-One direction is Theorem~\ref{t:var}. For the other, $\frac12u'^2+\frac12\widehat P(u,\eps)$, with $\widehat P$ the right side of \eqref{curve}, is a Lagrangian for $u''=\frac12\partial_u\widehat P$, which has the same wave, and up to sign and a total derivative it has the form \eqref{Lag} with \eqref{cond}.
-\end{proof}
-
-If the coefficients of the equation satisfy $v_p(c_M)\ge-e(M)/(p-3)$, one can read off from the recursion of Lemma~\ref{l:curve} where the condition on the phase curve may fail: only at the coefficients of $\Gamma^{p-1},\Gamma^{2p-1},\dots$ in $\frac12dP_r/d\Gamma$, which have to be divisible, after the scaling, by $p$, $2p$, \dots
 
 \begin{remark}\label{r:crest}
 Let $r=2p-3$, $c=\lfloor2r/(p-3)\rfloor+1$ and
@@ -220,14 +222,8 @@ Let $r=2p-3$, $c=\lfloor2r/(p-3)\rfloor+1$ and
 \end{remark}
 
 \subsection{Factorial denominators}
-\begin{lemma}\label{l:fac}
-Let $k\ge2$. Then $v_p((2k+1)!)\le\frac{k-1}{m-1}$, with equality only for $k=m$.
-\end{lemma}
-\begin{proof}
-For $k<m$ the left side is $0$. For $k\ge m$ put $j=\lfloor k/m\rfloor\ge v_p((2k+1)!)$. If $k>m$, then $j(m-1)\le k-2$: for $j=1$ because $k\ge m+1$, for $j\ge2$ because $k\ge jm$. For $k=m$ both sides are $1$.
-\end{proof}
 \begin{proof}[Proof of Corollary~\ref{c:fac}]
-For $d_k$ this is Lemma~\ref{l:fac}, and $v_p(d_1)=v_p(a_1/6)=0$. For a monomial of excess $e=2k$, $k\ge1$, we have $v_p((2k+1)!)\le\frac{k-1}{m-1}<\frac{e}{p-3}$.
+By Legendre's formula $v_p((2k+1)!)\le\lfloor2k/(p-1)\rfloor$, so \eqref{fac} holds, and $v_p(d_1)=v_p(a_1/6)=0$.
 \end{proof}
 
 \section{Water waves as a Lagrangian equation}\label{s:ww}
@@ -262,14 +258,14 @@ We have $T=\cos\partial\cdot L^{-1}$ with $L=\sum\frac{(-3)^k}{(2k+1)!}\nu^k\par
 \begin{equation}\label{lead}
 L\equiv1+\pi\bigl(-\tfrac12x\partial_\xi^2+\lambda x^m\partial_\xi^{p-1}\bigr),\qquad \cos\partial\equiv1-\tfrac32\pi x\partial_\xi^2 ,
 \end{equation}
-since $p\cdot(-3)^m/p!\equiv-(-3)^m\equiv\lambda$ and $\pi^m/p=\pi$, while $(2m)!$ is not divisible by $p$; for $k\ne m$, $k\ge2$, the proof of Lemma~\ref{l:fac} gives $v_p((2k+1)!)\le(k-2)/(m-1)$. So $T\equiv1-\pi(x\partial_\xi^2+\lambda x^m\partial_\xi^{p-1})$ modulo $\pi^2$. This is the claim. For $p=3$ use $v_3((2k+1)!)\le k$.
+since $p\cdot(-3)^m/p!\equiv-(-3)^m\equiv\lambda$ and $\pi^m/p=\pi$, while $(2m)!$ is not divisible by $p$; for $k\ne m$, $k\ge2$, the proof of Lemma~\ref{l:fac} gives $(m-1)\,v_p((2k+1)!)\le k-2$, as all numbers in it are integers. So $T\equiv1-\pi(x\partial_\xi^2+\lambda x^m\partial_\xi^{p-1})$ modulo $\pi^2$. This is the claim. For $p=3$ use $v_3((2k+1)!)\le k$.
 \end{proof}
 
 \begin{proposition}\label{p:ww}
 Write $s=\sum_{n\ge1}\nu^ns_n(\xi)$, $s_1=S$. For $p\ge5$ the conclusions \textup{(i)} and \textup{(ii)} of Theorem~\ref{t:var} hold for the $s_n$. For $p=3$ all $s_n^{(j)}(0)$ are $3$-adic integers.
 \end{proposition}
 \begin{proof}
-Let $p\ge5$. For the quadratic terms \eqref{cond} is Lemma~\ref{l:T}. In $\beta s^2Ts$ the coefficient of $\nu^{j+k}s^2\partial_\xi^{2k}s$ is $T_jT_k$ and the excess is $2(j+k)$. By Lemma~\ref{l:T} the valuation is larger than $-\frac{j+k}{m-1}$ if $j+k\ge1$. So Theorem~\ref{t:var} applies. For $p=3$ put $s=\nu\Gamma$ and divide $\LL$ by $\nu^3$. The leading part has the form \eqref{Lres} with $d_1=-1$ and $b=-\frac32$, so that $\frac{2b}3=-1$ is a unit, and all other coefficients are $3$-integral. So Proposition~\ref{p:core} applies with $O=\Z_3$.
+Let $p\ge5$. We verify \eqref{cond}, with strict inequalities for all terms except $d_m$. For the quadratic terms this is Lemma~\ref{l:T}. In $\beta s^2Ts$ the coefficient of $\nu^{j+k}s^2\partial_\xi^{2k}s$ is $T_jT_k$ and the excess is $2(j+k)$. By Lemma~\ref{l:T} the valuation is larger than $-\frac{j+k}{m-1}$ if $j+k\ge1$. So Theorem~\ref{t:var}, with \eqref{cond} in place of \eqref{fac}, applies. For $p=3$ put $s=\nu\Gamma$ and divide $\LL$ by $\nu^3$. The leading part has the form \eqref{Lres} with $d_1=-1$ and $b=-\frac32$, so that $\frac{2b}3=-1$ is a unit, and all other coefficients are $3$-integral. So Proposition~\ref{p:core} applies with $O=\Z_3$.
 \end{proof}
 
 \section{The Froude number: primes \texorpdfstring{$p\ge3$}{p>=3}}\label{s:p}
@@ -292,8 +288,11 @@ Here $2^m\equiv\leg2p$, so $\lambda2^{-m}\equiv-\leg{-6}p$. For $k\ge1$ we have 
 For $k=p^i$, $i\ge1$, Lucas' theorem gives $A_k\equiv m\not\equiv0\pmod p$. This proves sharpness. Convergence for $|t|_p<p^{-2/(p-3)}$ follows from Theorem~\ref{t:den}(c), and for $|t|_p=p^{-2/(p-3)}$ the terms do not tend to $0$. For $p=2$ and $v_2(t)=4$ one has $v_2(g_nt^n)=2+s_2(n)$, which does not tend to infinity.
 \end{proof}
 
-\begin{remark}
-In terms of the wave height, $F^2=1+\alpha-\frac1{20}\alpha^2-\cdots=\sum a_n\alpha^n$. Here $\alpha/\pi\equiv x$, so that $p\,a_{(p-1)/2}\equiv-\leg{-3}p$ and $p^ka_{1+k(m-1)}\equiv0$ for $k\ge2$. The Fuss--Catalan numbers are thus tied to the variable $t$; what does not depend on the variable is the statement (ii) for the wave itself.
+\begin{remark}[Nekrasov's parameter]\label{r:nek}
+Let $y=1/\sigma-1$ and $F^2=\sum\tilde g_ny^n$. Since $t=y/(1+y)$, we have $\tilde g_n=\sum_{j=1}^n(-1)^{n-j}\binom{n-1}{j-1}g_j$ for $n\ge1$. The bounds in Theorem~\ref{t:den}(b),(c) do not increase with $n$, so they hold for $\tilde g_n$. For $n=1+k(p-3)/2$ and $j<n$ we have $v_p(g_j)\ge-(k-1)$, so that $p^k\tilde g_n\equiv p^kg_n$, and \eqref{fc} holds for $\tilde g_n$. Finally let $h(n)=4n-2-s_2(n)$. As $s_2(n)\le s_2(j)+s_2(n-j)\le s_2(j)+n-j$, we have $h(n)-h(j)\ge3(n-j)>0$ for $j<n$, so $v_2(\tilde g_n)=v_2(g_n)$.
+\end{remark}
+\begin{remark}[The wave height]\label{r:height}
+In terms of the wave height, $F^2=1+\alpha-\frac1{20}\alpha^2-\cdots=\sum a_n\alpha^n$. By the proof of Theorem~\ref{t:den}(b),(c), $(F^2-1)/\pi$ and $\alpha/\pi$ are power series in $x$ over $O$, and the leading coefficient of the latter is a unit; so the bounds (b), (c) hold for the $a_n$, too. But $\alpha/\pi\equiv x$, so that $p\,a_{(p-1)/2}\equiv-\leg{-3}p$ and $p^ka_{1+k(m-1)}\equiv0$ for $k\ge2$, and for example $v_2(a_1)=0$, $v_2(g_1)=-1$. The Fuss--Catalan numbers and the exponents of $2$ are thus tied to the variable; what does not depend on it is the statement (ii) of Theorem~\ref{t:var} for the wave itself.
 \end{remark}
 
 \section{The prime \texorpdfstring{$2$}{2}}\label{s:two}
@@ -369,12 +368,12 @@ This section is conditional on the results of \cite{Small,AllW} that are quoted 
 Assume \textup{(H1)}.
 \begin{itemize}
 \item[(i)] If $F^2$ satisfies an algebraic differential equation of order $r$ as a function of $\sigma$ on some subinterval of $(0,1)$, then $\pi y_1$ is an algebraic number of degree at most $r$.
-\item[(ii)] Assume in addition Schanuel's conjecture for the two numbers $i\pi$, $iy_1$. Then $F^2$ satisfies no algebraic differential equation as a function of $\sigma$, or equivalently of $t$, on any interval.
+\item[(ii)] Assume in addition Schanuel's conjecture for the two numbers $i\pi$, $iy_1$. Then $F^2$ satisfies no algebraic differential equation as a function of $\sigma$ on any interval. Equivalently, on no interval of $\sigma$ on which $F$ is strictly monotone is the height $\alpha$ of the wave a differentially algebraic function of $F$.
 \end{itemize}
 \end{theorem}
 A proof of Schanuel's conjecture was announced in December 2026 \cite{Sch}. It has not been refereed, and we have not checked it; therefore we keep the conjecture as a hypothesis.
 
-The choice of variable matters. As a function of the decay rate $\eps$, $F^2=\tan\eps/\eps$ is elementary.
+Such statements depend on the choice of the quantities: as a function of the decay rate $\eps$, $F^2=\tan\eps/\eps$ is elementary. The second form of (ii) names two quantities that are commonly measured, the height and the speed.
 
 \begin{proof}
 (i) By analyticity the equation holds near $\sigma=1$. We use two facts from \cite{Small}. First, for every $\delta>0$ there is $r_\delta>0$ such that $\sigma$, as a function of $\eps$, is analytic for $0<|\eps|<r_\delta$, $|\arg\eps|<\pi-\delta$, and is there the Borel sum of a formal series $\hat\sigma=\sum\sigma_n\eps^{2n}$, $\sigma_n\in\Q$. (Below only the limit $\eps\to0$ is used, so no value of $r_\delta$ is needed.) Second, if $\sigma_\pm$ denote the values at $\eps=\pm i\tau$, then for $\tau\to0+$, with $w=1/\tau$,
@@ -392,20 +391,21 @@ The choice of variable matters. As a function of the decay rate $\eps$, $F^2=\ta
 \[ 0=Q(\sigma_+)-Q(\sigma_-)=\sum_{j\le r'}Q_j(\sigma_-)\,\mathcal D^{(j)}+O\bigl(|w|^Ke^{-2\pi y_1\operatorname{Re}w}\bigr) . \]
 Each $Q_j(\sigma_-)$ has an expansion in $1/w$ with leading term $q_jw^{k_j}$, $q_j\in\Q(i)$, or vanishes to all orders, and the one with $j=r'$ is not zero. Collecting the highest power of $w$ gives $\sum_jq_j(-\pi y_1)^j=0$ with $q_j\in\Q(i)$, not all zero. As $\pi y_1$ is real, the real and imaginary parts give a relation over $\Q$ of degree at most $r'$.
 
-(ii) If $y_1$ were a rational multiple of $\pi$, then $y_1=\tan y_1$ would be algebraic, which is impossible. So $i\pi$ and $iy_1$ are linearly independent over $\Q$, and the conjecture gives transcendence degree at least $2$ for $\Q(i\pi,iy_1,e^{iy_1})$. Since $e^{2iy_1}=(1+iy_1)/(1-iy_1)$, this field is algebraic over $\Q(\pi,y_1)$. Hence $\pi$ and $y_1$ are algebraically independent, $\pi y_1$ is transcendental, and (i) gives the claim.
+(ii) If $y_1$ were a rational multiple of $\pi$, then $y_1=\tan y_1$ would be algebraic, which is impossible. So $i\pi$ and $iy_1$ are linearly independent over $\Q$, and the conjecture gives transcendence degree at least $2$ for $\Q(i\pi,iy_1,e^{iy_1})$. Since $e^{2iy_1}=(1+iy_1)/(1-iy_1)$, this field is algebraic over $\Q(\pi,y_1)$. Hence $\pi$ and $y_1$ are algebraically independent, $\pi y_1$ is transcendental, and (i) gives the first claim. For the second form, recall that the differentially algebraic functions are closed under algebraic operations, composition and inversion. By $q_c^2=1-2\alpha/F^2$ and $\sigma=F^2q_c^3$, each of $\alpha$ and $\sigma$ is an algebraic function of the other and $F$. So $\alpha$ is differentially algebraic as a function of $F$ if and only if $\sigma$ is, hence if and only if $F$ is as a function of $\sigma$.
 \end{proof}
 The criterion that a nonzero Stokes constant with a transcendental exponent excludes algebraic differential equations is not new; it was used for the enumeration of permutations in \cite{WZ}.
 
 \section{Open questions and numerical checks}\label{s:num}
-\textbf{Questions.} (1) Which conditions on the coefficients of $\LL$ are necessary and sufficient for the bound at the crest? By Remark~\ref{r:crest}, \eqref{cond} is not necessary. (2) What replaces Theorem~\ref{t:var} when the leading balance is not that of the KdV equation? (3) What are the periods in Remark~\ref{r:per}?
+\textbf{Questions.} (1) Which conditions on the coefficients of $\LL$ are necessary and sufficient for the bound at the crest? By Remark~\ref{r:crest}, not even \eqref{cond} is necessary. (2) What replaces Theorem~\ref{t:var} when the leading balance is not that of the KdV equation? (3) What are the periods in Remark~\ref{r:per}?
 
-\textbf{Checks.} The programs accompany this manuscript. The proofs do not depend on the following computations, except for the values of $B_1$ and $B_2$. The numbers $g_n$, $n\le229$, were computed exactly in two different ways, with identical results, and Theorem~\ref{t:den} holds for all of them. In this range \eqref{fc} was checked for all $772$ pairs $(p,k)$; the residue is nonzero in $467$ cases. The equation of Proposition~\ref{p:bab} was solved separately and reproduces $g_n$ for $n\le13$. Theorems~\ref{t:var} and \ref{t:eq} were checked for random Lagrangians and random equations at the limit of the conditions, with $p=5,7$, in part also $p=11$, and $n$ up to between $10$ and $14$, by two different methods; the example \eqref{ce} for $p=5,7,11$. For Proposition~\ref{p:padic} the partial sums up to $n=14$ were inserted in the equation at one point for each $p=3,5,7,11$; the $p$-adic size of the remainder decreases as terms are added.
+\textbf{Checks.} The programs accompany this manuscript. The proofs do not depend on the following computations, except for the values of $B_1$ and $B_2$. The numbers $g_n$, $n\le229$, were computed exactly in two different ways, with identical results, and Theorem~\ref{t:den} holds for all of them. In this range \eqref{fc} was checked for all $772$ pairs $(p,k)$; the residue is nonzero in $467$ cases. The equation of Proposition~\ref{p:bab} was solved separately and reproduces $g_n$ for $n\le13$. Theorems~\ref{t:var} and \ref{t:eq} were checked for random Lagrangians and random equations at the limit of the conditions, with $p=5,7$, in part also $p=11$, and $n$ up to between $10$ and $14$, by two different methods; the example \eqref{ce} for $p=5,7,11$, with an additional factor $p^{-2}$ in the last term, which is a rescaling of $\eps$ and $u$. The congruences and exponents of Remark~\ref{r:nek} were checked for $n\le30$ ($p=2$) and for $p=5,7$, $k\le7$. For Proposition~\ref{p:padic} the partial sums up to $n=14$ were inserted in the equation at one point for each $p=3,5,7,11$; the $p$-adic size of the remainder decreases as terms are added.
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI recomputed the coefficients and checked the proofs. No human expert has checked them. The author chose the problem and the goals and decided how to proceed. The author has not checked every step of the proofs, and takes responsibility for the content.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and the proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI recomputed the coefficients and checked the proofs. In the fourth version the hypotheses and the variables were restated in standard terms, after the author had asked for statements without conditions chosen to fit the conclusions; Lemma~\ref{l:fac} and Remarks~\ref{r:nek} and~\ref{r:height} are new in this form. No human expert has checked the proofs. The author chose the problem and the goals and decided how to proceed. The author has not checked every step of the proofs, and takes responsibility for the content.
 
 \begin{thebibliography}{99}
-\bibitem{AllW} KAWABE Reona, One Borel integral for all solitary water waves up to and beyond the fastest one, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{AllW} KAWABE Reona, Borel summation of the long-wave series for solitary water waves of height below $0.4$ times the depth, preprint, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{AT} C. J. Amick and J. F. Toland, On solitary water-waves of finite amplitude, \emph{Arch. Rational Mech. Anal.} \textbf{76} (1981), 9--95. [Seen only in a scan whose formulas we could not read reliably.]
 \bibitem{Bab} K. I. Babenko, Some remarks on the theory of surface waves of finite amplitude, \emph{Soviet Math. Dokl.} \textbf{35} (1987), 599--603. [Not seen; cited after \cite{KD}.]
 \bibitem{CS} W. Craig and P. Sternberg, Symmetry of solitary waves, \emph{Comm. Partial Differential Equations} \textbf{13} (1988), 603--633.
 \bibitem{DA} C. Krattenthaler and T. Rivoal, Arithmetic properties of the Taylor coefficients of differentially algebraic power series, arXiv:2502.09259 (2025).

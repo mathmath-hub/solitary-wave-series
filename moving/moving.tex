@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
-\hypersetup{pdftitle={Speeds at which a light pulse moves without ripples},pdfauthor={KAWABE Reona}}
+\hypersetup{pdftitle={Embedded solitons for polynomial nonlinearities: singularities of the limiting pulse, and the speeds of moving pulses},pdfauthor={KAWABE Reona}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -13,12 +13,12 @@
 \newcommand{\im}{\operatorname{Im}}
 \newcommand{\arcosh}{\operatorname{arcosh}}
 \begin{document}
-\title[Pulses without ripples]{Speeds at which a light pulse moves without ripples,\\ and how singularities decide whether such pulses exist}
+\title[Embedded solitons for polynomial nonlinearities]{Embedded solitons for polynomial nonlinearities:\\ singularities of the limiting pulse, and the speeds of moving pulses}
 \author[KAWABE \NoCaseChange{Reona}]{KAWABE \NoCaseChange{Reona}}
 \address{Independent researcher}
-\date{Preprint, December 24, 2026. Not yet checked by a human expert.}
+\date{Preprint, December 24, 2026. Title, abstract and terms revised; the theorems are unchanged. Not refereed. Not yet checked by a human expert.}
 \begin{abstract}
-A solitary wave that is in resonance with a short linear wave usually carries exponentially small ripples. We consider nonlinear Schr\"odinger equations with an arbitrary polynomial nonlinearity and weak higher-order dispersion. First, we show that the complex singularities of the limiting pulse decide between two cases. If the nearest ones form a quadruplet $\pm\alpha\pm i\beta$, $\alpha>0$, then pulses without ripples exist for infinitely many values of the dispersion parameter. If they lie on the imaginary axis, there is none near the limiting pulse when the parameter is small. For $u^m-gu^{2m-1}$ this gives a complete answer: the first case for $0<g<m/(m+1)^2$, the second for $g\le0$. Secondly, the same holds for dispersion without left--right symmetry, for example of third order. Thirdly, we consider moving pulses in the equation with weak fourth-order dispersion of the sign that produces a resonance. Without this term a pulse can move at every speed. We prove that with it pulses without ripples exist at speeds close to $m\pi/(2\alpha)$, $m\in\Z$, in units of the inverse width, and that as the dispersion tends to zero no other bounded speeds are possible. That such pulses are isolated was known from formal and numerical work on related systems; new, as far as we know, are the law for the speeds and the proofs.
+A solitary wave that is in resonance with a short linear wave usually has an exponentially small oscillatory tail; an embedded soliton is a localised solitary wave that exists in spite of the resonance. We consider equations with polynomial nonlinearity and weak higher-order dispersion with one resonance, among them the equations for standing waves of nonlinear Schr\"odinger equations, in the limit where the dispersion parameter $\eps$ tends to zero, and solutions near the limiting pulse. First, the complex singularities of the limiting pulse nearest to the real axis decide between two cases. If they form a quadruplet $\pm\alpha\pm i\beta$, $\alpha>0$, embedded solitons exist for a sequence $\eps_n\to0$. If they are the two points $\pm i\beta$, there is none near the limiting pulse when $\eps$ is small. Other configurations are not treated. For the dual-power nonlinearity $u^m-gu^{2m-1}$ the first case occurs for $0<g<m/(m+1)^2$, the second for $g\le0$. Secondly, the same holds for dispersion without left--right symmetry, for example of third order. Thirdly, we consider moving pulses in the equation with weak fourth-order dispersion of the sign that produces a resonance. Without this term a pulse can move at every speed. We prove that, in the case of a quadruplet, embedded solitons exist at speeds close to $m\pi/(2\alpha)$, $m\in\Z$, in units of the inverse width, and that as the dispersion tends to zero no other bounded speeds are possible. That such pulses are isolated was known from formal and numerical work on related systems; new, as far as we know, are the law for the speeds and the proofs. No number is given for how small $\eps$ must be.
 \end{abstract}
 \maketitle
 
@@ -37,19 +37,19 @@ Let $P$ satisfy conditions (A1)--(A3) of \cite{E}: $P(\eps^2,z)$ is real, even a
 \begin{equation}\label{E}\eps^{-2}P(\eps^2,\eps k)\,\hat u=[f(u)]^\wedge,\qquad u(\xi)=\int\hat u(k)e^{ik\xi}dk . \end{equation}
 The simplest case is $\eps^2u''''+(1-\eps^2)u''-u+f(u)=0$. ``Near $u_0$'' means a small distance in the norm
 \begin{equation}\label{near}\sup_{|\im k|<\delta}|\hat u-\hat u_0|\,e^{b_0|\re k|}(1+|k|)^4(1+|\eps k|)^s,\end{equation}
-where $s$ is the order of $P$ and $\delta,b_0$ are small and fixed. Such solutions decay exponentially. We call them \emph{clean}.
+where $s$ is the order of $P$ and $\delta,b_0$ are small and fixed. Such solutions decay exponentially. We call them \emph{localised solutions near $u_0$}; they are embedded solitons.
 \begin{theorem}\label{t:one}
 \textup{(i)} In case \textup{(4)} there is a real number $\varphi$, determined by $u_0$, such that for every large integer $n$ there is $\eps_n$ with
 \[ \alpha k_0(\eps_n)=\varphi+\tfrac\pi2+n\pi+o(1) \]
-for which \eqref{E} has a clean even solution near $u_0$. Conversely, $\cos(\alpha k_0-\varphi)\to0$ along every sequence $\eps\to0$ for which \eqref{E} has clean solutions converging to $u_0$.
+for which \eqref{E} has a localised even solution near $u_0$. Conversely, $\cos(\alpha k_0-\varphi)\to0$ along every sequence $\eps\to0$ for which \eqref{E} has localised solutions converging to $u_0$.
 
-\textup{(ii)} In case \textup{(2)} there is no clean solution near $u_0$ when $\eps$ is small.
+\textup{(ii)} In case \textup{(2)} there is no localised solution near $u_0$ when $\eps$ is small.
 \end{theorem}
 In (i) and (ii) the solutions need not be assumed even, only real; up to a translation they are even.
 \begin{corollary}\label{c:two}
-Let $f(u)=u^m-gu^{2m-1}$ with an integer $m\ge2$ and $g<m/(m+1)^2$. For $0<g<m/(m+1)^2$ there are clean waves near $u_0$ for infinitely many values of $\eps$, which tend to $0$. For $g\le0$ there are none for small $\eps$.
+Let $f(u)=u^m-gu^{2m-1}$ with an integer $m\ge2$ and $g<m/(m+1)^2$. For $0<g<m/(m+1)^2$ there are localised solutions near $u_0$ for a sequence $\eps_n\to0$. For $g\le0$ there are none for small $\eps$.
 \end{corollary}
-For light in a medium with cubic and quintic response this is the case $m=3$: infinitely many if the quintic part is defocusing, none if it is absent or focusing.
+The case $m=3$ is the cubic--quintic nonlinearity: a sequence of embedded solitons if the quintic part is defocusing and $g<\frac3{16}$, none near $u_0$ if it is absent or focusing.
 
 \subsection{Dispersion without symmetry}
 Let $F$ be a real polynomial with $f(u)=F(u^2)u$ and consider complex $u$ in
@@ -69,11 +69,11 @@ where $|U|$ decays like $e^{-|x|}$. This fixes the width; pulses of another widt
 \begin{theorem}\label{t:move}
 \textup{(i)} In case \textup{(4)}, for every integer $m$ and all sufficiently large $n$ there are $\delta_{n,m}>0$ and $v_{n,m}$ with
 \[ \delta_{n,m}\to0,\qquad v_{n,m}\to\frac{m\pi}{2\alpha}\qquad(n\to\infty), \]
-such that \eqref{NLS} has a solution \eqref{mv} without ripples, and $U\to u_0$. More precisely $\delta_{n,m}=\frac{\alpha}{n\pi}(1+o(1))$.
+such that \eqref{NLS} has a solution \eqref{mv} with localised $U$, and $U\to u_0$. More precisely $\delta_{n,m}=\frac{\alpha}{n\pi}(1+o(1))$.
 
-\textup{(ii)} Conversely, let $\delta_n\to0$, let $v_n$ be bounded, and let \eqref{NLS} have solutions \eqref{mv} without ripples with $U_n\to u_0$ in the sense of \eqref{near}, up to translations and phases. Then in case \textup{(4)} the distance of $2\alpha v_n/\pi$ to $\Z$ tends to $0$. In case \textup{(2)} there are no such sequences.
+\textup{(ii)} Conversely, let $\delta_n\to0$, let $v_n$ be bounded, and let \eqref{NLS} have solutions \eqref{mv} with localised $U_n\to u_0$ in the sense of \eqref{near}, up to translations and phases. Then in case \textup{(4)} the distance of $2\alpha v_n/\pi$ to $\Z$ tends to $0$. In case \textup{(2)} there are no such sequences.
 \end{theorem}
-So fourth-order dispersion of this sign selects from the continuum of speeds an almost equally spaced sequence. The number of values is infinite only in the limit $\delta\to0$. For a given material, that is for fixed $\delta$ and $F$, we do not claim infinitely many pulses. If the width $1/\eta$ of the pulse varies, then for $f=u^3-gu^5$ the effective coefficient $g$ is proportional to $\eta^2$, and for wide pulses one approaches the pure cubic case, in which there are none.
+So in case \textup{(4)}, in the limit $\delta\to0$, fourth-order dispersion of this sign selects from the continuum of speeds an almost equally spaced sequence. The number of values is infinite only in the limit $\delta\to0$. For a given material, that is for fixed $\delta$ and $F$, we do not claim infinitely many pulses. If the width $1/\eta$ of the pulse varies, then for $f=u^3-gu^5$ the effective coefficient $g$ is proportional to $\eta^2$, and for wide pulses one approaches the pure cubic case, in which there are none.
 
 \subsection{What was known}\label{s:known}
 For real even waves Alfimov, Medvedeva and Pelinovsky \cite{AMP} conjectured the law in Theorem~\ref{t:one}(i) for general nonlinearities with a quadruplet of singularities; they exclude more than one pair of resonances. It was proved for one fourth-order equation in \cite{BGP} and for the two nonlinearities $u^2-gu^3$, $u^3-gu^5$ with general even dispersion in \cite{E}. The proof below is an extension of the one in \cite{E}; what is new in Theorem~\ref{t:one} is the class of nonlinearities and part (ii) in this generality. For the quadratic nonlinearity part (ii) is close to the classical non-existence results for the fifth-order KdV equation; see \cite{PRG,TP} and the rigorous work of Amick and McLeod \cite{AM} and Lombardi \cite{Lom}, which we have not read; for that case (ii) should not be considered new. Radiation of solitons with fourth- and third-order dispersion was computed formally by Karpman \cite{Kar} and Grimshaw \cite{Gri}, whose papers we know from summaries only.
@@ -109,12 +109,12 @@ The singularities are the zeros of the denominator. If $g>0$, then $0<b<1$ and t
 We treat \eqref{E} as the special case of \eqref{C} with even $\hat u$; for \eqref{E} replace $F(|u|^2)u$ by $f(u)$. Let $N_u=[F(|u|^2)u]^\wedge$ and let $K_j$ be the real zeros of $k\mapsto P(\eps,\eps k)$: $\pm k_0$ in Theorem~\ref{t:one}, one point in Theorem~\ref{t:three}, and two points $K_+$, $-K_-$ for moving pulses. Consider
 \begin{equation}\label{mod}\hat u=\eps^2\,\frac{N_u-\sum_jN_u(K_j)\chi_j}{P(\eps,\eps k)},\qquad\chi_j(k)=e^{-(k-K_j)^2}(1+\text{exponentially small}),\quad\chi_j(K_i)=\delta_{ij}. \end{equation}
 \begin{lemma}\label{l:mod}
-Near $u_0$ there is, for small $\eps$, exactly one solution $\hat u_*$ of \eqref{mod} that is real on $\R$ \textup{(}and even for \eqref{E}\textup{)}. It depends continuously on the parameters. Put $\lambda_j=N_{u_*}(K_j)\in\R$. If all $\lambda_j=0$, $u_*$ is a clean solution. Conversely, every clean solution near $u_0$ is $u_*$ up to a translation and a phase \textup{(}for \eqref{E}: a translation\textup{)}, and then all $\lambda_j=0$.
+Near $u_0$ there is, for small $\eps$, exactly one solution $\hat u_*$ of \eqref{mod} that is real on $\R$ \textup{(}and even for \eqref{E}\textup{)}. It depends continuously on the parameters. Put $\lambda_j=N_{u_*}(K_j)\in\R$. If all $\lambda_j=0$, $u_*$ is a localised solution. Conversely, every localised solution near $u_0$ is $u_*$ up to a translation and a phase \textup{(}for \eqref{E}: a translation\textup{)}, and then all $\lambda_j=0$.
 \end{lemma}
 \begin{proof}
 As in \cite[Section 3]{E}, \eqref{mod} is an $O(\eps)$ perturbation of $\hat u\mapsto N_u/(1+k^2)$; the term of first order in $\eps k$ in $H$ is absorbed, like that of second order there, by the decay of $\hat u_0$, and gives $O(\eps)$. The linearisation at $u_0$ is $I$ minus a compact operator. Write $v=v_1+iv_2$. Fixed vectors are decaying solutions of $L_+v_1=0$, $L_-v_2=0$ with $L_+=-\partial^2+1-f'(u_0)$ and $L_-=-\partial^2+1-F(u_0^2)$. These are $v_1\in\R u_0'$, $v_2\in\R u_0$. If $\hat v$ is real, then $v_1$ is even and $v_2$ odd, so $v=0$. This gives the first statements.
 
-For the converse drop the condition of reality and add unknown real numbers $s_1,s_2$: replace $N_u$ by $\tilde N_u=N_u-(s_1u_0'+s_2iu_0)^\wedge$ everywhere in \eqref{mod}, also in the values at $K_j$, so that no poles arise, and impose $(\re u,u_0')=(\im u,u_0)=0$. The extended system is invertible in the limit, so it has exactly one solution near $u_0$. By uniqueness $u_*$, with $s_1=s_2=0$, is this solution, since it satisfies the two conditions by symmetry. A clean solution near $u_0$ satisfies the conditions after a small translation and a small phase. By \eqref{C} its $N_u$ vanishes at all $K_j$, so it solves the extended system with $s_1=s_2=0$ and equals $u_*$.
+For the converse drop the condition of reality and add unknown real numbers $s_1,s_2$: replace $N_u$ by $\tilde N_u=N_u-(s_1u_0'+s_2iu_0)^\wedge$ everywhere in \eqref{mod}, also in the values at $K_j$, so that no poles arise, and impose $(\re u,u_0')=(\im u,u_0)=0$. The extended system is invertible in the limit, so it has exactly one solution near $u_0$. By uniqueness $u_*$, with $s_1=s_2=0$, is this solution, since it satisfies the two conditions by symmetry. A localised solution near $u_0$ satisfies the conditions after a small translation and a small phase. By \eqref{C} its $N_u$ vanishes at all $K_j$, so it solves the extended system with $s_1=s_2=0$ and equals $u_*$.
 \end{proof}
 
 \section{The limit problem}\label{s:lim}
@@ -165,7 +165,7 @@ up to $k=K_\pm$, and there the convolution tends to $\Lambda$. All estimates are
 
 \section{Proofs of the theorems}
 \begin{proof}[Proof of Theorems~\ref{t:one} and \ref{t:three}]
-In case (4) $\lambda$ is real and continuous and changes sign near each zero of the cosine, once $n$ is large. Lemma~\ref{l:mod} gives the solutions. Conversely a clean solution has $\lambda=0$, so the cosine is $o(1)$ in case (4), and in case (2) this is impossible. For even $P$ the two numbers $\lambda_j$ coincide.
+In case (4) $\lambda$ is real and continuous and changes sign near each zero of the cosine, once $n$ is large. Lemma~\ref{l:mod} gives the solutions. Conversely a localised solution has $\lambda=0$, so the cosine is $o(1)$ in case (4), and in case (2) this is impossible. For even $P$ the two numbers $\lambda_j$ coincide.
 \end{proof}
 \begin{lemma}\label{l:par}
 Insert \eqref{mv} into \eqref{NLS}. For small $\delta$ and bounded $v$, solutions for which $\hat U$ is analytic near $\R$ and decays like $e^{-|x|}$ to leading order correspond to
@@ -194,7 +194,7 @@ This is no part of the proofs. We solved \eqref{mod} by Newton's method for $f=u
 \emph{Other nonlinearities.} For $m=4$ in Corollary~\ref{c:two} and $P=(\eps^2+z^2)(1-z^2)$, $\lambda$ changes sign for $g=0.1$ at $1/\eps\approx7.15,14.96,23.43$, where $\pi/\alpha=8.78$. For $g=-0.1$ it has one sign for $4\le1/\eps\le30$.
 
 \section*{Use of AI tools}
-This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorems and their proofs, and this manuscript; it found no error that breaks the proofs and asked for additions that are included here, among them the argument for solutions that are not assumed symmetric, and the treatment of the translation mode in Lemma~\ref{l:W}. The author chose the questions and takes responsibility for the text. No human expert has checked the proofs.
+This work was carried out with Claude (Anthropic), a large language model. The AI did most of the technical work: it searched the literature, found the statements and proofs, wrote and ran all programs, and drafted this manuscript. A separate session of the same AI checked notes in Japanese that contain the theorems and their proofs, and this manuscript; it found no error that breaks the proofs and asked for additions that are included here, among them the argument for solutions that are not assumed symmetric, and the treatment of the translation mode in Lemma~\ref{l:W}. The author chose the questions and takes responsibility for the text. In a later revision the title, the abstract and the terms were changed, not the theorems and proofs. No human expert has checked the proofs.
 
 \begin{thebibliography}{99}
 \bibitem{AMP} G. L. Alfimov, E. V. Medvedeva and D. E. Pelinovsky, Wave systems with an infinite number of localized traveling waves, \emph{Phys. Rev. Lett.} \textbf{112} (2014), 054103; arXiv:1309.0183.
@@ -204,7 +204,7 @@ This work was carried out with Claude (Anthropic), a large language model. The A
 \bibitem{CMYK} A. R. Champneys, B. A. Malomed, J. Yang and D. J. Kaup, Embedded solitons: solitary waves in resonance with the linear spectrum, \emph{Physica D} \textbf{152--153} (2001), 340--354; arXiv:nlin/0005056. [Read in part.]
 \bibitem{Gri} R. Grimshaw, Weakly nonlocal solitary waves in a singularly perturbed nonlinear Schr\"odinger equation, \emph{Stud. Appl. Math.} (1995). [Summary only.]
 \bibitem{Kar} V. I. Karpman, Radiation by solitons due to higher-order dispersion, \emph{Phys. Rev. E} \textbf{47} (1993), 2073--2082. [Abstract only.]
-\bibitem{E} KAWABE Reona, Infinitely many solitary waves without ripples for general dispersion relations, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
+\bibitem{E} KAWABE Reona, Sequences of embedded solitons for even dispersion relations with one resonance, in: Long-wave series of solitary water waves, preprints and programs, December 2026, \url{https://github.com/mathmath-hub/solitary-wave-series}. [Not refereed.]
 \bibitem{Koz} G. Kozyreff, On the speed of wave packets and the nonlinear Schr\"odinger equation, arXiv:2206.12369. [Read in part.]
 \bibitem{KT} V. I. Kruglov and H. Triki, Periodic and localized waves in parabolic-law media with third- and fourth-order dispersions, arXiv:2204.04803. [Read through an automatic summary.]
 \bibitem{Lom} E. Lombardi, \emph{Oscillatory Integrals and Phenomena Beyond all Algebraic Orders}, Lecture Notes in Math. 1741, Springer, 2000. [Table of contents only.]
