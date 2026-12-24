@@ -1,0 +1,8 @@
+n=  5 K=0.5: ok=True max| |W|^2-WKB |/K=1.32e-01  K/n=1.00e-01  far mean/K=1.12222 ripple/K=1.1e-03
+n=  5 K=2.0: blow-up near z=1.09
+n= 10 K=0.5: ok=True max| |W|^2-WKB |/K=5.76e-02  K/n=5.00e-02  far mean/K=1.05056 ripple/K=1.1e-03
+n= 10 K=2.0: ok=True max| |W|^2-WKB |/K=4.02e-01  K/n=2.00e-01  far mean/K=1.37854 ripple/K=7.7e-04
+n= 20 K=0.5: ok=True max| |W|^2-WKB |/K=2.72e-02  K/n=2.50e-02  far mean/K=1.02101 ripple/K=1.2e-03
+n= 20 K=2.0: ok=True max| |W|^2-WKB |/K=1.32e-01  K/n=1.00e-01  far mean/K=1.12222 ripple/K=1.1e-03
+n= 40 K=0.5: ok=True max| |W|^2-WKB |/K=1.32e-02  K/n=1.25e-02  far mean/K=1.00743 ripple/K=1.2e-03
+n= 40 K=2.0: ok=True max| |W|^2-WKB |/K=5.75e-02  K/n=5.00e-02  far mean/K=1.05056 ripple/K=1.1e-03

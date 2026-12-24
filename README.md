@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Ten preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
+Eleven preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -64,8 +64,15 @@ A sequel to paper 7 for the light-pulse model with fourth-order dispersion. A pu
 
 A sequel to paper 7 for general light-pulse equations. The paper proves on paper, without computer assistance: (1) for every polynomial nonlinearity, if the complex singularities of the limiting pulse nearest to the real axis are four points ±α ± iβ, waves without ripples exist for infinitely many values of the dispersion parameter, and if they are two points on the imaginary axis, there is none near the limiting pulse when the parameter is small; (2) the same holds for dispersion without left–right symmetry; (3) with weak fourth-order dispersion, pulses that move without ripples have speeds close to mπ/(2α), m an integer, in units of the inverse width, and other bounded speeds do not occur in the limit. The infinite number refers to the limit of weak dispersion, not to one given material. Stability is not discussed, and no number is given for how small the dispersion must be. That such moving pulses are isolated was known from numerical work of others; some related literature was read only in part or not at all, and the paper says which.
 
+## 11. A leaking solitary wave that stays for ever near a wave without ripples
+
+[PDF](eternal/eternal.pdf) · [TeX](eternal/eternal.tex) · [programs](eternal/code)
+
+A sequel to paper 9 for the same light-pulse model. For each frequency without radiation considered there, and small ε, the paper proves on paper, without computer assistance, that there is at least one pulse that radiates at all times and nevertheless approaches the pulse without radiation for ever, with a frequency difference that decreases like 1/t. The solution is constructed backwards from infinite time. It is extremely close to the pulse without radiation from the beginning; the paper does not say that pulses starting further away behave in this way for ever, does not prove stability, and gives no number for how small ε must be. That such pulses approach from one side like 1/t was known from formal and numerical work of others; the paper cites it, and says what was read only in part. An earlier version of the proof contained a gap that repeated checks by the AI had missed; see the section on AI tools.
+
 ## Versions
 
+- 1.13: paper 11 added. Also small-waves, criterion (paper 6) and capture (paper 9): remarks on earlier work corrected or added, and the notes on how far the cited papers were read updated. No theorem or proof has changed. The other papers are unchanged.
 - 1.12: paper 10 added. Papers 1 to 9 are unchanged.
 - 1.11: paper 9 replaced by version 2, with two new theorems (behaviour above and below a wave without radiation; uniqueness of these waves). The theorem and corollary of version 1 are unchanged. Papers 1 to 8 are unchanged.
 - 1.10: paper 9 added. Papers 1 to 8 are unchanged; paper 9 takes up the question of the slow decay left open in paper 7.
@@ -138,6 +145,10 @@ Paper 9, in `capture/code` (an illustration; the proof does not depend on it; ab
     sh run_all.sh
 
 Paper 10, in `moving/code` (an illustration; the proofs do not depend on it; under a minute):
+
+    sh run_all.sh
+
+Paper 11, in `eternal/code` (checks of formulas and an illustration; the proof does not depend on them; under a minute):
 
     sh run_all.sh
 
