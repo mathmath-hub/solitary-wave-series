@@ -1,6 +1,6 @@
 # Long-wave series of solitary water waves
 
-Eight preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
+Nine preprints by KAWABE Reona (independent researcher), December 23 and 24, 2026, with the programs that belong to them.
 
 **Status: not peer reviewed, and not yet checked by a human expert.** The work was carried out with Claude (Anthropic), a large language model, which did most of the technical work, including finding the statements and proofs, writing the programs and drafting the text. The author chose the problems and goals and has not checked every step of the proofs. Each paper has a section on this. Reports of errors are very welcome (please open an issue).
 
@@ -52,8 +52,15 @@ When a short wave travels with a solitary wave, the solitary wave usually carrie
 
 Answers, for the Euler equations, the question left open in paper 6. For every Bond number B between 0 and 1/3 there is no solitary wave without ripples near the KdV wave, if the height is below a bound that depends on B. The proof is on paper, without computer assistance, and symmetry of the wave is not assumed. **No number is given for the bound**, and waves with several humps are not covered. The paper also gives the leading term of the exponentially small difference of the two lateral Borel sums. For B close to 1/3 non-existence was proved by S. M. Sun (1999); the text of that paper could not be obtained, and its range is taken from later statements, including one by Sun.
 
+## 9. A leaking solitary wave is slowed down by the next wave without ripples
+
+[PDF](capture/capture.pdf) · [TeX](capture/capture.tex) · [programs](capture/code)
+
+A sequel to paper 7 for the light-pulse model with fourth-order dispersion. A pulse that is in resonance with a short wave loses mass by exponentially weak radiation. The paper proves on paper, without computer assistance, that its frequency follows the expected law of mass balance long enough to come close to the next lower frequency without radiation, where it becomes slow, instead of fading away in this time. The initial pulse is prepared: it contains the radiation emitted shortly before, and it must not itself be almost radiationless. Nothing is proved about later times, and no number is given for how small ε must be. The scenario was known from formal and numerical work of others on related equations; the paper cites it, and says which literature was read only in part.
+
 ## Versions
 
+- 1.10: paper 9 added. Papers 1 to 8 are unchanged; paper 9 takes up the question of the slow decay left open in paper 7.
 - 1.9: paper 8 added. Papers 1 to 7 are unchanged; the last sentences of paper 6 on water with weak surface tension are superseded by paper 8.
 - 1.8: paper 7 added. Papers 1 to 6 are unchanged.
 - 1.7: paper 6 added. Papers 1 to 5 are unchanged.
@@ -115,6 +122,10 @@ Paper 7, in `embedded/code` (about a minute and a half; only the two inequalitie
 The `.pkl` files in `all-waves/code/fine` and `all-waves/code/F2` are Python pickles. Load pickles only from sources you trust.
 
 Paper 8, in `weak-tension/code` (checks only; the proofs do not depend on them; a few minutes):
+
+    sh run_all.sh
+
+Paper 9, in `capture/code` (an illustration; the proof does not depend on it; about two minutes):
 
     sh run_all.sh
 
